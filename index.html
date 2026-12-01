@@ -87,7 +87,9 @@
   }
 
   *{box-sizing:border-box;}
-  html,body{ height:100%; }
+  /* 高度要能隨內容變長；固定成螢幕高度會讓底部留白失效，最後幾筆滑不到 */
+  html{ min-height:100%; }
+  body{ min-height:100vh; }
   body{
     background:var(--bg);
     color:var(--ink);
@@ -408,7 +410,9 @@
   .icon-btn:active{ transform:scale(.96); }
   header.top h1{ color:var(--brand); font-size:20px; }
   html{ -webkit-text-size-adjust:100%; }
-  body{ overscroll-behavior-y:none; -webkit-tap-highlight-color:transparent; padding-block:0 calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body{ overscroll-behavior-y:none; -webkit-tap-highlight-color:transparent; padding-block:0; }
+  /* 底部留白放在內容容器上，手機瀏覽器才會算進可捲動範圍 */
+  .wrap{ padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
   button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   .field input, .field textarea, .field select{ font-size:16px; }
   header.top{ top:0; padding-top:calc(10px + env(safe-area-inset-top, 0px)); margin-inline:-16px; padding-inline:16px; border-bottom:1px solid var(--line); }
@@ -708,7 +712,8 @@
   .tabbar .lbl{ font-size:10.5px; font-weight:700; white-space:nowrap; }
   .tabbar button.active{ color:var(--brand); }
   .tabbar button.active .ico{ background:var(--surface-2); filter:none; opacity:1; }
-  html[data-view="phone"] body{ padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px)); }
+  html[data-view="phone"] body{ min-height:0; }
+  html[data-view="phone"] .wrap{ padding-bottom:calc(140px + env(safe-area-inset-bottom, 0px)); }
   html[data-view="phone"] .fab{ bottom:calc(72px + env(safe-area-inset-bottom, 0px)); right:14px; width:52px; height:52px; }
   html[data-view="phone"] .toast{ bottom:calc(136px + env(safe-area-inset-bottom, 0px)); width:max-content; max-width:84%; border-radius:18px; text-align:center; }
   html[data-view="phone"] #menuBtn{ visibility:hidden; }
