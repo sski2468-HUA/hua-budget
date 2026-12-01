@@ -677,6 +677,64 @@
     transition:transform .12s, box-shadow .12s;
   }
   .fab{ box-shadow:0 6px 18px rgba(44,74,110,.35); }
+
+  /* ===== 手機版 App 介面 ===== */
+  .rec-table td.mc{ display:none; }
+  .tabbar{ display:none; }
+  html[data-view="phone"] .rec-table.has-m, html[data-view="phone"] .rec-table.has-m tbody{ display:block; width:100%; }
+  html[data-view="phone"] .rec-table.has-m thead{ display:none; }
+  html[data-view="phone"] .rec-table.has-m tbody tr{ display:block; border-top:1px solid var(--line); }
+  html[data-view="phone"] .rec-table.has-m tbody tr:first-child{ border-top:none; }
+  html[data-view="phone"] .rec-table.has-m tbody tr > td{ display:none; }
+  html[data-view="phone"] .rec-table.has-m tbody tr > td.mc{ display:flex; align-items:center; gap:8px; padding:11px 12px; border:none; min-height:54px; box-sizing:border-box; }
+  html[data-view="phone"] .rec-table.has-m tr.row:active > td.mc{ background:var(--surface-2); }
+  html[data-view="phone"] .rec-table.has-m tr.sel > td.mc{ background:var(--fever-bg); }
+  .mc-main{ flex:1; min-width:0; }
+  .mc-t{ font-size:15px; font-weight:800; line-height:1.35; overflow-wrap:anywhere; }
+  .mc-s{ font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .mc-side{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:4px; max-width:46%; }
+  .mc-v{ font-size:15px; font-weight:900; white-space:nowrap; }
+  .mc-acts{ display:flex; gap:6px; align-items:center; }
+  .mc-acts .defer-toggle{ margin-top:0; }
+  .mc-go{ flex:0 0 auto; color:var(--muted); font-size:18px; opacity:.6; }
+  .mc .photo-strip{ margin-top:5px; }
+
+  html[data-view="phone"] .tabbar{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--surface); border-top:1px solid var(--line); padding:4px 2px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar button{ border:none; background:transparent; font-family:inherit; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:1px; padding:3px 0 2px; cursor:pointer; min-width:0; }
+  .tabbar .ico{ font-size:19px; line-height:1.3; width:40px; border-radius:99px; text-align:center; filter:grayscale(1); opacity:.65; }
+  .tabbar .lbl{ font-size:10.5px; font-weight:700; white-space:nowrap; }
+  .tabbar button.active{ color:var(--brand); }
+  .tabbar button.active .ico{ background:var(--surface-2); filter:none; opacity:1; }
+  html[data-view="phone"] body{ padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px)); }
+  html[data-view="phone"] .fab{ bottom:calc(72px + env(safe-area-inset-bottom, 0px)); right:14px; width:52px; height:52px; }
+  html[data-view="phone"] .toast{ bottom:calc(136px + env(safe-area-inset-bottom, 0px)); width:max-content; max-width:84%; border-radius:18px; text-align:center; }
+  html[data-view="phone"] #menuBtn{ visibility:hidden; }
+  html[data-view="phone"] .drawer, html[data-view="phone"] .drawer-backdrop{ display:none !important; }
+  html[data-view="phone"] header.top{ padding-bottom:6px; }
+  html[data-view="phone"] .top-row .menu-btn{ height:30px; }
+  html[data-view="phone"] section.group .ghead{ flex-wrap:wrap; row-gap:8px; }
+  html[data-view="phone"] .ghead h2{ white-space:nowrap; }
+  html[data-view="phone"] section.group .ghead > div{ margin-left:auto; flex-wrap:wrap; justify-content:flex-end; }
+  html[data-view="phone"] .ghead button{ white-space:nowrap; }
+
+  /* 編輯畫面接近全螢幕，按鈕固定在下方（頁面放大 1.12 倍，所以用 84vh） */
+  html[data-view="phone"] .sheet{ max-height:84vh; overscroll-behavior:contain; }
+  html[data-view="phone"] .sheet-actions{ position:sticky; bottom:calc(-18px - env(safe-area-inset-bottom, 0px)); z-index:3; background:var(--surface); border-top:1px solid var(--line); margin:14px -18px calc(-18px - env(safe-area-inset-bottom, 0px)); padding:10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  html[data-view="phone"] .btn{ padding:13px 0; }
+
+  .more-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .more-grid button{ border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:16px; padding:14px 4px 10px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .more-grid button .ico{ font-size:24px; }
+  .more-grid button.active{ border-color:var(--brand); color:var(--brand); }
+  .more-tools{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .more-tools .btn{ font-size:14px; }
+
+  @keyframes pageIn{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes sheetIn{ from{ transform:translateY(48px); opacity:.4; } to{ transform:none; opacity:1; } }
+  @media (prefers-reduced-motion: no-preference){
+    html[data-view="phone"] [data-page].active{ animation:pageIn .2s ease; }
+    html[data-view="phone"] .sheet-backdrop:not([hidden]) .sheet{ animation:sheetIn .22s ease; }
+  }
 </style>
 </head>
 <body>
@@ -742,6 +800,37 @@
       <div class="status" style="margin-top:8px; font-size:11px; text-align:left;"><span id="backupHint"></span></div>
     </div>
   </aside>
+
+  <nav class="tabbar" id="tabbar" aria-label="主要功能">
+    <button type="button" data-nav="home" class="active"><span class="ico">💵</span><span class="lbl">帳戶</span></button>
+    <button type="button" data-nav="leave"><span class="ico">🏖️</span><span class="lbl">請假</span></button>
+    <button type="button" data-nav="budget"><span class="ico">💰</span><span class="lbl">收支</span></button>
+    <button type="button" data-nav="utility"><span class="ico">💡</span><span class="lbl">水電</span></button>
+    <button type="button" data-nav="period"><span class="ico">🌸</span><span class="lbl">健康</span></button>
+    <button type="button" data-nav="more"><span class="ico">⋯</span><span class="lbl">更多</span></button>
+  </nav>
+  <div class="sheet-backdrop" id="moreBackdrop" hidden>
+    <div class="sheet">
+      <h3>更多功能</h3>
+      <div class="more-grid" id="moreGrid">
+        <button type="button" data-go="salary"><span class="ico">🧾</span>薪水紀錄</button>
+        <button type="button" data-go="calendar"><span class="ico">🗓️</span>行事曆</button>
+        <button type="button" data-go="annual"><span class="ico">📅</span>年度計畫</button>
+        <button type="button" data-go="planned"><span class="ico">📌</span>大筆支出</button>
+        <button type="button" data-go="claim"><span class="ico">🛡️</span>保險理賠</button>
+        <button type="button" data-go="timeline"><span class="ico">⏳</span>年資規劃</button>
+        <button type="button" data-go="gift"><span class="ico">🧧</span>禮尚往來</button>
+      </div>
+      <div class="more-tools">
+        <button type="button" class="btn ghost" data-proxy="themeBtn">☾ 亮/暗</button>
+        <button type="button" class="btn ghost" data-proxy="viewBtn">🖥 網頁版</button>
+        <button type="button" class="btn ghost" data-proxy="backupBtn">⬇ 備份</button>
+        <button type="button" class="btn ghost" data-proxy="logoutBtn">登出</button>
+      </div>
+      <div class="section-hint" id="moreInfo" style="text-align:center; margin:10px 0 0;"></div>
+      <div class="sheet-actions"><button type="button" class="btn ghost" id="moreCloseBtn">關閉</button></div>
+    </div>
+  </div>
 
   <div data-page="home" class="active">
     <div class="total-pill"><span>TOTAL：</span><span class="num" id="acctTotal">0</span></div>
@@ -2389,6 +2478,18 @@
     if (!isNaN(dt)) wd = "日一二三四五六".charAt(dt.getDay());
     return escapeHtml(s.replace(/-/g, "/")) + "<small>" + (wd ? "週" + wd : "") + (sub ? "　" + sub : "") + "</small>";
   }
+  // 手機版的精簡列：t 標題、s 說明、v 右側數值、a 可直接點的按鈕
+  function mobileCell(m){
+    return '<td class="mc"><div class="mc-main"><div class="mc-t">' + m.t + '</div>' +
+      (m.s ? '<div class="mc-s">' + m.s + '</div>' : "") + (m.extra || "") + '</div>' +
+      (m.v || m.a ? '<div class="mc-side">' + (m.v ? '<div class="mc-v num">' + m.v + '</div>' : "") + (m.a ? '<div class="mc-acts">' + m.a + '</div>' : "") + '</div>' : "") +
+      '<span class="mc-go" aria-hidden="true">›</span></td>';
+  }
+  function mj(parts){ return parts.filter(Boolean).join(" · "); }
+  function mDate(s){
+    var dt = new Date(String(s || "") + "T00:00:00");
+    return escapeHtml(String(s || "").replace(/-/g, "/")) + (isNaN(dt) ? "" : "（" + "日一二三四五六".charAt(dt.getDay()) + "）");
+  }
   function buildRecTable(headers, rows){
     var wrap = document.createElement("div");
     wrap.className = "rec-wrap";
@@ -2400,7 +2501,8 @@
     rows.forEach(function(r){
       var tr = document.createElement("tr");
       tr.className = "row" + (r.plan ? " plan" : "");
-      tr.innerHTML = r.cells.map(function(c){ return '<td' + (c.c ? ' class="' + c.c + '"' : "") + '>' + c.h + '</td>'; }).join("");
+      tr.innerHTML = r.cells.map(function(c){ return '<td' + (c.c ? ' class="' + c.c + '"' : "") + '>' + c.h + '</td>'; }).join("") + (r.m ? mobileCell(r.m) : "");
+      if (r.m) wrap.querySelector("table").classList.add("has-m");
       if (r.click) tr.addEventListener("click", r.click);
       tb.appendChild(tr);
     });
@@ -2416,6 +2518,7 @@
   function switchTab(tab){
     currentTab = tab;
     document.documentElement.setAttribute("data-curtab", tab);
+    syncTabbar(tab);
     try{ localStorage.setItem("huaLastTab", tab); }catch(e){}
     document.querySelectorAll(".tabs button").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-tab") === tab);
@@ -2432,6 +2535,38 @@
     if (tab === "annual" && document.getElementById("abSource").value !== "actual") renderAnnualBonus();
     window.scrollTo(0, 0);
   }
+  function syncTabbar(tab){
+    var inBar = !!document.querySelector('#tabbar button[data-nav="' + tab + '"]');
+    document.querySelectorAll("#tabbar button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-nav") === (inBar ? tab : "more"));
+    });
+    document.querySelectorAll("#moreGrid button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-go") === tab);
+    });
+  }
+  (function(){
+    var more = document.getElementById("moreBackdrop");
+    function closeMore(){ more.hidden = true; }
+    document.querySelectorAll("#tabbar button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var nav = b.getAttribute("data-nav");
+        if (nav !== "more"){ closeMore(); switchTab(nav); return; }
+        ["themeBtn","viewBtn"].forEach(function(id){
+          more.querySelector('[data-proxy="' + id + '"]').textContent = document.getElementById(id).textContent;
+        });
+        document.getElementById("moreInfo").textContent = [document.getElementById("drawerUser").textContent, document.getElementById("backupHint").textContent].filter(Boolean).join("　");
+        more.hidden = false;
+      });
+    });
+    document.querySelectorAll("#moreGrid button").forEach(function(b){
+      b.addEventListener("click", function(){ closeMore(); switchTab(b.getAttribute("data-go")); });
+    });
+    more.querySelectorAll("[data-proxy]").forEach(function(b){
+      b.addEventListener("click", function(){ closeMore(); document.getElementById(b.getAttribute("data-proxy")).click(); });
+    });
+    document.getElementById("moreCloseBtn").addEventListener("click", closeMore);
+    more.addEventListener("click", function(e){ if (e.target === more) closeMore(); });
+  })();
   var TAB_TITLE = { home:"MY MONEY", budget:"收支安排", salary:"薪水紀錄", utility:"水電瓦斯", annual:"年度計畫", planned:"預計大筆支出", leave:"請假", claim:"保險理賠", timeline:"年資規劃", gift:"禮尚往來", calendar:"行事曆", period:"健康" };
   var OTHER_SUBS = { claim:["claim"], timeline:["timeline"], gift:["redout", "redin"] };
   function showOtherSub(tab){
@@ -2566,7 +2701,11 @@
   function itemsTable(rows){
     return buildRecTable(["項目", { t:"金額", c:"nc" }, "轉帳日", "銀行 / 帳戶", "方式", "備註"], rows.map(function(d){
       var who = currentPerson === "combined" ? "<small>" + escapeHtml(PERSON_LABEL[d.person || "hua"]) + "</small>" : "";
-      return { click: function(){ openEdit(d); }, cells: [
+      return { click: function(){ openEdit(d); }, m: {
+        t: escapeHtml(d.name || "未命名"),
+        s: mj([currentPerson === "combined" ? escapeHtml(PERSON_LABEL[d.person || "hua"]) : "", d.transferDay ? "每月 " + escapeHtml(String(d.transferDay)) + " 日" : "", escapeHtml(d.account || ""), escapeHtml(d.method || ""), escapeHtml(d.note || "")]),
+        v: '<span style="color:' + (ITEM_KIND_COLOR[d.category] || "inherit") + ';">' + fmt(d.amount) + '</span>'
+      }, cells: [
         { c:"d", h: escapeHtml(d.name || "未命名") + who },
         { c:"nc big", h: '<span style="color:' + (ITEM_KIND_COLOR[d.category] || "inherit") + ';">' + fmt(d.amount) + '</span>' },
         { c:"nw", h: d.transferDay ? "每月 " + escapeHtml(String(d.transferDay)) + " 日" : "" },
@@ -3257,7 +3396,12 @@
       }
       var po = isBonus ? (d.payDate || "") : paidOnDate(d);
       var note = [d.historical && d.historyNote ? d.historyNote : "", d.generalNote || ""].filter(Boolean).join("\n");
-      return { plan: !isPaid, click: function(){ openEditSalary(d); }, cells: [
+      return { plan: !isPaid, click: function(){ openEditSalary(d); }, m: {
+        t: title,
+        s: mj([currentPerson === "combined" ? escapeHtml(PERSON_LABEL[d.person || "hua"]) : "", po ? "發薪 " + escapeHtml(String(po).replace(/-/g, "/")) : "", d.historical ? "歷史" : ""]),
+        v: fmt(d.amount),
+        a: '<button type="button" class="pay-toggle ' + (isPaid ? "paid" : "unpaid") + '" data-act="paid">' + (isPaid ? "✓ 已發" : "○ 未發") + '</button>'
+      }, cells: [
         { c:"d", h: title + who },
         { c:"nw", h: po ? escapeHtml(String(po).replace(/-/g, "/")) : "" },
         { c:"nw", h: '<button type="button" class="pay-toggle ' + (isPaid ? "paid" : "unpaid") + '" data-act="paid">' + (isPaid ? "✓ 已發" : "○ 未發") + '</button>' },
@@ -3272,13 +3416,13 @@
     }));
     salTbl.querySelectorAll("tbody tr").forEach(function(tr, i){
       var d = all[i], isPaid = salaryPaid(d);
-      tr.querySelector('[data-act="paid"]').addEventListener("click", async function(e){
+      tr.querySelectorAll('[data-act="paid"]').forEach(function(btn){ btn.addEventListener("click", async function(e){
         e.stopPropagation();
         if (!dbReady || !salaryCol){ showToast("尚未連線，稍後再試"); return; }
         try{
           await salaryCol.doc(d._id).set(Object.assign({}, salariesById[d._id], { paid: !isPaid, updatedAt: Date.now() }));
         }catch(err){ showToast("更新失敗，請再試一次"); }
-      });
+      }); });
     });
     list.appendChild(salTbl);
   }
@@ -3831,7 +3975,11 @@
     list.appendChild(buildRecTable(["年月", { t:"房租", c:"nc" }, { t:"水費", c:"nc" }, { t:"電費", c:"nc" }, { t:"天然氣", c:"nc" }, { t:"合計", c:"nc" }, "備註"], all.map(function(d){
       var total = (Number(d.rent)||0) + (Number(d.water)||0) + (Number(d.electric)||0) + (Number(d.gas)||0);
       var bigAmount = utilityCategoryFilterValue !== "all" ? (Number(d[utilityCategoryFilterValue])||0) : total;
-      return { click: function(){ openEditUtility(d); }, cells: [
+      return { click: function(){ openEditUtility(d); }, m: {
+        t: escapeHtml((d.year||"") + "/" + String(d.month||"").padStart(2,"0")) + (utilityCategoryFilterValue !== "all" ? "　" + UTILITY_CAT_LABEL[utilityCategoryFilterValue] : ""),
+        s: mj([d.rent ? "房租 " + fmt(d.rent) : "", d.water ? "水 " + fmt(d.water) : "", d.electric ? "電 " + fmt(d.electric) : "", d.gas ? "瓦斯 " + fmt(d.gas) : "", escapeHtml(d.note || "")]),
+        v: fmt(bigAmount)
+      }, cells: [
         { c:"d", h: escapeHtml((d.year||"") + "/" + String(d.month||"").padStart(2,"0")) },
         { c:"nc", h: mny(d.rent) }, { c:"nc", h: mny(d.water) }, { c:"nc", h: mny(d.electric) }, { c:"nc", h: mny(d.gas) },
         { c:"nc big", h: fmt(bigAmount) },
@@ -3943,7 +4091,11 @@
     list.appendChild(buildRecTable(["項目", { t:"年費用", c:"nc" }, { t:"約當月繳", c:"nc" }, "扣款月份", "備註"], all.map(function(d){
       var who = currentPerson === "combined" ? "<small>" + escapeHtml(PERSON_LABEL[d.person || "hua"]) + "</small>" : "";
       var isDue = (String(d.payMonth || "").match(/\d+/g) || []).map(Number).indexOf(thisMonth) >= 0;
-      return { click: function(){ openEditAnnualFixed(d); }, cells: [
+      return { click: function(){ openEditAnnualFixed(d); }, m: {
+        t: escapeHtml(d.name || "未命名"),
+        s: mj([isDue ? '<b style="color:var(--fixed);">本月扣款</b>' : "", currentPerson === "combined" ? escapeHtml(PERSON_LABEL[d.person || "hua"]) : "", d.monthlyAmount ? "約當月繳 " + fmt(d.monthlyAmount) : "", d.payMonth ? "扣款月份 " + escapeHtml(d.payMonth) : "", escapeHtml(d.note || "")]),
+        v: fmt(d.annualAmount)
+      }, cells: [
         { c:"d", h: escapeHtml(d.name || "未命名") + who },
         { c:"nc big", h: fmt(d.annualAmount) },
         { c:"nc", h: d.monthlyAmount ? fmt(d.monthlyAmount) : "" },
@@ -4138,7 +4290,11 @@
       return;
     }
     list.appendChild(buildRecTable(["年份", "項目", { t:"HUA", c:"nc" }, { t:"YUPAS", c:"nc" }, { t:"小計", c:"nc" }, "備註"], all.map(function(d){
-      return { click: function(){ openEditAnnualBonus(d); }, cells: [
+      return { click: function(){ openEditAnnualBonus(d); }, m: {
+        t: escapeHtml(d.name || "未命名"),
+        s: mj([d.year ? escapeHtml(String(d.year)) + " 年" : "", d.huaAmount ? "HUA " + fmt(d.huaAmount) : "", d.yupasAmount ? "YUPAS " + fmt(d.yupasAmount) : "", escapeHtml(d.note || "")]),
+        v: fmt(bonusAmountFor(d))
+      }, cells: [
         { c:"d", h: d.year ? escapeHtml(String(d.year)) + " 年" : "" },
         { h: escapeHtml(d.name || "未命名") },
         { c:"nc", h: d.huaAmount ? fmt(d.huaAmount) : "" },
@@ -4265,7 +4421,11 @@
     }
     function sd(s){ return s ? escapeHtml(String(s).replace(/-/g, "/")) : ""; }
     list.appendChild(buildRecTable(["事故日", "保險公司", "診斷 / 事由", "申請日", "理賠日", { t:"理賠金額", c:"nc" }, "備註"], all.map(function(d){
-      return { click: function(){ openEditClaim(d); }, cells: [
+      return { click: function(){ openEditClaim(d); }, m: {
+        t: escapeHtml(d.diagnosis || d.company || "理賠"),
+        s: mj([d.incidentDate ? mDate(d.incidentDate) : "", d.diagnosis ? escapeHtml(d.company || "") : "", d.payDate ? "理賠日 " + sd(d.payDate) : (d.applyDate ? "申請日 " + sd(d.applyDate) : ""), escapeHtml(d.note || "")]),
+        v: fmt(d.amount)
+      }, cells: [
         { c:"d", h: recDateCell(d.incidentDate, "") },
         { h: escapeHtml(d.company || "") },
         { h: escapeHtml(d.diagnosis || "") },
@@ -4377,7 +4537,10 @@
       return;
     }
     var tlTbl = buildRecTable(["年度", { t:"年資", c:"nc" }, { t:"年齡", c:"nc" }, "宸", "杉", "備註 / 人生規劃"], all.map(function(d){
-      return { click: function(){ openEditTimeline(d); }, cells: [
+      return { click: function(){ openEditTimeline(d); }, m: {
+        t: escapeHtml(String(d.year)) + " 年" + (d.year === nowYear ? "（今年）" : ""),
+        s: mj(["年資 " + (d.year - TENURE_BASE_YEAR) + " 年", (d.year - AGE_BASE_YEAR) + " 歲", d.songGrade ? "宸 " + escapeHtml(d.songGrade) : "", d.shanGrade ? "杉 " + escapeHtml(d.shanGrade) : "", escapeHtml(d.note || "")])
+      }, cells: [
         { c:"d", h: escapeHtml(String(d.year)) + (d.year === nowYear ? "<small>今年</small>" : "") },
         { c:"nc", h: (d.year - TENURE_BASE_YEAR) + " 年" },
         { c:"nc", h: (d.year - AGE_BASE_YEAR) + " 歲" },
@@ -4502,7 +4665,11 @@
       return;
     }
     list.appendChild(buildRecTable(["年份", "場合", "包給誰", { t:"金額", c:"nc" }, "備註"], all.map(function(d){
-      return { click: function(){ openEditRedOut(d); }, cells: [
+      return { click: function(){ openEditRedOut(d); }, m: {
+        t: escapeHtml(d.recipient || d.occasion || "紅包"),
+        s: mj([escapeHtml(String(d.year || "")) + " 年", escapeHtml(d.occasion || ""), escapeHtml(d.note || "")]),
+        v: fmt(d.amount)
+      }, cells: [
         { c:"d", h: escapeHtml(String(d.year || "")) + " 年" },
         { h: escapeHtml(d.occasion || "") },
         { h: escapeHtml(d.recipient || "") },
@@ -4642,7 +4809,11 @@
       return;
     }
     list.appendChild(buildRecTable(["年份", "場合", "給的人", "收的孩子", { t:"金額", c:"nc" }, "備註"], all.map(function(d){
-      return { click: function(){ openEditRedIn(d); }, cells: [
+      return { click: function(){ openEditRedIn(d); }, m: {
+        t: escapeHtml(d.giver || d.occasion || "紅包"),
+        s: mj([escapeHtml(String(d.year || "")) + " 年", escapeHtml(d.occasion || ""), d.child ? "給 " + escapeHtml(d.child) : "", escapeHtml(d.note || "")]),
+        v: fmt(d.amount)
+      }, cells: [
         { c:"d", h: escapeHtml(String(d.year || "")) + " 年" },
         { h: escapeHtml(d.occasion || "") },
         { h: escapeHtml(d.giver || "") },
@@ -4805,6 +4976,11 @@
       return { click: function(){
           currentFeverEpisode = (currentFeverEpisode === d._id) ? null : d._id;
           renderEpisodes(); renderFever();
+        }, m: {
+          t: escapeHtml(d.person || "") + "　" + escapeHtml(String(d.startDate || "").replace(/-/g, "/")),
+          s: mj([d.endDate ? "結束 " + escapeHtml(d.endDate.replace(/-/g, "/")) : "病程進行中", dur + " 天", entries.length + " 筆量測", escapeHtml(d.note || "")]),
+          v: maxTemp !== null ? '<span style="color:' + (maxTemp >= 38 ? "var(--fever)" : "var(--income)") + ';">' + maxTemp.toFixed(1) + '°</span>' : "",
+          a: '<button type="button" class="pay-toggle" data-act="edit">✎ 編輯</button>'
         }, cells: [
         { c:"d", h: recDateCell(d.startDate, "") },
         { c:"nw", h: d.endDate ? escapeHtml(d.endDate.replace(/-/g, "/")) : "病程進行中" },
@@ -4819,7 +4995,7 @@
     epTbl.querySelectorAll("tbody tr").forEach(function(tr, i){
       var d = all[i];
       if (d._id === currentFeverEpisode) tr.classList.add("sel");
-      tr.querySelector('[data-act="edit"]').addEventListener("click", function(e){ e.stopPropagation(); openEditEpisode(d); });
+      tr.querySelectorAll('[data-act="edit"]').forEach(function(btn){ btn.addEventListener("click", function(e){ e.stopPropagation(); openEditEpisode(d); }); });
     });
     list.appendChild(epTbl);
   }
@@ -5366,7 +5542,12 @@
       var hasTemp = d.temp !== null && d.temp !== undefined && d.temp !== "";
       var photoHtml = (d.photos && d.photos.length) ? '<div class="photo-strip" style="margin:0;">' + d.photos.map(function(p){ return '<img src="' + p + '">'; }).join("") + '</div>' : "";
       var t = hasTemp ? Number(d.temp) : null;
-      return { click: function(){ openEditFever(d); }, cells: [
+      return { click: function(){ openEditFever(d); }, m: {
+        t: mDate(d.date) + " " + escapeHtml(d.time || ""),
+        s: mj([escapeHtml(d.person || ""), d.medication ? '💊 ' + escapeHtml(d.medication) : "", escapeHtml(d.note || "")]),
+        extra: photoHtml,
+        v: t === null ? "" : '<span style="color:' + (t >= 38 ? "var(--fever)" : "var(--income)") + ';font-size:18px;">' + t.toFixed(1) + '°</span>'
+      }, cells: [
         { c:"d", h: recDateCell(d.date, "") },
         { c:"nw", h: escapeHtml(d.time || "") },
         { c:"nc", h: t === null ? "" : '<b style="color:' + (t >= 38 ? "var(--fever)" : "var(--income)") + ';font-size:15px;">' + t.toFixed(1) + '</b>' },
@@ -5829,7 +6010,11 @@
     }
     list.appendChild(buildRecTable(["日期", "假別", { t:"時數", c:"nc" }, "備註"], all.map(function(d){
       var lc = leaveColor(d.leaveType);
-      return { click: function(){ openEditLeave(d); }, cells: [
+      return { click: function(){ openEditLeave(d); }, m: {
+        t: '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + lc + ';margin-right:6px;"></span>' + escapeHtml(d.leaveType || ""),
+        s: mj([mDate(d.date), escapeHtml(d.note || "")]),
+        v: (Number(d.hours) || 0) + " hr"
+      }, cells: [
         { c:"d", h: recDateCell(d.date, "") },
         { h: '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + lc + ';margin-right:6px;"></span>' + escapeHtml(d.leaveType || "") },
         { c:"nc", h: (Number(d.hours) || 0) + " hr" },
@@ -6345,7 +6530,11 @@
     if (desc.length) cl.appendChild(buildRecTable(["開始日", "結束日", { t:"天數", c:"nc" }, { t:"距上次", c:"nc" }, "備註"], desc.map(function(c, idx){
       var prev = st.cycles[st.cycles.length - 1 - idx - 1];
       var len = dayDiff(c.startDate, cycleEnd(c)) + 1;
-      return { click: function(){ openEditCycle(c._id); }, cells: [
+      return { click: function(){ openEditCycle(c._id); }, m: {
+        t: escapeHtml(String(c.startDate || "").slice(5).replace("-", "/")) + " – " + (c.endDate ? escapeHtml(c.endDate.slice(5).replace("-", "/")) : "進行中"),
+        s: mj([escapeHtml(String(c.startDate || "").slice(0, 4)) + " 年", prev ? "距上次 " + dayDiff(prev.startDate, c.startDate) + " 天" : "", escapeHtml(c.note || "")]),
+        v: len + " 天"
+      }, cells: [
         { c:"d", h: recDateCell(c.startDate, "") },
         { c:"nw", h: c.endDate ? escapeHtml(c.endDate.replace(/-/g, "/")) : "進行中" },
         { c:"nc", h: len + " 天" },
@@ -6388,9 +6577,14 @@
         '<td class="nc">' + (d.pain || d.pain === 0 ? escapeHtml(String(d.pain)) + '/10' : "") + '</td>' +
         '<td>' + (d.medication ? '💊 ' + escapeHtml(d.medication) : "") + '</td>' +
         '<td class="nt">' + escapeHtml(d.note || "") + '</td>' +
-        '<td class="nw">' + escapeHtml(d.person || "HUA") + '</td></tr>';
+        '<td class="nw">' + escapeHtml(d.person || "HUA") + '</td>' +
+        mobileCell({
+          t: (d.symptoms || []).map(escapeHtml).join("、") || (d.medication ? "服藥紀錄" : "健康紀錄"),
+          s: mj([mDate(d.date) + " " + escapeHtml(d.time || ""), escapeHtml(d.person || "HUA"), rel ? '<span style="color:var(--period);">' + escapeHtml(rel) + '</span>' : "", d.medication ? '💊 ' + escapeHtml(d.medication) : "", escapeHtml(d.note || "")]),
+          v: d.pain || d.pain === 0 ? "痛 " + escapeHtml(String(d.pain)) : ""
+        }) + '</tr>';
     }).join("");
-    pl.innerHTML = '<div class="rec-wrap"><table class="rec-table"><thead><tr><th>日期</th><th>項目（症狀）</th><th>疼痛</th><th>服藥</th><th>備註</th><th>誰</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+    pl.innerHTML = '<div class="rec-wrap"><table class="rec-table has-m"><thead><tr><th>日期</th><th>項目（症狀）</th><th>疼痛</th><th>服藥</th><th>備註</th><th>誰</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
     pl.querySelectorAll("tr.row").forEach(function(tr){
       tr.addEventListener("click", function(){ openEditPLog(shown[Number(tr.getAttribute("data-i"))]._id); });
     });
@@ -6642,7 +6836,11 @@
     list.innerHTML = "";
     if (!shown.length){ list.innerHTML = '<div class="empty">' + (all.length ? "這個條件沒有紀錄" : "點「＋ 新增」記一次就醫") + '</div>'; return; }
     list.appendChild(buildRecTable(["日期", "科別", "看診的人", "原因 / 診斷", "醫院", "處方 / 用藥", { t:"費用", c:"nc" }, "回診", "備註"], shown.map(function(d){
-      return { click: function(){ openEditVisit(d._id); }, cells: [
+      return { click: function(){ openEditVisit(d._id); }, m: {
+        t: mj([escapeHtml(d.dept || "就醫"), escapeHtml(d.person || "")]),
+        s: mj([mDate(d.date), escapeHtml(d.reason || ""), escapeHtml(d.place || ""), d.followUp && d.followUp >= today ? "回診 " + escapeHtml(d.followUp.replace(/-/g, "/")) : ""]),
+        v: Number(d.cost) ? fmt(d.cost) : ""
+      }, cells: [
         { c:"d", h: recDateCell(d.date, "") },
         { h: escapeHtml(d.dept || "") },
         { c:"nw", h: escapeHtml(d.person || "") },
@@ -6908,7 +7106,11 @@
       }).filter(Boolean);
       if (d.device) others.push(d.device);
       var noteTxt = (!hasData && d.date > today ? "（預定）" : "") + (d.note || "");
-      return { plan: !hasData && d.date > today, click: function(){ openEditWeight(d._id); }, cells: [
+      return { plan: !hasData && d.date > today, click: function(){ openEditWeight(d._id); }, m: {
+        t: mDate(d.date),
+        s: mj([escapeHtml(agePart), nv(d, "height", 1) ? "身高 " + nv(d, "height", 1) : "", nv(d, "head", 1) ? "頭圍 " + nv(d, "head", 1) : "", nv(d, "bmi", 1) ? "BMI " + nv(d, "bmi", 1) : "", nv(d, "bodyFat", 1) ? "體脂 " + nv(d, "bodyFat", 1) + "%" : "", escapeHtml(noteTxt)]),
+        v: w === null ? "" : w.toFixed((myDob && w < 30) ? 2 : 1) + " kg"
+      }, cells: [
         { c:"d", h: recDateCell(d.date, escapeHtml(agePart)) },
         { c:"nc big", h: w === null ? "" : w.toFixed((myDob && w < 30) ? 2 : 1) },
         { c:"nc", h: nv(d, "height", 1) },
@@ -7422,7 +7624,13 @@
     }
     var tbl = buildRecTable([{ t:"已付", c:"nc" }, "日期", "項目", { t:"金額", c:"nc" }, "狀態", "備註"], shown.map(function(d){
       var isDef = !d.paid && !!d.deferred;
-      return { plan: !!d.paid, click: function(){ openEditPlanned(d); }, cells: [
+      return { plan: !!d.paid, click: function(){ openEditPlanned(d); }, m: {
+        t: escapeHtml(d.item || ""),
+        s: mj([d.date ? mDate(d.date) : "", d.paid ? "已支付" : isDef ? "暫緩中" : "未支付", escapeHtml(d.extra || ""), escapeHtml(d.note || "")]),
+        v: fmt(d.amount),
+        a: (d.paid ? "" : '<button type="button" class="pay-toggle defer-toggle' + (isDef ? " on" : "") + '" data-act="defer">' + (isDef ? "▶ 恢復" : "⏸ 暫緩") + '</button>') +
+          '<button type="button" class="chk' + (d.paid ? " on" : "") + '" data-act="paid" aria-label="切換已支付" style="position:static;">' + (d.paid ? "✓" : "") + '</button>'
+      }, cells: [
         { c:"nc", h: '<button type="button" class="chk' + (d.paid ? " on" : "") + '" data-act="paid" aria-label="切換已支付" style="position:static;">' + (d.paid ? "✓" : "") + '</button>' },
         { c:"d", h: recDateCell(d.date, "") },
         { h: '<b>' + escapeHtml(d.item || "") + '</b>' + (d.extra ? '<br><span style="color:var(--muted);font-size:12px;">' + escapeHtml(d.extra) + '</span>' : "") },
@@ -7435,20 +7643,18 @@
     shown.forEach(function(d, i){
       var isDef = !d.paid && !!d.deferred;
       var tr = trs[i];
-      var chk = tr.querySelector('[data-act="paid"]');
-      if (chk) chk.addEventListener("click", async function(e){
+      tr.querySelectorAll('[data-act="paid"]').forEach(function(chk){ chk.addEventListener("click", async function(e){
         e.stopPropagation();
         if (!dbReady || !plannedCol) return;
         try{ await plannedCol.doc(d._id).set(Object.assign({}, plannedById[d._id], { paid: !d.paid, deferred: false, updatedAt: Date.now() })); }
         catch(err){ showToast("更新失敗，請再試一次"); }
-      });
-      var defBtn = tr.querySelector('[data-act="defer"]');
-      if (defBtn) defBtn.addEventListener("click", async function(e){
+      }); });
+      tr.querySelectorAll('[data-act="defer"]').forEach(function(defBtn){ defBtn.addEventListener("click", async function(e){
         e.stopPropagation();
         if (!dbReady || !plannedCol) return;
         try{ await plannedCol.doc(d._id).set(Object.assign({}, plannedById[d._id], { deferred: !isDef, updatedAt: Date.now() })); }
         catch(err){ showToast("更新失敗，請再試一次"); }
-      });
+      }); });
     });
     list.appendChild(tbl);
   }
