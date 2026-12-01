@@ -459,20 +459,15 @@
   .acct-cell .n{ font-size:17px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .acct-cell .v{ font-size:17px; color:var(--muted); margin-top:2px; }
   .acct-cell:active{ opacity:.6; }
-  /* 表格限制高度，左右捲軸才會一直在畫面上 */
-  .rec-wrap{ overflow:auto; max-height:72vh; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); }
-  .rec-wrap::-webkit-scrollbar{ width:12px; height:14px; }
-  .rec-wrap::-webkit-scrollbar-track{ background:var(--surface-2); }
-  .rec-wrap::-webkit-scrollbar-thumb{ background:var(--muted); border-radius:8px; border:3px solid var(--surface-2); }
-  .rec-wrap .rec-table thead th{ position:sticky; top:0; z-index:3; height:34px; box-sizing:border-box; }
-  .rec-wrap .rec-table thead th:first-child{ z-index:5; }
-  .rec-wrap .rec-table td.d{ z-index:2; }
-  .rec-wrap .ie-table.flat tbody tr.addrow td{ position:sticky; top:34px; z-index:3; box-shadow:0 1px 0 var(--line); }
-  .rec-wrap .ie-table.flat tbody tr.addrow td.d{ left:0; z-index:4; background:var(--surface-2); }
-  .ie-table .ie{ scroll-margin:110px 20px 20px 150px; }
-  .ie-table.flat textarea.ie{ resize:none; overflow:hidden; }
-  .ie-table.flat textarea.ie:focus{ overflow:auto; }
-  .ie-table .clamp{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:normal; max-width:260px; font-size:12px; line-height:1.4; }
+  .rec-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); }
+  /* 網頁版限制表格高度，左右捲軸才會一直在畫面上 */
+  html[data-view="web"] .rec-wrap{ overflow:auto; max-height:72vh; }
+  html[data-view="web"] .rec-wrap::-webkit-scrollbar{ width:12px; height:14px; }
+  html[data-view="web"] .rec-wrap::-webkit-scrollbar-track{ background:var(--surface-2); }
+  html[data-view="web"] .rec-wrap::-webkit-scrollbar-thumb{ background:var(--muted); border-radius:8px; border:3px solid var(--surface-2); }
+  html[data-view="web"] .rec-wrap .rec-table thead th{ position:sticky; top:0; z-index:3; }
+  html[data-view="web"] .rec-wrap .rec-table thead th:first-child{ z-index:5; }
+  html[data-view="web"] .rec-wrap .rec-table td.d{ z-index:2; }
   html[data-view="web"][data-curtab="salary"] .wrap, html[data-view="web"][data-curtab="utility"] .wrap{ max-width:1700px; }
   .rec-table{ border-collapse:collapse; width:100%; font-size:13px; }
   .rec-table th{ background:var(--surface-2); text-align:left; padding:8px 10px; font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; }
@@ -480,33 +475,6 @@
   .rec-table tr.row{ cursor:pointer; }
   .rec-table tr.row:active td{ opacity:.6; }
   .rec-table tr.plan td{ opacity:.55; }
-  .ie-table td{ padding:6px 4px; vertical-align:middle; }
-  .ie-table td small{ display:block; padding-left:8px; }
-  .ie-table textarea.ie{ width:100%; box-sizing:border-box; min-height:0; resize:vertical; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:8px; padding:7px 8px; font-family:inherit; font-size:14px; line-height:1.35; display:block; }
-  .ie-table textarea.ie:focus{ border-color:var(--brand); outline:2px solid var(--brand); outline-offset:-1px; }
-  .ie-table.flat tbody tr:not(.addrow) .ie{ border-color:transparent; background:transparent; }
-  .ie-table.flat tbody tr:not(.addrow) .ie:hover{ border-color:var(--line); }
-  .ie-table.flat tbody tr:not(.addrow) .ie:focus{ border-color:var(--brand); background:var(--bg); }
-  .ie-table.flat td{ padding:3px 2px; }
-  .ie-table.flat tr.addrow td:nth-child(2){ min-width:112px; }
-  .ie-table.flat td.d{ padding-left:10px; white-space:nowrap; }
-  .ie-table.flat td:nth-child(1){ min-width:96px; }
-  .ie-table input.ie{ width:100%; box-sizing:border-box; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:8px; padding:7px 8px; font-family:inherit; font-size:14px; }
-  .ie-table input.ie.r{ text-align:right; -moz-appearance:textfield; }
-  .ie-table input.ie.r::-webkit-inner-spin-button, .ie-table input.ie.r::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
-  .ie-table input.ie:focus{ border-color:var(--brand); outline:2px solid var(--brand); outline-offset:-1px; }
-  .ie-table td:nth-child(1){ min-width:128px; }
-  .ie-table td.d input.ie{ font-weight:700; }
-  .ie-table tr.addrow td{ background:var(--surface-2); }
-  .ie-table tr.addrow input.ie{ border-style:dashed; }
-  .ie-table tr.sum td{ font-weight:800; padding:10px 8px; }
-  .ie-table .sal-head{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
-  .ie-table .sal-head small{ padding-left:0; }
-  .ie-table.sal-table td:nth-child(1){ min-width:128px; }
-  .ie-table.sal-table tr.addrow td:nth-child(2){ min-width:82px; white-space:normal; line-height:1.3; }
-  .ie-table.sal-table tr.addrow input.ie{ font-size:13px; padding-left:5px; padding-right:5px; }
-  .ie-table.sal-table .pay-toggle.ie-btn{ white-space:nowrap; }
-  .ie-table .ie-btn{ margin:0; min-width:34px; padding:6px 8px; }
   .rec-table .photo-strip{ display:flex; gap:4px; flex-wrap:nowrap; }
   .rec-table .photo-strip img{ width:44px; height:44px; max-width:44px; border-radius:8px; object-fit:cover; border:1px solid var(--line); display:block; flex:0 0 auto; }
   .rec-table tr.sel td{ background:var(--fever-bg); }
@@ -3214,147 +3182,7 @@
     document.getElementById("cashRange").addEventListener("change", renderSalaryCash);
   })();
 
-  // ---- 薪水快速填寫 ----
-  var sdDraft = {};
-  var sdAdding = false;
-  var SD_LABEL = { paidOn:"發薪日", baseSalary:"底薪", bonus:"效率獎金", grossAmount:"應發", absenceDeduction:"請假扣款", laborIns:"勞保", healthIns:"健保",
-    welfare:"福利金", advance:"暫支", other:"其他扣款", parking:"停車費", amount:"薪資總額", generalNote:"備註" };
-  var SD_COLS = ["baseSalary","bonus","grossAmount","absenceDeduction","laborIns","healthIns","welfare","advance","other","parking"];
-  var SD_CARRY = ["baseSalary","laborIns","healthIns","welfare","advance","other","parking"];
-  // 暫支先扣再加回，所以不影響薪資總額
-  function salaryCalcTotal(d){
-    return ["laborIns","healthIns","welfare","other","parking","absenceDeduction"].reduce(function(s, k){ return s - (Number(d[k]) || 0); }, Number(d.grossAmount) || 0);
-  }
-  function salaryNewWho(){ return currentPerson === "yupas" ? "yupas" : "hua"; }
-  function salaryTemplate(){
-    var who = salaryNewWho();
-    var rec = Object.keys(salariesById).map(function(id){ return salariesById[id]; })
-      .filter(function(d){ return d.recordType !== "bonus" && (d.person || "hua") === who && d.payDate; })
-      .sort(function(a, b){ return b.payDate.localeCompare(a.payDate); })[0];
-    var next;
-    if (rec){
-      var p = rec.payDate.slice(0, 7).split("-");
-      next = new Date(Number(p[0]), Number(p[1]), 1);
-    } else {
-      var n = new Date();
-      next = new Date(n.getFullYear(), n.getMonth() - 1, 1);
-    }
-    return { rec: rec || {}, month: next.getFullYear() + "-" + String(next.getMonth() + 1).padStart(2, "0") };
-  }
-  async function saveSalaryField(id, field, raw){
-    var cur = salariesById[id];
-    if (!cur || !dbReady || !salaryCol){ showToast("尚未連線，稍後再試"); return false; }
-    var isNum = field !== "generalNote" && field !== "paidOn";
-    var v = isNum ? ieNum(raw) : String(raw).trim();
-    if (field === "paidOn" && !/^(19|20)\d\d-\d\d-\d\d$/.test(v)){ showToast("請選擇完整的發薪日期"); return false; }
-    var isBonus = cur.recordType === "bonus";
-    var old = isNum ? (Number(cur[field]) || 0) : (field === "paidOn" ? paidOnDate(cur) : (cur[field] || ""));
-    var patch = { updatedAt: Date.now() };
-    var extra = "";
-    var wasAuto = !isBonus && (!Number(cur.amount) || Math.round(Number(cur.amount)) === Math.round(salaryCalcTotal(cur)));
-    // 薪資總額清空 = 改回自動計算
-    if (field === "amount" && !isBonus && String(raw).trim() === "" && Number(cur.grossAmount) > 0) v = salaryCalcTotal(cur);
-    if (old === v){
-      if (field === "amount" && String(raw).trim() === "") renderSalaries();
-      return true;
-    }
-    patch[field] = v;
-    if (field === "paidOn" && isBonus) patch.payDate = v;
-    if (field === "baseSalary" || field === "bonus"){
-      // 沒有拆明細的舊紀錄，應發已經是總數，不再重複加
-      if (Number(cur.baseSalary) > 0 || !(Number(cur.grossAmount) > 0)) patch.grossAmount = (Number(cur.grossAmount) || 0) + (v - old);
-      else extra = "（這筆沒有底薪明細，應發沒有跟著改）";
-    }
-    if (field !== "amount" && field !== "paidOn" && field !== "generalNote"){
-      var next = Object.assign({}, cur, patch);
-      var total = salaryCalcTotal(next);
-      if (Math.round(total) !== Math.round(salaryCalcTotal(cur))){
-        if (wasAuto && Number(next.grossAmount) > 0){ patch.amount = total; extra += "，薪資總額 " + fmt(total); }
-        else if (Number(cur.amount)) extra += "（薪資總額是手動填的，沒有跟著改）";
-      }
-    }
-    var title = isBonus ? (cur.bonusName || "獎金") : salaryMonthLabel(cur);
-    var show = field === "paidOn" ? function(x){ return String(x).replace(/-/g, "/"); } : function(x){ return ieShow(x, isNum); };
-    try{
-      await salaryCol.doc(id).set(Object.assign({}, cur, patch));
-      showToast(title + " " + SD_LABEL[field] + "：" + show(old) + " → " + show(v) + extra);
-      return true;
-    }catch(e){ showToast("儲存失敗，請再試一次"); return false; }
-  }
-  async function addSalaryInline(){
-    if (sdAdding) return;
-    var tpl = salaryTemplate(), rec = tpl.rec, who = salaryNewWho();
-    var m = /^(\d{4})-(\d{1,2})$/.exec(String(sdDraft.month || tpl.month).trim());
-    if (!m || Number(m[2]) < 1 || Number(m[2]) > 12){ showToast("薪資月份請填成 2026-12 這樣的格式"); return; }
-    var month = m[1] + "-" + String(Number(m[2])).padStart(2, "0");
-    var label = salaryMonthLabel({ payDate: month + "-01" });
-    var dup = Object.keys(salariesById).some(function(id){
-      var d = salariesById[id];
-      return d.recordType !== "bonus" && (d.person || "hua") === who && String(d.payDate || "").slice(0, 7) === month;
-    });
-    if (dup){ showToast(label + "已經有紀錄，請直接在那一列填寫"); return; }
-    if (!dbReady || !salaryCol){ showToast("尚未連線，稍後再試"); return; }
-    function typed(k){ return sdDraft[k] !== undefined && sdDraft[k] !== ""; }
-    function num(k){ return typed(k) ? ieNum(sdDraft[k]) : (SD_CARRY.indexOf(k) >= 0 ? (Number(rec[k]) || 0) : 0); }
-    var hasBreakdown = Number(rec.baseSalary) > 0;
-    var data = {
-      payDate: month + "-01", paidOn: sdDraft.paidOn || fiveOfNextMonth(month), recordType: "salary", person: who, bonusName: "", rating: "",
-      gradeRank: rec.gradeRank || "", gradeLevel: rec.gradeLevel || "",
-      baseSalary: num("baseSalary"),
-      transportAllowance: Number(rec.transportAllowance) || 0, regionAllowance: Number(rec.regionAllowance) || 0,
-      supplyAllowance: Number(rec.supplyAllowance) || 0, mealAllowance: Number(rec.mealAllowance) || 0, housingAllowance: Number(rec.housingAllowance) || 0,
-      extraItems: [], bonus: num("bonus"), absenceDeduction: num("absenceDeduction"),
-      laborIns: num("laborIns"), healthIns: num("healthIns"), welfare: num("welfare"), advance: num("advance"), other: num("other"), parking: num("parking"),
-      generalNote: String(sdDraft.generalNote || "").trim(), historical: false
-    };
-    data.grossAmount = typed("grossAmount") ? ieNum(sdDraft.grossAmount)
-      : (hasBreakdown ? ["baseSalary","transportAllowance","regionAllowance","supplyAllowance","mealAllowance","housingAllowance","bonus"].reduce(function(s, k){ return s + data[k]; }, 0) : 0);
-    data.amount = typed("amount") ? ieNum(sdDraft.amount) : (data.grossAmount > 0 ? salaryCalcTotal(data) : 0);
-    if (!data.amount){ showToast("請填「應發」或「薪資總額」"); return; }
-    var sums = { physio:0, sick:0, personal:0 };
-    leavesInPeriod(attendancePeriod(month)).forEach(function(d){
-      var k = leaveDeductKind(d.leaveType);
-      if (k) sums[k] += Number(d.hours) || 0;
-    });
-    data.leavePhysio = sums.physio; data.leaveSick = sums.sick; data.leavePersonal = sums.personal;
-    data.absenceHours = sums.physio + sums.sick + sums.personal;
-    data.paid = data.paidOn <= todayStr();
-    data.createdAt = data.updatedAt = Date.now();
-    var kept = Object.assign({}, sdDraft);
-    sdAdding = true;
-    Object.keys(sdDraft).forEach(function(k){ delete sdDraft[k]; });
-    try{
-      await salaryCol.add(data);
-      showToast("已新增 " + label + "，薪資總額 " + fmt(data.amount) + (data.absenceHours && !data.absenceDeduction ? "。這個月有請假 " + data.absenceHours + "hr，記得填請假扣款" : ""));
-    }catch(e){ Object.assign(sdDraft, kept); showToast("儲存失敗，請再試一次"); }
-    sdAdding = false;
-    renderSalaries();
-  }
-  function salaryAddRow(body){
-    var tpl = salaryTemplate(), rec = tpl.rec;
-    var month = ieDraft(sdDraft, "month", "text", tpl.month, addSalaryInline);
-    month.setAttribute("aria-label", "新增列：薪資月份");
-    var paid = ieDraft(sdDraft, "paidOn", "date", "發薪日", addSalaryInline);
-    var cells = [
-      { c:"d", node: month, after: '<small style="color:var(--muted);">＋ 新增' + (currentPerson === "combined" ? "到 HUA" : "月份") + '</small>' },
-      { html: '<small style="color:var(--muted);">發薪日空白＝次月5日</small>' },
-      { node: paid },
-      { node: ieDraft(sdDraft, "amount", "number", "自動", addSalaryInline) },
-      { node: ieButton("＋ 新增", "新增這個月的薪水", addSalaryInline) }
-    ];
-    SD_COLS.forEach(function(k){
-      var hint = SD_CARRY.indexOf(k) >= 0 && Number(rec[k]) ? "沿用 " + Number(rec[k]).toLocaleString("en-US") : (k === "grossAmount" && Number(rec.baseSalary) > 0 ? "自動" : SD_LABEL[k]);
-      cells.push({ node: ieDraft(sdDraft, k, "number", hint, addSalaryInline) });
-    });
-    cells.push({ node: ieDraft(sdDraft, "generalNote", "text", "按 Enter 新增", addSalaryInline) });
-    cells.push({ html: "" });
-    ieRow(body, cells, "addrow");
-  }
-
   function renderSalaries(){
-    ieKeepFocus(document.getElementById("salaryList"), drawSalaries);
-  }
-  function drawSalaries(){
     renderSalaryCash();
     renderSalaryCompare();
     if (!document.getElementById("baseHistBody").hidden) renderBaseHistory();
@@ -3401,15 +3229,22 @@
     var totalLabel = (salaryYearFilterValue === "all" && salaryTypeFilterValue === "all" && salaryPaidFilterValue === "all") ? "總額" : "篩選總額";
     document.getElementById("salaryFilteredTotal").textContent = totalLabel + " " + fmt(filteredTotal);
 
-    var tbl = ieTable([["薪資月份", 128], ["狀態", 82], ["發薪日", 142], ["薪資總額", 100, "nc"], ["入帳", 90, "nc"], ["底薪", 92, "nc"], ["效率獎金", 86, "nc"], ["應發", 92, "nc"], ["請假扣款", 82, "nc"],
-      ["勞保", 78, "nc"], ["健保", 78, "nc"], ["福利金", 78, "nc"], ["暫支", 84, "nc"], ["其他扣款", 82, "nc"], ["停車費", 76, "nc"], ["備註", 200], ["明細", 160]]);
-    tbl.wrap.querySelector("table").classList.add("flat", "sal-table");
-    if (salaryTypeFilterValue !== "bonus") salaryAddRow(tbl.body);
-    all.forEach(function(d){
+    if (!all.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = allUnfiltered.length
+        ? (salaryYearFilterValue + " 年沒有薪水紀錄")
+        : "每月薪資單出來後，點右下角 ＋ 記一筆";
+      list.appendChild(e);
+      return;
+    }
+    function mny2(v){ return Number(v) ? fmt(v) : ""; }
+    var salTbl = buildRecTable(["薪資月份", "發薪日", "狀態", { t:"應發", c:"nc" }, { t:"扣款", c:"nc" }, { t:"暫支", c:"nc" }, { t:"入帳", c:"nc" }, { t:"薪資總額", c:"nc" }, "明細", "備註"], all.map(function(d){
       var isBonus = d.recordType === "bonus";
       var isPaid = salaryPaid(d);
       var title = isBonus ? escapeHtml(d.bonusName || "獎金") + " 🎁" : escapeHtml(salaryMonthLabel(d));
       var who = currentPerson === "combined" ? "<small>" + escapeHtml(PERSON_LABEL[d.person || "hua"]) + (d.historical ? "　歷史" : "") + "</small>" : (d.historical ? "<small>歷史</small>" : "");
+      var deductionTotal = (Number(d.laborIns)||0) + (Number(d.healthIns)||0) + (Number(d.welfare)||0) + (Number(d.advance)||0) + (Number(d.other)||0) + (Number(d.parking)||0);
       var leaveHours = (Number(d.leavePhysio)||0) + (Number(d.leaveSick)||0) + (Number(d.leavePersonal)||0);
       var advAmt = Number(d.advance) || 0;
       var detail = [];
@@ -3420,39 +3255,32 @@
         if (d.rating) detail.push("考績 " + d.rating);
         if (d.gradeRank || d.gradeLevel) detail.push("職等 " + (d.gradeRank || "-") + "等" + (d.gradeLevel || "-") + "級");
       }
-      var name = isBonus ? (d.bonusName || "獎金") : salaryMonthLabel(d);
-      function cell(field, type){
-        var val = field === "paidOn" ? paidOnDate(d) : field === "generalNote" ? (d.generalNote || "") : (d[field] || "");
-        return { node: ieInput({ key:d._id + "|" + field, type:type || "number", value:val, placeholder:"－", label:name + " " + SD_LABEL[field], onSave:function(v){ return saveSalaryField(d._id, field, v); } }) };
-      }
-      var payBtn = ieButton(isPaid ? "✓ 已發" : "○ 未發", name + " 切換已發／未發", async function(){
+      var po = isBonus ? (d.payDate || "") : paidOnDate(d);
+      var note = [d.historical && d.historyNote ? d.historyNote : "", d.generalNote || ""].filter(Boolean).join("\n");
+      return { plan: !isPaid, click: function(){ openEditSalary(d); }, cells: [
+        { c:"d", h: title + who },
+        { c:"nw", h: po ? escapeHtml(String(po).replace(/-/g, "/")) : "" },
+        { c:"nw", h: '<button type="button" class="pay-toggle ' + (isPaid ? "paid" : "unpaid") + '" data-act="paid">' + (isPaid ? "✓ 已發" : "○ 未發") + '</button>' },
+        { c:"nc", h: isBonus ? "" : mny2(d.grossAmount) },
+        { c:"nc", h: isBonus ? "" : mny2(deductionTotal) },
+        { c:"nc", h: isBonus ? "" : mny2(advAmt) },
+        { c:"nc", h: isBonus ? "" : (advAmt ? fmt((Number(d.amount) || 0) - advAmt) : "") },
+        { c:"nc big", h: fmt(d.amount) },
+        { c:"nt", h: escapeHtml(detail.join("　")) },
+        { c:"nt", h: escapeHtml(note) }
+      ] };
+    }));
+    salTbl.querySelectorAll("tbody tr").forEach(function(tr, i){
+      var d = all[i], isPaid = salaryPaid(d);
+      tr.querySelector('[data-act="paid"]').addEventListener("click", async function(e){
+        e.stopPropagation();
         if (!dbReady || !salaryCol){ showToast("尚未連線，稍後再試"); return; }
         try{
           await salaryCol.doc(d._id).set(Object.assign({}, salariesById[d._id], { paid: !isPaid, updatedAt: Date.now() }));
         }catch(err){ showToast("更新失敗，請再試一次"); }
       });
-      payBtn.classList.add(isPaid ? "paid" : "unpaid");
-      var head = document.createElement("div");
-      head.className = "sal-head";
-      head.innerHTML = '<span>' + title + who + '</span>';
-      head.appendChild(ieButton("✎", name + " 完整編輯（津貼、其他核發、考績、職等、刪除）", function(){ openEditSalary(salariesById[d._id] ? Object.assign({}, salariesById[d._id], { _id: d._id }) : d); }));
-      var noteCell = cell("generalNote", "textarea");
-      if (d.historical && d.historyNote) detail.push(d.historyNote);
-      var cells = [ { c:"d", node: head }, { node: payBtn }, cell("paidOn", "date") ];
-      cells.push(cell("amount"));
-      cells.push({ c:"nc", html: !isBonus && advAmt ? fmt((Number(d.amount) || 0) - advAmt) : "" });
-      SD_COLS.forEach(function(field){ cells.push(isBonus ? { html:"" } : cell(field)); });
-      cells.push(noteCell);
-      cells.push({ c:"nt", html: '<div class="clamp" title="' + escapeHtml(detail.join("　")) + '">' + escapeHtml(detail.join("　")) + '</div>' });
-      ieRow(tbl.body, cells);
     });
-    if (!all.length){
-      var emptyText = allUnfiltered.length ? "這個篩選條件下沒有紀錄" : "在上面那一列記第一個月";
-      var emptyRow = document.createElement("tr");
-      emptyRow.innerHTML = '<td class="d">' + escapeHtml(emptyText) + '</td><td colspan="16"></td>';
-      tbl.body.appendChild(emptyRow);
-    }
-    list.appendChild(tbl.wrap);
+    list.appendChild(salTbl);
   }
 
   var SALARY_NUM_FIELDS = ["sBaseSalary","sTransport","sRegion","sSupply","sMeal","sHousing","sBonus","sGrossAmount","sAbsenceHours","sAbsenceDeduction",
@@ -3963,51 +3791,7 @@
     });
   });
 
-  var utDraft = {};
-  var utAdding = false;
-  var UT_MONEY = ["rent","water","electric","gas"];
-  function utilityDefaults(){
-    var latest = Object.keys(utilitiesById).map(function(id){ return utilitiesById[id]; })
-      .sort(function(a, b){ return ((b.year||0)*100 + (b.month||0)) - ((a.year||0)*100 + (a.month||0)); })[0];
-    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
-    if (latest && latest.year && latest.month){
-      y = Number(latest.year); m = Number(latest.month) + 1;
-      if (m > 12){ m = 1; y++; }
-    }
-    return { ym: y + "-" + String(m).padStart(2, "0"), rent: latest ? (Number(latest.rent) || 0) : 0 };
-  }
-  function saveUtilityField(id, field, raw){
-    var cur = utilitiesById[id] || {};
-    var isNum = field !== "note";
-    var v = isNum ? ieNum(raw) : String(raw).trim();
-    var title = cur.year + "/" + String(cur.month || "").padStart(2, "0");
-    return ieSaveField(utilityCol, utilitiesById, id, field, v, isNum, title, field === "note" ? "備註" : UTILITY_CAT_LABEL[field]);
-  }
-  async function addUtilityInline(){
-    if (utAdding) return;
-    var def = utilityDefaults();
-    var ym = /^(\d{4})-(\d{1,2})$/.exec(String(utDraft.ym || def.ym).trim());
-    var year = ym ? Number(ym[1]) : 0, month = ym ? Number(ym[2]) : 0;
-    if (!year || month < 1 || month > 12){ showToast("年月請填成 2027-01 這樣的格式"); return; }
-    var dup = Object.keys(utilitiesById).some(function(id){ return Number(utilitiesById[id].year) === year && Number(utilitiesById[id].month) === month; });
-    var label = year + "/" + String(month).padStart(2, "0");
-    if (dup){ showToast(label + " 已經有紀錄，請直接在那一列填寫"); return; }
-    if (!dbReady || !utilityCol){ showToast("尚未連線，稍後再試"); return; }
-    var rentTyped = utDraft.rent !== undefined && utDraft.rent !== "";
-    var data = { year:year, month:month, rent: rentTyped ? ieNum(utDraft.rent) : def.rent, water: ieNum(utDraft.water), electric: ieNum(utDraft.electric), gas: ieNum(utDraft.gas),
-      note: String(utDraft.note || "").trim(), createdAt: Date.now(), updatedAt: Date.now() };
-    var kept = Object.assign({}, utDraft);
-    utAdding = true;
-    Object.keys(utDraft).forEach(function(k){ delete utDraft[k]; });
-    try{ await utilityCol.add(data); showToast("已新增 " + label + "，房租 " + fmt(data.rent)); }
-    catch(e){ Object.assign(utDraft, kept); showToast("儲存失敗，請再試一次"); }
-    utAdding = false;
-    renderUtilities();
-  }
   function renderUtilities(){
-    ieKeepFocus(document.getElementById("utilityList"), drawUtilities);
-  }
-  function drawUtilities(){
     var list = document.getElementById("utilityList");
     list.innerHTML = "";
     var allUnfiltered = Object.keys(utilitiesById).map(function(id){
@@ -4036,40 +3820,24 @@
     document.getElementById("utilityFilteredTotal").textContent =
       (isFiltered ? "篩選總額 " : "總額 ") + fmt(filteredTotal);
 
-    var tbl = ieTable([["年月", 100], ["房租", 112, "nc"], ["水費", 80, "nc"], ["電費", 80, "nc"], ["天然氣", 80, "nc"], ["合計", 90, "nc"], ["備註", 220], ["", 44]]);
-    tbl.wrap.querySelector("table").classList.add("flat");
-    var def = utilityDefaults();
-    var ymInput = ieDraft(utDraft, "ym", "text", def.ym, addUtilityInline);
-    ymInput.setAttribute("aria-label", "新增列：年月");
-    ieRow(tbl.body, [
-      { c:"d", node: ymInput, after: '<small style="color:var(--muted);">＋ 新增月份</small>' },
-      { node: ieDraft(utDraft, "rent", "number", def.rent ? "沿用 " + def.rent.toLocaleString("en-US") : "房租", addUtilityInline) },
-      { node: ieDraft(utDraft, "water", "number", "水費", addUtilityInline) },
-      { node: ieDraft(utDraft, "electric", "number", "電費", addUtilityInline) },
-      { node: ieDraft(utDraft, "gas", "number", "天然氣", addUtilityInline) },
-      { html:"" },
-      { node: ieDraft(utDraft, "note", "text", "按 Enter 新增", addUtilityInline) },
-      { node: ieButton("＋", "新增這個月份", addUtilityInline) }
-    ], "addrow");
-    all.forEach(function(d){
+    if (!all.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = allUnfiltered.length ? "這個篩選條件下沒有紀錄" : "點右下角 ＋ 記一筆水電瓦斯支出";
+      list.appendChild(e);
+      return;
+    }
+    function mny(v){ return Number(v) ? fmt(v) : ""; }
+    list.appendChild(buildRecTable(["年月", { t:"房租", c:"nc" }, { t:"水費", c:"nc" }, { t:"電費", c:"nc" }, { t:"天然氣", c:"nc" }, { t:"合計", c:"nc" }, "備註"], all.map(function(d){
       var total = (Number(d.rent)||0) + (Number(d.water)||0) + (Number(d.electric)||0) + (Number(d.gas)||0);
       var bigAmount = utilityCategoryFilterValue !== "all" ? (Number(d[utilityCategoryFilterValue])||0) : total;
-      var label = (d.year||"") + "/" + String(d.month||"").padStart(2,"0");
-      function cell(field){
-        return { node: ieInput({ key:d._id + "|" + field, type:"number", value:d[field] || "", placeholder:"－", label:label + " " + UTILITY_CAT_LABEL[field], onSave:function(v){ return saveUtilityField(d._id, field, v); } }) };
-      }
-      ieRow(tbl.body, [
-        { c:"d", html: escapeHtml(label) }
-      ].concat(UT_MONEY.map(cell), [
-        { c:"nc big", html: fmt(bigAmount) },
-        { node: ieInput({ key:d._id + "|note", type:"textarea", value:d.note || "", placeholder:"－", label:label + " 備註", onSave:function(v){ return saveUtilityField(d._id, "note", v); } }) },
-        { node: ieButton("✎", label + " 更多（改年月、複製、刪除）", function(){ openEditUtility(d); }) }
-      ]));
-    });
-    if (!all.length){
-      ieRow(tbl.body, [{ c:"d", html: allUnfiltered.length ? "這個篩選條件下沒有紀錄" : "在上面那一列記第一個月" }].concat(["","","","","","",""].map(function(){ return { html:"" }; })));
-    }
-    list.appendChild(tbl.wrap);
+      return { click: function(){ openEditUtility(d); }, cells: [
+        { c:"d", h: escapeHtml((d.year||"") + "/" + String(d.month||"").padStart(2,"0")) },
+        { c:"nc", h: mny(d.rent) }, { c:"nc", h: mny(d.water) }, { c:"nc", h: mny(d.electric) }, { c:"nc", h: mny(d.gas) },
+        { c:"nc big", h: fmt(bigAmount) },
+        { c:"nt", h: escapeHtml(d.note || "") }
+      ] };
+    })));
   }
 
   // ---- 每年固定支出 ----
@@ -4152,9 +3920,6 @@
   });
 
   function renderAnnualFixed(){
-    ieKeepFocus(document.getElementById("annualFixedList"), drawAnnualFixed);
-  }
-  function drawAnnualFixed(){
     var list = document.getElementById("annualFixedList");
     list.innerHTML = "";
     var all = Object.keys(annualFixedById).map(function(id){
@@ -4168,230 +3933,24 @@
     document.getElementById("annualFixedCount").textContent = all.length ? "(" + all.length + ")" : "";
     var total = all.reduce(function(s,d){ return s + (Number(d.annualAmount)||0); }, 0);
     document.getElementById("annualFixedTotal").textContent = fmt(total);
+    if (!all.length){
+      var e = document.createElement("div");
+      e.className = "empty"; e.textContent = "點「＋ 新增」記一筆每年固定支出，例如保險費、車險";
+      list.appendChild(e);
+      return;
+    }
     var thisMonth = new Date().getMonth() + 1;
-    function monthOf(d){ return Number(d.monthlyAmount) || (Number(d.annualAmount) || 0) / 12; }
-    var tbl = ieTable([["項目", 130], ["年費用", 100, "nc"], ["每月該存", 100, "nc"], ["扣款月份", 100], ["備註", 160], ["", 44]]);
-    all.forEach(function(d){
-      var save = function(field, raw){ return saveAnnualFixedField(d._id, field, raw); };
-      var due = String(d.payMonth || "").match(/\d+/g) || [];
-      var isDue = due.map(Number).indexOf(thisMonth) >= 0;
+    list.appendChild(buildRecTable(["項目", { t:"年費用", c:"nc" }, { t:"約當月繳", c:"nc" }, "扣款月份", "備註"], all.map(function(d){
       var who = currentPerson === "combined" ? "<small>" + escapeHtml(PERSON_LABEL[d.person || "hua"]) + "</small>" : "";
-      ieRow(tbl.body, [
-        { c:"d", node: ieInput({ key:d._id + "|name", value:d.name || "", label:"項目名稱", onSave:function(v){ return save("name", v); } }), after: who },
-        { node: ieInput({ key:d._id + "|annualAmount", type:"number", value:d.annualAmount || "", label:"年費用", onSave:function(v){ return save("annualAmount", v); } }) },
-        { node: ieInput({ key:d._id + "|monthlyAmount", type:"number", value:d.monthlyAmount || "", placeholder:"自動 " + Math.round((Number(d.annualAmount) || 0) / 12).toLocaleString("en-US"), label:"每月該存", onSave:function(v){ return save("monthlyAmount", v); } }) },
-        { node: ieInput({ key:d._id + "|payMonth", value:d.payMonth || "", placeholder:"例 3、9", label:"扣款月份", onSave:function(v){ return save("payMonth", v); } }), after: isDue ? '<small style="color:var(--fixed); font-weight:700;">本月扣款</small>' : "" },
-        { node: ieInput({ key:d._id + "|note", type:"textarea", value:d.note || "", label:"備註", onSave:function(v){ return save("note", v); } }) },
-        { node: ieButton("✎", "更多（複製、刪除、負責人）", function(){ openEditAnnualFixed(d); }) }
-      ]);
-    });
-    var autoHint = function(){ var v = Number(afDraft.annualAmount); return v ? "自動 " + Math.round(v / 12).toLocaleString("en-US") : "自動算"; };
-    var mDraft = ieDraft(afDraft, "monthlyAmount", "number", autoHint(), addAnnualFixedInline);
-    var aDraft = ieDraft(afDraft, "annualAmount", "number", "年費用", addAnnualFixedInline);
-    aDraft.addEventListener("input", function(){ mDraft.placeholder = autoHint(); });
-    var newWho = currentPerson === "combined" ? "<small>新增到 HUA</small>" : "";
-    ieRow(tbl.body, [
-      { c:"d", node: ieDraft(afDraft, "name", "text", "＋ 新增項目", addAnnualFixedInline), after: newWho },
-      { node: aDraft }, { node: mDraft },
-      { node: ieDraft(afDraft, "payMonth", "text", "扣款月份", addAnnualFixedInline) },
-      { node: ieDraft(afDraft, "note", "text", "按 Enter 新增", addAnnualFixedInline) },
-      { node: ieButton("＋", "新增這一項", addAnnualFixedInline) }
-    ], "addrow");
-    var monthTotal = all.reduce(function(s, d){ return s + monthOf(d); }, 0);
-    ieRow(tbl.body, [
-      { c:"d", html:"合計" }, { c:"nc big", html: fmt(total) }, { c:"nc big", html: fmt(monthTotal) }, { html:"" }, { html:"" }, { html:"" }
-    ], "sum");
-    list.appendChild(tbl.wrap);
-  }
-  var afDraft = {}, abDraft = {};
-  var ieRendering = false;
-  function ieTable(cols){
-    var wrap = document.createElement("div");
-    wrap.className = "rec-wrap";
-    var table = document.createElement("table");
-    table.className = "rec-table ie-table";
-    table.innerHTML = '<colgroup>' + cols.map(function(c){ return '<col style="min-width:' + c[1] + 'px; width:' + c[1] + 'px;">'; }).join("") + '</colgroup><thead><tr>' +
-      cols.map(function(c){ return '<th' + (c[2] ? ' class="' + c[2] + '"' : "") + '>' + escapeHtml(c[0]) + '</th>'; }).join("") + '</tr></thead><tbody></tbody>';
-    wrap.appendChild(table);
-    return { wrap: wrap, body: table.querySelector("tbody") };
-  }
-  function ieRow(body, cells, cls){
-    var tr = document.createElement("tr");
-    if (cls) tr.className = cls;
-    cells.forEach(function(c){
-      var td = document.createElement("td");
-      if (c.c) td.className = c.c;
-      if (c.node) td.appendChild(c.node); else td.innerHTML = c.html || "";
-      if (c.after) td.insertAdjacentHTML("beforeend", c.after);
-      tr.appendChild(td);
-    });
-    body.appendChild(tr);
-    return tr;
-  }
-  function ieInput(o){
-    var multi = o.type === "textarea";
-    var el = document.createElement(multi ? "textarea" : "input");
-    if (!multi) el.type = o.type || "text";
-    if (o.type === "number") el.inputMode = "decimal";
-    el.className = "ie" + (o.type === "number" ? " r" : "");
-    el.value = o.value;
-    if (multi) el.rows = Math.min(5, Math.max(1, String(o.value).split("\n").reduce(function(n, line){ return n + Math.max(1, Math.ceil(line.length / 20)); }, 0)));
-    el.placeholder = o.placeholder || "";
-    el.setAttribute("aria-label", o.label || "");
-    el.setAttribute("data-k", o.key);
-    // 用欄位實際呈現的值比對，沒改過就不會存檔
-    el.dataset.orig = el.value;
-    if (o.type === "number"){
-      // 捲動表格時，滾輪不能改到金額
-      el.addEventListener("wheel", function(){ if (document.activeElement === el) el.blur(); }, { passive:true });
-      el.addEventListener("focus", function(){ setTimeout(function(){ if (document.activeElement === el && el.value === el.dataset.orig) el.select(); }, 0); });
-    }
-    if (multi){
-      var shortRows = el.rows;
-      el.rows = 1;
-      el.addEventListener("focus", function(){ el.rows = Math.max(2, shortRows); });
-      el.addEventListener("blur", function(){ el.rows = 1; el.scrollTop = 0; });
-      el.title = el.value;
-    }
-    el.addEventListener("keydown", function(e){
-      if (!multi && (e.key === "ArrowUp" || e.key === "ArrowDown")){
-        // 像試算表一樣，上下鍵移到同一欄的上一列／下一列
-        e.preventDefault();
-        var td = el.closest("td"), tr = td.parentNode, col = Array.prototype.indexOf.call(tr.children, td);
-        var row = tr, target = null;
-        while (!target && (row = e.key === "ArrowUp" ? row.previousElementSibling : row.nextElementSibling)){
-          if (!row.classList.contains("addrow") && row.children[col]) target = row.children[col].querySelector(".ie");
-        }
-        if (target) target.focus(); else el.blur();
-        return;
-      }
-      if (e.key === "Enter" && !e.isComposing && !(multi && e.shiftKey)){ e.preventDefault(); el.blur(); }
-      if (e.key === "Escape"){ el.value = el.dataset.orig; el.blur(); }
-    });
-    // 日期欄打年份的途中就會觸發 change，只在離開欄位時存
-    if (o.type !== "date") el.addEventListener("change", commit);
-    el.addEventListener("blur", commit);
-    function commit(){
-      if (ieRendering || el.value === el.dataset.orig) return;
-      var before = el.dataset.orig, typed = el.value;
-      el.dataset.orig = typed;
-      // 等游標移到下一格再存，避免重畫時把正要點的格子換掉
-      setTimeout(function(){
-        o.onSave(typed).then(function(ok){
-          if (ok) return;
-          el.value = before; el.dataset.orig = before;
-          var now = document.querySelector('[data-k="' + o.key + '"]');
-          if (now && now !== el){ now.value = before; now.dataset.orig = before; }
-        });
-      }, 180);
-    }
-    return el;
-  }
-  function ieDraft(store, field, type, placeholder, onEnter){
-    var el = document.createElement("input");
-    el.type = type;
-    if (type === "number") el.inputMode = "decimal";
-    el.className = "ie draft" + (type === "number" ? " r" : "");
-    el.value = store[field] === undefined ? "" : store[field];
-    el.placeholder = placeholder;
-    el.setAttribute("aria-label", "新增列：" + placeholder);
-    el.setAttribute("data-k", (store === afDraft ? "afnew|" : store === abDraft ? "abnew|" : store === sdDraft ? "sdnew|" : "utnew|") + field);
-    el.addEventListener("input", function(){ store[field] = el.value; });
-    el.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); onEnter(); } });
-    return el;
-  }
-  function ieButton(text, label, fn){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "pay-toggle ie-btn"; b.textContent = text;
-    b.setAttribute("aria-label", label); b.title = label;
-    b.addEventListener("click", fn);
-    return b;
-  }
-  // 資料同步會重畫表格，這裡保住正在打字的那一格
-  function ieKeepFocus(container, draw){
-    var ae = document.activeElement, key = null, val = null, dirty = false;
-    if (ae && container.contains(ae) && ae.getAttribute("data-k")){
-      key = ae.getAttribute("data-k"); val = ae.value;
-      dirty = ae.dataset.orig !== undefined && ae.value !== ae.dataset.orig;
-    }
-    var oldWrap = container.querySelector(".rec-wrap");
-    var sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
-    ieRendering = true;
-    try{ draw(); } finally { ieRendering = false; }
-    var newWrap = container.querySelector(".rec-wrap");
-    if (newWrap){ newWrap.scrollLeft = sl; newWrap.scrollTop = st; }
-    if (!key) return;
-    var next = container.querySelector('[data-k="' + key + '"]');
-    if (!next) return;
-    if (dirty) next.value = val;
-    next.focus({ preventScroll: true });
-    try{ next.setSelectionRange(next.value.length, next.value.length); }catch(e){}
-  }
-  function ieNum(raw){ var n = parseFloat(raw); return isNaN(n) ? 0 : n; }
-  function ieShow(v, isNum){ return isNum ? fmt(v) : (v || "（空白）"); }
-  async function ieSaveField(col, byId, id, field, value, isNum, title, label){
-    var cur = byId[id];
-    if (!cur || !dbReady || !col){ showToast("尚未連線，稍後再試"); return false; }
-    var old = isNum ? (Number(cur[field]) || 0) : (cur[field] || "");
-    if (old === value) return true;
-    var patch = { updatedAt: Date.now() };
-    patch[field] = value;
-    try{
-      await col.doc(id).set(Object.assign({}, cur, patch));
-      showToast(title + " " + label + "：" + ieShow(old, isNum) + " → " + ieShow(value, isNum));
-      return true;
-    }catch(e){ showToast("儲存失敗，請再試一次"); return false; }
-  }
-  var AF_LABEL = { name:"名稱", annualAmount:"年費用", monthlyAmount:"每月該存", payMonth:"扣款月份", note:"備註" };
-  var AB_LABEL = { year:"年份", name:"用途", huaAmount:"HUA", yupasAmount:"YUPAS", note:"備註" };
-  function saveAnnualFixedField(id, field, raw){
-    var isNum = field === "annualAmount" || field === "monthlyAmount";
-    var v = isNum ? ieNum(raw) : String(raw).trim();
-    if (field === "name" && !v){ showToast("項目名稱不能空白"); return Promise.resolve(false); }
-    return ieSaveField(annualFixedCol, annualFixedById, id, field, v, isNum, (annualFixedById[id] || {}).name || "", AF_LABEL[field]);
-  }
-  function saveAnnualBonusField(id, field, raw){
-    var isNum = field === "huaAmount" || field === "yupasAmount" || field === "year";
-    var v = isNum ? ieNum(raw) : String(raw).trim();
-    if (field === "name" && !v){ showToast("用途名稱不能空白"); return Promise.resolve(false); }
-    if (field === "year" && !v){ showToast("請輸入年份"); return Promise.resolve(false); }
-    var title = (annualBonusById[id] || {}).name || "";
-    if (field === "year"){
-      return ieSaveField(annualBonusCol, annualBonusById, id, field, v, true, title, AB_LABEL[field]).then(function(ok){ if (ok) showToast(title + " 年份改為 " + v); return ok; });
-    }
-    return ieSaveField(annualBonusCol, annualBonusById, id, field, v, isNum, title, AB_LABEL[field]);
-  }
-  var ieAdding = false;
-  async function addAnnualFixedInline(){
-    if (ieAdding) return;
-    var name = String(afDraft.name || "").trim();
-    if (!name){ showToast("先填項目名稱"); return; }
-    if (!dbReady || !annualFixedCol){ showToast("尚未連線，稍後再試"); return; }
-    var data = { name:name, person: currentPerson === "yupas" ? "yupas" : "hua", annualAmount: ieNum(afDraft.annualAmount), monthlyAmount: ieNum(afDraft.monthlyAmount),
-      payMonth: String(afDraft.payMonth || "").trim(), note: String(afDraft.note || "").trim(), createdAt: Date.now(), updatedAt: Date.now() };
-    var kept = Object.assign({}, afDraft);
-    ieAdding = true;
-    Object.keys(afDraft).forEach(function(k){ delete afDraft[k]; });
-    try{ await annualFixedCol.add(data); showToast("已新增 " + name); }
-    catch(e){ Object.assign(afDraft, kept); showToast("儲存失敗，請再試一次"); }
-    ieAdding = false;
-    renderAnnualFixed();
-  }
-  async function addAnnualBonusInline(){
-    if (ieAdding) return;
-    var name = String(abDraft.name || "").trim();
-    if (!name){ showToast("先填用途名稱"); return; }
-    var year = ieNum(abDraft.year || (annualBonusYearFilterValue !== "all" ? annualBonusYearFilterValue : new Date().getFullYear()));
-    if (!year){ showToast("請輸入年份"); return; }
-    if (!dbReady || !annualBonusCol){ showToast("尚未連線，稍後再試"); return; }
-    var data = { year:year, name:name, huaAmount: ieNum(abDraft.huaAmount), yupasAmount: ieNum(abDraft.yupasAmount), note: String(abDraft.note || "").trim(), createdAt: Date.now(), updatedAt: Date.now() };
-    var kept = Object.assign({}, abDraft);
-    ieAdding = true;
-    Object.keys(abDraft).forEach(function(k){ delete abDraft[k]; });
-    try{ await annualBonusCol.add(data); showToast("已新增 " + name); }
-    catch(e){ Object.assign(abDraft, kept); showToast("儲存失敗，請再試一次"); }
-    ieAdding = false;
-    renderAnnualBonus();
+      var isDue = (String(d.payMonth || "").match(/\d+/g) || []).map(Number).indexOf(thisMonth) >= 0;
+      return { click: function(){ openEditAnnualFixed(d); }, cells: [
+        { c:"d", h: escapeHtml(d.name || "未命名") + who },
+        { c:"nc big", h: fmt(d.annualAmount) },
+        { c:"nc", h: d.monthlyAmount ? fmt(d.monthlyAmount) : "" },
+        { c:"nw", h: escapeHtml(d.payMonth || "") + (isDue ? '<br><b style="color:var(--fixed);">本月扣款</b>' : "") },
+        { c:"nt", h: escapeHtml(d.note || "") }
+      ] };
+    })));
   }
   function annualBonusEstimate(months){
     var saved = {};
@@ -4520,9 +4079,6 @@
   });
 
   function renderAnnualBonus(){
-    ieKeepFocus(document.getElementById("annualBonusList"), drawAnnualBonus);
-  }
-  function drawAnnualBonus(){
     var list = document.getElementById("annualBonusList");
     list.innerHTML = "";
     var allUnfiltered = Object.keys(annualBonusById).map(function(id){
@@ -4574,35 +4130,23 @@
     remainEl.textContent = fmtSigned(remain);
     remainEl.className = "v num " + (remain >= 0 ? "pos" : "neg");
 
-    var tbl = ieTable([["用途", 130], ["年份", 76], ["HUA", 100, "nc"], ["YUPAS", 100, "nc"], ["兩人合計", 96, "nc"], ["備註", 150], ["", 44]]);
-    all.forEach(function(d){
-      var save = function(field, raw){ return saveAnnualBonusField(d._id, field, raw); };
-      ieRow(tbl.body, [
-        { c:"d", node: ieInput({ key:d._id + "|name", value:d.name || "", label:"用途", onSave:function(v){ return save("name", v); } }) },
-        { node: ieInput({ key:d._id + "|year", type:"number", value:d.year || "", label:"年份", onSave:function(v){ return save("year", v); } }) },
-        { node: ieInput({ key:d._id + "|huaAmount", type:"number", value:d.huaAmount || "", placeholder:"0", label:"HUA 金額", onSave:function(v){ return save("huaAmount", v); } }) },
-        { node: ieInput({ key:d._id + "|yupasAmount", type:"number", value:d.yupasAmount || "", placeholder:"0", label:"YUPAS 金額", onSave:function(v){ return save("yupasAmount", v); } }) },
-        { c:"nc big", html: fmt((Number(d.huaAmount) || 0) + (Number(d.yupasAmount) || 0)) },
-        { node: ieInput({ key:d._id + "|note", type:"textarea", value:d.note || "", label:"備註", onSave:function(v){ return save("note", v); } }) },
-        { node: ieButton("✎", "更多（複製、刪除）", function(){ openEditAnnualBonus(d); }) }
-      ]);
-    });
-    var defYear = annualBonusYearFilterValue !== "all" ? annualBonusYearFilterValue : String(new Date().getFullYear());
-    ieRow(tbl.body, [
-      { c:"d", node: ieDraft(abDraft, "name", "text", "＋ 新增用途", addAnnualBonusInline) },
-      { node: ieDraft(abDraft, "year", "number", defYear, addAnnualBonusInline) },
-      { node: ieDraft(abDraft, "huaAmount", "number", "HUA", addAnnualBonusInline) },
-      { node: ieDraft(abDraft, "yupasAmount", "number", "YUPAS", addAnnualBonusInline) },
-      { html:"" },
-      { node: ieDraft(abDraft, "note", "text", "按 Enter 新增", addAnnualBonusInline) },
-      { node: ieButton("＋", "新增這個用途", addAnnualBonusInline) }
-    ], "addrow");
-    var sumH = all.reduce(function(s, d){ return s + (Number(d.huaAmount) || 0); }, 0);
-    var sumY = all.reduce(function(s, d){ return s + (Number(d.yupasAmount) || 0); }, 0);
-    ieRow(tbl.body, [
-      { c:"d", html:"合計" }, { html:"" }, { c:"nc big", html: fmt(sumH) }, { c:"nc big", html: fmt(sumY) }, { c:"nc big", html: fmt(sumH + sumY) }, { html:"" }, { html:"" }
-    ], "sum");
-    list.appendChild(tbl.wrap);
+    if (!all.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = allUnfiltered.length ? "這個年份沒有分配紀錄" : "點「＋ 新增」規劃年終獎金怎麼分配運用";
+      list.appendChild(e);
+      return;
+    }
+    list.appendChild(buildRecTable(["年份", "項目", { t:"HUA", c:"nc" }, { t:"YUPAS", c:"nc" }, { t:"小計", c:"nc" }, "備註"], all.map(function(d){
+      return { click: function(){ openEditAnnualBonus(d); }, cells: [
+        { c:"d", h: d.year ? escapeHtml(String(d.year)) + " 年" : "" },
+        { h: escapeHtml(d.name || "未命名") },
+        { c:"nc", h: d.huaAmount ? fmt(d.huaAmount) : "" },
+        { c:"nc", h: d.yupasAmount ? fmt(d.yupasAmount) : "" },
+        { c:"nc big", h: fmt(bonusAmountFor(d)) },
+        { c:"nt", h: escapeHtml(d.note || "") }
+      ] };
+    })));
   }
 
   // ---- 保險理賠 ----
