@@ -3504,7 +3504,9 @@
   function setType(t){
     currentType = t;
     document.querySelectorAll("#typeSeg button").forEach(function(b){
-      b.classList.toggle("active", b.getAttribute("data-type") === t);
+      var on = b.getAttribute("data-type") === t;
+      b.classList.toggle("active", on);
+      b.classList.toggle(b.getAttribute("data-type"), on);   // 選中時才套上該類型的顏色
     });
   }
   document.getElementById("typeSeg").addEventListener("click", function(e){
