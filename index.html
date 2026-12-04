@@ -720,6 +720,8 @@
   html[data-view="phone"] .drawer, html[data-view="phone"] .drawer-backdrop{ display:none !important; }
   html[data-view="phone"] header.top{ padding-bottom:6px; }
   html[data-view="phone"] .top-row .menu-btn{ height:30px; }
+  html[data-view="phone"] .ghead .grp-meta{ width:100%; font-size:11.8px; }
+  html[data-view="phone"] .ghead .grp-meta > span{ font-size:11px; }
   html[data-view="phone"] section.group .ghead{ flex-wrap:wrap; row-gap:8px; }
   html[data-view="phone"] .ghead h2{ white-space:nowrap; }
   html[data-view="phone"] section.group .ghead > div{ margin-left:auto; flex-wrap:wrap; justify-content:flex-end; }
@@ -2737,8 +2739,8 @@
       head.className = "ghead";
       head.innerHTML =
         '<h2>' + escapeHtml(labelFn(k)) + ' <span class="count">(' + rows.length + ')</span></h2>' +
-        '<span class="meta num" style="text-align:right;">收入 ' + fmt(incomeTotal) +
-          ' · 支出 ' + fmt(expenseTotal) + ' · 淨額 ' + fmtSigned(net) + '</span>';
+        '<span class="meta num grp-meta" style="text-align:right;">收入 ' + fmt(incomeTotal) +
+          ' · 支出 ' + fmt(expenseTotal) + ' · 淨額 ' + fmtSigned(net) + expenseBreakdown(rows) + '</span>';
       sec.appendChild(head);
       var listDiv = document.createElement("div");
       listDiv.appendChild(itemsTable(rows));
@@ -2748,6 +2750,16 @@
   }
 
   var ITEM_KIND_COLOR = { income:"var(--income)", fixed:"var(--fixed)", savings:"var(--savings)", variable:"var(--variable)" };
+  // 分組標題下方列出支出組成；儲蓄也算在支出內，有金額才列出
+  function expenseBreakdown(rows){
+    function sum(cat){ return rows.reduce(function(s, r){ return r.category === cat ? s + (Number(r.amount) || 0) : s; }, 0); }
+    var parts = [["fixed", "固定支出"], ["variable", "變動支出"], ["savings", "儲蓄"]].map(function(c){
+      var v = sum(c[0]);
+      if (c[0] === "savings" && !v) return "";
+      return '<span style="white-space:nowrap; color:' + ITEM_KIND_COLOR[c[0]] + ';">' + c[1] + ' ' + fmt(v) + '</span>';
+    }).filter(Boolean);
+    return '<span style="display:block; font-size:12px; margin-top:3px;">支出＝' + parts.join(" ＋ ") + '</span>';
+  }
   function itemsTable(rows){
     return buildRecTable(["項目", { t:"金額", c:"nc" }, "轉帳日", "銀行 / 帳戶", "方式", "備註"], rows.map(function(d){
       var who = currentPerson === "combined" ? "<small>" + escapeHtml(PERSON_LABEL[d.person || "hua"]) + "</small>" : "";
