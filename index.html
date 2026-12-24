@@ -380,6 +380,14 @@
   .calc-box .line .v.pos{ color:var(--income); }
   .calc-box .line .v.neg{ color:var(--fixed); }
 
+  .bp-inputs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:0 10px; align-items:end; }
+  .bp-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .bp-table th{ text-align:right; font-size:12px; color:var(--muted); font-weight:700; padding:6px 4px; border-bottom:1px solid var(--line); }
+  .bp-table td{ text-align:right; padding:7px 4px; white-space:nowrap; }
+  .bp-table th:first-child, .bp-table td:first-child{ text-align:left; white-space:normal; }
+  .bp-table tr.remain td{ font-weight:800; border-top:1px dashed var(--line); border-bottom:1px solid var(--line); }
+  .bp-table .pos{ color:var(--income); }
+  .bp-table .neg{ color:var(--fixed); }
   .section-label{ font-size:12px; font-weight:700; color:var(--brand); margin:16px 0 8px; padding-top:10px; border-top:1px solid var(--line); }
   .section-label:first-of-type{ margin-top:2px; padding-top:0; border-top:none; }
   .section-hint{ font-size:11px; color:var(--muted); margin:-4px 0 8px; }
@@ -1196,6 +1204,20 @@
         <div class="line total"><span>剩餘未分配</span><span class="v num" id="abRemainVal">$0</span></div>
       </div>
       <div class="section-hint" style="margin:-4px 0 10px;" id="abScopeHint"></div>
+      <div class="calc-box" id="bonusPlanBox">
+        <div style="font-weight:800; font-size:14.5px; margin:2px 0 8px;">🐾 年終試算：照安排扣掉後剩多少</div>
+        <div class="bp-inputs">
+          <div class="field"><label>哪一年的年終</label><input id="bpYear" type="number" inputmode="numeric"></div>
+          <div class="field"><label>套用哪年安排</label><select id="bpPlanYear"></select></div>
+          <div class="field"><label>發幾個月</label><input id="bpMonths" type="number" inputmode="decimal" step="0.5" placeholder="7"></div>
+          <div class="field"><label>考績</label><select id="bpRating">
+            <option value="130">優</option><option value="115">良</option><option value="105">甲上</option><option value="100">甲</option><option value="95">甲下</option><option value="80">乙</option><option value="40">丙</option>
+          </select></div>
+          <div class="field"><label>加發金額</label><input id="bpExtra" type="number" inputmode="decimal" placeholder="例如 10000"></div>
+        </div>
+        <div id="bpResult"></div>
+        <div class="section-hint" style="margin:8px 0 0;" id="bpHint"></div>
+      </div>
       <div id="annualBonusList"></div>
     </section>
   </div>
@@ -2584,7 +2606,7 @@
     document.getElementById("personFilterTabs").hidden = !PERSON_FILTERED_TABS[tab];
     document.getElementById("pageTitle").textContent = TAB_TITLE[tab] || "";
     if (tab === "calendar") renderCalendar();
-    if (tab === "annual" && document.getElementById("abSource").value !== "actual") renderAnnualBonus();
+    if (tab === "annual") renderAnnualBonus();
     window.scrollTo(0, 0);
   }
   function syncTabbar(tab){
@@ -4168,10 +4190,11 @@
       ] };
     })));
   }
-  function annualBonusEstimate(months){
+  function annualBonusEstimate(months, opt){
     var saved = {};
     try{ saved = JSON.parse(localStorage.getItem("huaBnEst") || "{}") || {}; }catch(e){}
-    var year = annualBonusYearFilterValue !== "all" ? annualBonusYearFilterValue : String(saved.year || new Date().getFullYear());
+    opt = opt || {};
+    var year = opt.year || (annualBonusYearFilterValue !== "all" ? annualBonusYearFilterValue : String(saved.year || new Date().getFullYear()));
     var mine = saved.person !== "yupas";
     var base = mine ? (Number(saved.base) || 0) : 0;
     if (!base){
@@ -4180,7 +4203,7 @@
         .sort(function(a, b){ return b.payDate.localeCompare(a.payDate); });
       if (recs.length) base = Number(recs[0].baseSalary) || 0;
     }
-    var rating = (mine && Number(saved.rating)) || 100;
+    var rating = opt.rating || (mine && Number(saved.rating)) || 100;
     var version = mine && saved.version === "old" ? "old" : "new";
     var holiday = (mine && Number(saved.holiday)) || 0;
     var attend = computeBonusAttend(year, "hua", version).finalRatio;
@@ -4189,7 +4212,7 @@
     var merit = mine ? base / 30 * (days(saved.merit) - days(saved.demerit)) : 0;
     var extra = mine && Array.isArray(saved.extras) ? saved.extras.reduce(function(s, x){ return s + (Number(x.amount) || 0); }, 0) : 0;
     var rName = { 130:"優", 115:"良", 105:"甲上", 100:"甲", 95:"甲下", 80:"乙", 40:"丙" }[rating] || "";
-    return { total: base ? main + merit + extra : 0, base: base,
+    return { total: base ? main + merit + extra : 0, base: base, attend: attend, otherExtra: extra, version: version,
       desc: base ? "HUA " + year + " 年預估（稅前）：月本薪 " + fmt(base) + "、考績" + rName + "、" + (version === "old" ? "舊制" : "新制") + "、出勤 " + attend + "%" + (extra ? "、含其他加項 " + fmt(extra) : "") + "。考績等設定到「薪水紀錄 → 年終預估」修改。"
         : "還沒有月本薪，請先到「薪水紀錄 → 年終預估」填寫。" };
   }
@@ -4197,6 +4220,71 @@
     var sel = document.getElementById("abSource");
     try{ var v = localStorage.getItem("huaAbSource"); if (v && sel.querySelector('option[value="' + v + '"]')) sel.value = v; }catch(e){}
     sel.addEventListener("change", function(){ try{ localStorage.setItem("huaAbSource", sel.value); }catch(e){} renderAnnualBonus(); });
+  })();
+
+  // ---- 年終試算（扣掉安排後剩多少）----
+  // 設定存在 appSettings/bonusPlan，手機和電腦共用；金額不寫死在程式裡
+  var bpUnsaved = null;
+  function bonusPlanCfg(){
+    var s = bpUnsaved || settingsById.bonusPlan || {};
+    var now = new Date();
+    // 年終在隔年初發放，1、2 月預設算前一年
+    var defYear = now.getMonth() < 2 ? now.getFullYear() - 1 : now.getFullYear();
+    var saved = {};
+    try{ saved = JSON.parse(localStorage.getItem("huaBnEst") || "{}") || {}; }catch(e){}
+    return { year: Number(s.year) || defYear, planYear: s.planYear ? String(s.planYear) : "", months: Number(s.months) || 7,
+      rating: Number(s.rating) || (saved.person !== "yupas" && Number(saved.rating)) || 100, extra: Number(s.extra) || 0 };
+  }
+  function renderBonusPlan(){
+    var cfg = bonusPlanCfg();
+    var plans = Object.keys(annualBonusById).map(function(id){ return annualBonusById[id]; });
+    var years = Array.from(new Set(plans.map(function(d){ return String(d.year || ""); }).filter(Boolean))).sort().reverse();
+    var planYear = years.indexOf(cfg.planYear) >= 0 ? cfg.planYear : (years[0] || "");
+    var sel = document.getElementById("bpPlanYear");
+    var html = years.length ? years.map(function(y){ return '<option value="' + escapeHtml(y) + '">' + escapeHtml(y) + ' 年</option>'; }).join("") : '<option value="">還沒有安排</option>';
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+    [["bpYear", cfg.year], ["bpPlanYear", planYear], ["bpMonths", cfg.months], ["bpRating", cfg.rating], ["bpExtra", cfg.extra || ""]].forEach(function(x){
+      var el = document.getElementById(x[0]);
+      if (document.activeElement !== el) el.value = String(x[1]);
+    });
+    var box = document.getElementById("bpResult"), hint = document.getElementById("bpHint");
+    var est = annualBonusEstimate(cfg.months, { year: String(cfg.year), rating: cfg.rating });
+    if (!est.base){ box.innerHTML = ""; hint.textContent = est.desc; return; }
+    var rows = plans.filter(function(d){ return String(d.year) === planYear; });
+    var hua = rows.reduce(function(s, d){ return s + (Number(d.huaAmount) || 0); }, 0);
+    var yupas = rows.reduce(function(s, d){ return s + (Number(d.yupasAmount) || 0); }, 0);
+    var cols = cfg.extra ? [0, cfg.extra] : [0];
+    function line(label, fn, cls){
+      return '<tr' + (cls ? ' class="' + cls + '"' : "") + '><td>' + label + '</td>' + cols.map(function(x){
+        var v = fn(Math.round(est.total) + x);
+        return '<td class="num' + (cls ? (v >= 0 ? " pos" : " neg") : "") + '">' + (v < 0 ? "-" + fmt(-v) : fmt(v)) + '</td>';
+      }).join("") + '</tr>';
+    }
+    box.innerHTML = '<table class="bp-table"><thead><tr><th></th>' + (cfg.extra ? '<th>沒有加發</th><th>有加發</th>' : '<th>金額</th>') + '</tr></thead><tbody>' +
+      line(cfg.year + " 年終（稅前）", function(t){ return t; }) +
+      line("HUA 的安排", function(){ return -hua; }) +
+      line("扣掉 HUA 後剩下", function(t){ return t - hua; }, "remain") +
+      line("YUPAS 的安排", function(){ return -yupas; }) +
+      line("兩人的都扣掉後剩下", function(t){ return t - hua - yupas; }, "remain") + '</tbody></table>';
+    hint.textContent = "只算 HUA 的年終，稅前。月本薪 " + fmt(est.base) + "、出勤 " + est.attend + "%（依 " + cfg.year + " 年請假紀錄）" +
+      (est.version === "old" ? "、舊制公式" : "") + (est.otherExtra ? "、已含「年終預估」裡的其他加項 " + fmt(est.otherExtra) + "，請勿重複填加發" : "") + "。加發直接加上，不乘考績和出勤。" +
+      (planYear ? "安排用下方 " + planYear + " 年的 " + rows.length + " 筆。" : "");
+  }
+  (function(){
+    ["bpYear","bpPlanYear","bpMonths","bpRating","bpExtra"].forEach(function(id){
+      document.getElementById(id).addEventListener("change", async function(){
+        var next = { year: Math.round(numVal("bpYear")), planYear: document.getElementById("bpPlanYear").value, months: numVal("bpMonths"), rating: Number(document.getElementById("bpRating").value), extra: numVal("bpExtra") };
+        bpUnsaved = next;
+        renderBonusPlan();
+        if (!dbReady || !settingsCol){ showToast("尚未連線，這次的試算條件沒有存檔"); return; }
+        try{
+          await settingsCol.doc("bonusPlan").set(Object.assign({ updatedAt: Date.now() }, next));
+          settingsById.bonusPlan = next;
+          if (bpUnsaved === next) bpUnsaved = null;
+          showToast("已儲存試算條件");
+        }catch(e){ showToast("儲存失敗，請再試一次"); }
+      });
+    });
   })();
 
   // ---- 年終獎金分配 ----
@@ -4304,6 +4392,7 @@
       return SORT_DIR.annualBonus === "asc" ? -d : d;
     });
     updateAnnualBonusYearOptions(allUnfiltered);
+    renderBonusPlan();
 
     var all = annualBonusYearFilterValue === "all" ? allUnfiltered : allUnfiltered.filter(function(d){
       return String(d.year) === annualBonusYearFilterValue;
@@ -6134,6 +6223,7 @@
       var next = {};
       snap.docs.forEach(function(doc){ next[doc.id] = doc.data(); });
       settingsById = next;
+      renderBonusPlan();
       renderLeaves();
       renderFever();
       renderWeight();
