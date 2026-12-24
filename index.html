@@ -1217,6 +1217,7 @@
         </div>
         <div id="bpResult"></div>
         <div class="section-hint" style="margin:8px 0 0;" id="bpHint"></div>
+        <button type="button" class="btn ghost" id="bpCopyBtn" style="width:100%; margin-top:10px; background:var(--surface); border:1px solid var(--line);" hidden></button>
       </div>
       <div id="annualBonusList"></div>
     </section>
@@ -4247,6 +4248,9 @@
       var el = document.getElementById(x[0]);
       if (document.activeElement !== el) el.value = String(x[1]);
     });
+    var copyBtn = document.getElementById("bpCopyBtn");
+    copyBtn.hidden = !planYear || Number(planYear) > new Date().getFullYear();   // 最多複製到明年
+    copyBtn.textContent = "📋 把 " + planYear + " 年的安排複製成 " + (Number(planYear) + 1) + " 年";
     var box = document.getElementById("bpResult"), hint = document.getElementById("bpHint");
     var est = annualBonusEstimate(cfg.months, { year: String(cfg.year), rating: cfg.rating });
     if (!est.base){ box.innerHTML = ""; hint.textContent = est.desc; return; }
@@ -4286,6 +4290,50 @@
       });
     });
   })();
+
+  var bpCopying = false;
+  document.getElementById("bpCopyBtn").addEventListener("click", async function(){
+    if (bpCopying) return;
+    var from = document.getElementById("bpPlanYear").value, to = Number(from) + 1;
+    if (!from) return;
+    if (!dbReady || !annualBonusCol){ showToast("尚未連線，稍後再試"); return; }
+    var items = Object.keys(annualBonusById).map(function(id){ return Object.assign({}, annualBonusById[id], { _id: id }); });
+    var target = items.filter(function(d){ return Number(d.year) === to; });
+    // 已經複製過或同名的項目略過，重按不會重複
+    var todo = items.filter(function(d){ return String(d.year) === from; }).filter(function(d){
+      return !target.some(function(t){ return t.copiedFrom === d._id || (t.name || "") === (d.name || ""); });
+    });
+    var skipped = items.filter(function(d){ return String(d.year) === from; }).length - todo.length;
+    if (!todo.length){ showToast(to + " 年已經有這些項目，沒有需要複製的"); return; }
+    if (!window.confirm("要把 " + from + " 年的 " + todo.length + " 筆安排複製成 " + to + " 年嗎？\n金額和備註會一起複製，" + from + " 年的資料不會變。" + (skipped ? "\n另有 " + skipped + " 筆在 " + to + " 年已有同名項目，會略過。" : ""))) return;
+    bpCopying = true; bpUnsaved = Object.assign(bonusPlanCfg(), { planYear: from });   // 途中有新年份出現，來源年份也不能跟著跳
+    var done = 0;
+    try{
+      for (var i = 0; i < todo.length; i++){
+        var d = todo[i];
+        await annualBonusCol.add({ year: to, name: d.name || "", huaAmount: Number(d.huaAmount) || 0, yupasAmount: Number(d.yupasAmount) || 0, note: d.note || "", copiedFrom: d._id, createdAt: Date.now(), updatedAt: Date.now() });
+        done++;
+      }
+    }catch(e){
+      bpCopying = false;
+      showToast("只複製了 " + done + " / " + todo.length + " 筆，再按一次會補完剩下的");
+      return;
+    }
+    bpCopying = false;
+    // 列表和試算都切到新的年份；年終年度（出勤）不變
+    var sel = document.getElementById("annualBonusYearFilter");
+    if (sel.querySelector('option[value="' + to + '"]')){ sel.value = String(to); annualBonusYearFilterValue = String(to); }
+    var cfg = bonusPlanCfg();
+    var next = { year: cfg.year, planYear: String(to), months: cfg.months, rating: cfg.rating, extra: cfg.extra };
+    bpUnsaved = next;
+    renderAnnualBonus();
+    showToast("已複製 " + done + " 筆到 " + to + " 年");
+    try{
+      await settingsCol.doc("bonusPlan").set(Object.assign({ updatedAt: Date.now() }, next));
+      settingsById.bonusPlan = next;
+      if (bpUnsaved === next) bpUnsaved = null;
+    }catch(e){ showToast("安排已複製，但試算條件沒有存到，請重選「套用哪年安排」"); }
+  });
 
   // ---- 年終獎金分配 ----
   var annualBonusYearFilterValue = "all";
