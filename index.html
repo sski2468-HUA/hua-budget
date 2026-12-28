@@ -440,6 +440,20 @@
   .rec-grid input[type="date"]{ font-size:14px; }
   .rec-grid td.it-kind{ box-shadow:inset 4px 0 0 var(--k, transparent); }
   .pl-acts{ display:flex; }
+  .pl-table .pl-multi{ display:block; width:100%; min-height:44px; padding:10px 12px; border:none; background:transparent; color:var(--ink); font-family:inherit; font-size:14px; line-height:1.55; text-align:left; cursor:pointer; }
+  .pl-table .pl-multi.none{ color:var(--muted); }
+  .pl-table .pl-multi:focus{ outline:none; background:var(--bg); box-shadow:inset 0 0 0 2px var(--brand); }
+  .pl-table .pl-multi.err{ box-shadow:inset 0 0 0 2px var(--fixed); }
+  .multi-pop{ position:fixed; z-index:28; width:min(440px, calc(100vw - 16px)); box-sizing:border-box; max-height:70vh; overflow:auto; padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 36px rgba(0,0,0,.35); }
+  .multi-foot{ display:flex; gap:8px; margin-top:12px; }
+  .pl-table td .multi-foot input{ flex:1; min-width:0; width:auto; min-height:40px; border:1px solid var(--line); border-radius:10px; font-size:14px; }
+  .multi-foot .btn{ flex:none; padding:9px 14px; font-size:14px; }
+  .pl-table td.dose .pl-wd{ color:var(--fixed); font-weight:700; }
+  .pl-table tr.ep-on td{ background:var(--surface-2); }
+  .pl-table tr.ep-on td:first-child{ box-shadow:inset 4px 0 0 var(--fever); }
+  .rec-grid .photo-strip{ display:flex; gap:4px; }
+  .rec-grid .photo-strip img{ width:32px; height:32px; border-radius:6px; object-fit:cover; border:1px solid var(--line); }
+  html[data-theme="dark"] .pl-table input[type="time"]{ color-scheme:dark; }
   .sal-grid .sv{ display:none; }
   .sal-grid[data-salview="o"] .sv-o, .sal-grid[data-salview="g"] .sv-g, .sal-grid[data-salview="d"] .sv-d, .sal-grid[data-salview="l"] .sv-l, .sal-grid.both .sv-p{ display:table-cell; }
   .sal-grid[data-salview="o"] col.sv-o, .sal-grid[data-salview="g"] col.sv-g, .sal-grid[data-salview="d"] col.sv-d, .sal-grid[data-salview="l"] col.sv-l, .sal-grid.both col.sv-p{ display:table-column; }
@@ -449,9 +463,9 @@
   .pl-table .pl-open:hover, .pl-table .pl-open:focus-visible{ color:var(--brand); }
   html[data-view="web"][data-curtab="leave"] .wrap, html[data-view="web"][data-curtab="gift"] .wrap, html[data-view="web"][data-curtab="timeline"] .wrap{ max-width:1200px; }
   html[data-view="web"][data-curtab="claim"] .wrap, html[data-view="web"][data-curtab="period"][data-hsub="visit"] .wrap{ max-width:1600px; }
-  html[data-view="web"][data-curtab="period"][data-hsub="weight"] .wrap{ max-width:1300px; }
-  html[data-view="web"] #weightChartBox svg{ max-height:360px; }
-  html[data-view="web"][data-curtab="utility"] #addBtn, html[data-view="web"][data-curtab="salary"] #addBtn, html[data-view="web"][data-curtab="leave"] #addBtn, html[data-view="web"][data-curtab="period"][data-hsub="weight"] #addBtn, html[data-view="web"][data-curtab="period"][data-hsub="visit"] #addBtn, html[data-view="web"][data-curtab="period"][data-hsub="cycle"] #addBtn{ display:none; }
+  html[data-view="web"][data-curtab="period"][data-hsub="weight"] .wrap, html[data-view="web"][data-curtab="period"][data-hsub="health"] .wrap, html[data-view="web"][data-curtab="period"][data-hsub="fever"] .wrap{ max-width:1300px; }
+  html[data-view="web"] #weightChartBox svg, html[data-view="web"] #feverChartBox svg{ max-height:360px; }
+  html[data-view="web"][data-curtab="utility"] #addBtn, html[data-view="web"][data-curtab="salary"] #addBtn, html[data-view="web"][data-curtab="leave"] #addBtn, html[data-view="web"][data-curtab="period"] #addBtn{ display:none; }
   .pl-due{ padding:0 12px 8px; margin-top:-6px; font-size:12px; font-weight:700; color:var(--fixed); }
   .pl-table td.nm input{ font-weight:700; }
   .pl-table td.r input{ text-align:right; font-variant-numeric:tabular-nums; }
@@ -4429,16 +4443,19 @@
   // ---- 可直接填的表格（只有網頁版；手機版維持原本清單）----
   function isWebView(){ return document.documentElement.getAttribute("data-view") === "web"; }
   var PLAN_MONEY = { huaAmount:1, yupasAmount:1, annualAmount:1, monthlyAmount:1, amount:1, "$":1 };
-  var PLAN_BADMSG = { transferDay:"轉帳日只能填 1 到 31", "#ym":"月份請填成 2027/1 這樣", "#yr":"年份請填西元四位數，例如 2027", "#mo":"月份只能填 1 到 12", "#hr":"時數只能填數字", "#num":"這格只能填數字" };
+  var PLAN_BADMSG = { transferDay:"轉帳日只能填 1 到 31", "#ym":"月份請填成 2027/1 這樣", "#yr":"年份請填西元四位數，例如 2027", "#mo":"月份只能填 1 到 12", "#hr":"時數只能填數字", "#num":"這格只能填數字", "#pain":"疼痛程度只能填 0 到 10", "#temp":"體溫請填 30 到 45 之間，例如 38.5" };
   function planParse(field, text){
     if (field === "#ym"){
       var ym = text.replace(/[０-９／]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).trim(), mm = /^((?:19|20|21)\d\d)\s*[\/\-.年]?\s*(\d{1,2})\s*月?$/.exec(ym);
       return ym === "" ? "" : mm && +mm[2] >= 1 && +mm[2] <= 12 ? mm[1] + "-" + mm[2].padStart(2, "0") + "-01" : NaN;
     }
-    if (field.charAt(0) === "#" && field !== "#txt"){
+    if (field === "#multi") return text ? text.split("\n") : [];
+    if (field.charAt(0) === "#" && field !== "#txt" && field !== "#who"){
       var x = text.replace(/[０-９．]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[\s,年月]/g, "");
-      if (x === "") return field === "#num" ? null : 0;
+      if (x === "") return /^#(num|pain|temp)$/.test(field) ? null : 0;
       if (!/^\d+(\.\d+)?$/.test(x)) return NaN;
+      if (field === "#pain") return /^\d+$/.test(x) && +x <= 10 ? +x : NaN;
+      if (field === "#temp") return +x >= 30 && +x <= 45 ? +x : NaN;
       if (field === "#yr") return /^(19|20|21)\d\d$/.test(x) ? +x : NaN;
       if (field === "#mo") return /^\d+$/.test(x) && +x >= 1 && +x <= 12 ? +x : NaN;
       return +x;
@@ -4455,7 +4472,9 @@
   function planShow(field, v){
     if (field === "person") return v || "hua";
     if (field === "#ym") return v ? String(v).slice(0, 7).replace("-", "/") : "";
-    if (field === "#num") return wNum(v) === null ? "" : String(wNum(v));
+    if (field === "#multi") return (v || []).join("\n");
+    if (field === "#who") return v || "HUA";
+    if (/^#(num|pain|temp)$/.test(field)) return wNum(v) === null ? "" : String(wNum(v));
     return PLAN_MONEY[field] ? (Number(v) ? Number(v).toLocaleString("en-US") : "") : String(v || "");
   }
   function planInput(f, label, ph){
@@ -4495,7 +4514,7 @@
       if (!o.byId()[id]) return;
       var draft = g.draft[id] || (g.draft[id] = {}), v = parse(f, el.value);
       if (isBad(f, v)){ delete draft[f]; el.classList.add("err"); g.status((PLAN_BADMSG[kind(f)] || "金額只能填數字") + "，這格還沒存", true); o.totals(); return; }
-      if ((musts[f] && !v) || (el.validity && el.validity.badInput)){ delete draft[f]; el.classList.remove("err"); el.value = show(f, savedVal(id, f)); g.status(musts[f] ? musts[f] + "不能空白，已還原" : "日期沒有填完整，已還原", true); return; }
+      if ((musts[f] && !v) || (el.validity && el.validity.badInput)){ delete draft[f]; el.classList.remove("err"); el.value = show(f, savedVal(id, f)); g.status(musts[f] ? musts[f] + "不能空白，已還原" : "日期或時間沒有填完整，已還原", true); return; }
       el.classList.remove("err");
       if (show(f, v) === show(f, savedVal(id, f))){
         delete draft[f]; el.value = show(f, v);
@@ -4561,9 +4580,9 @@
         if (!isSel) el.addEventListener("keydown", function(e){
           if (e.isComposing || e.keyCode === 229) return;   // 注音選字中的 Enter 不算
           if (e.key === "Escape" && id){ el.classList.remove("err"); dropDraft(id, f); el.value = show(f, savedVal(id, f)); el._orig = el.value; o.totals(); el.blur(); return; }
-          if (el.tagName === "TEXTAREA") return;
+          if (el.tagName === "TEXTAREA" || el.tagName === "BUTTON") return;
           var step = e.key === "Enter" || e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-          if (!step || ((el.type === "date" || el.hasAttribute("list")) && e.key !== "Enter")) return;   // 日期和有建議選單的格子，上下鍵留給它自己用
+          if (!step || ((el.type === "date" || el.type === "time" || el.hasAttribute("list")) && e.key !== "Enter")) return;   // 日期和有建議選單的格子，上下鍵留給它自己用
           e.preventDefault();
           if (!id && e.key === "Enter"){ addNew(tr); tr.querySelector("[data-f]").focus(); return; }
           var col = Array.from(g.el.querySelectorAll('tbody [data-f="' + f + '"]')), next = col[col.indexOf(el) + step];
@@ -4651,7 +4670,8 @@
   // cols：f 欄位、t 標題、w 寬度、k 種類（#yr #mo #hr #num $ #txt date sel area ro）、sub(d) 日期下方小字、get(d) 唯讀內容
   function makeRecGrid(o){
     var types = {}, newRow = null;
-    o.cols.forEach(function(c){ if (/^[#$]/.test(c.k)) types[c.f] = c.k; else if (c.k === "area") types[c.f] = "note"; else if (c.k !== "ro") types[c.f] = "#txt"; });
+    o.cols.forEach(function(c){ if (c.ty) types[c.f] = c.ty; else if (c.k === "multi") types[c.f] = "#multi"; else if (!c.f) return; else if (/^[#$]/.test(c.k)) types[c.f] = c.k; else if (c.k === "area") types[c.f] = "note"; else if (c.k !== "ro") types[c.f] = "#txt"; });
+    function multis(tr){ o.cols.forEach(function(c){ if (c.k === "multi") setupMulti(tr.querySelector('[data-f="' + c.f + '"]'), c); }); }
     function optHtml(c){ return c.opts().map(function(x){ return '<option value="' + escapeHtml(x[0]) + '">' + escapeHtml(x[1]) + '</option>'; }).join(""); }
     var g = makePlanGrid({
       byId: o.byId, col: o.col, musts: o.musts, types: types, newTop: true, sort: o.sort, defs: o.defs, derive: o.derive, check: o.check, add: o.add, label: o.label, done: o.done,
@@ -4663,11 +4683,19 @@
           if (c.k === "ro") return '<td class="ro prev' + (c.r ? " r" : "") + '" data-ro="' + i + '"></td>';
           if (c.k === "sel") return '<td' + (c.c ? ' class="' + c.c + '"' : "") + '><select' + a + '>' + optHtml(c) + '</select></td>';
           if (c.k === "area") return '<td><textarea' + a + ' rows="1"' + (isNew && c.f === "note" ? ' placeholder="＋ 在這一列新增"' : "") + '></textarea></td>';
-          if (c.k === "date") return '<td><input type="date"' + a + '>' + (isNew || !c.sub ? "" : '<div class="pl-wd" data-sub="' + i + '"></div>') + '</td>';
-          return '<td class="' + (num ? "r" : "") + (c.b ? " nm" : "") + '"><input type="text" autocomplete="off"' + a + (num ? ' inputmode="decimal"' : "") + (c.list ? ' list="' + c.list + '"' : "") + '></td>';
+          var sub = isNew ? (c.nsub ? '<div class="pl-wd">' + c.nsub + '</div>' : c.c === "dose" ? '<div class="pl-wd dose-new"></div>' : "") : c.sub ? '<div class="pl-wd" data-sub="' + i + '"></div>' : "";
+          if (c.k === "date" || c.k === "time") return '<td><input type="' + c.k + '"' + a + '>' + sub + '</td>';
+          if (c.k === "multi") return '<td class="multi"><button type="button" class="pl-multi" aria-haspopup="true"' + a + '></button></td>';
+          if (c.k === "btn") return '<td class="pl-act">' + (isNew ? "" : '<button type="button" class="pay-toggle" data-btn="' + i + '"></button>') + '</td>';
+          if (c.k === "html") return '<td class="ro"' + (isNew ? "" : ' data-ht="' + i + '"') + '></td>';
+          return '<td class="' + (num ? "r" : "") + (c.b ? " nm" : "") + (c.c ? " " + c.c : "") + '"><input type="text" autocomplete="off"' + a + (num ? ' inputmode="decimal"' : "") + (c.list ? ' list="' + c.list + '"' : "") + (isNew && c.ph ? ' placeholder="' + c.ph + '"' : "") + '>' + sub + '</td>';
         }).join("") + '<td>' + (isNew ? "" : '<div class="pl-acts"><button type="button" class="pl-open" title="開啟編輯視窗" aria-label="開啟編輯視窗">✎</button>' + PLAN_DEL + '</div>') + '</td>';
       },
-      onRow: function(tr, id){ tr.querySelector(".pl-open").addEventListener("click", function(){ setTimeout(function(){ if (o.byId()[id]) o.open(id, Object.assign({}, o.byId()[id], { _id: id })); }, 150); }); },
+      onRow: function(tr, id){
+        multis(tr);
+        tr.querySelectorAll("[data-btn]").forEach(function(b){ b.addEventListener("click", function(){ o.cols[b.getAttribute("data-btn")].run(id); }); });
+        tr.querySelector(".pl-open").addEventListener("click", function(){ setTimeout(function(){ if (o.byId()[id]) o.open(id, Object.assign({}, o.byId()[id], { _id: id })); }, 150); });
+      },
       totals: function(){
         if (!g.el) return;
         if (o.head) o.head();
@@ -4678,7 +4706,11 @@
             var sub = td.getAttribute("data-sub"), t = sub ? o.cols[sub].sub(d) : o.cols[td.getAttribute("data-ro")].get(d);
             if (td.textContent !== t) td.textContent = t;
           });
+          tr.querySelectorAll("[data-btn]").forEach(function(b){ var c = o.cols[b.getAttribute("data-btn")]; b.textContent = c.get(d); b.classList.toggle("paid", c.on(d)); });
+          tr.querySelectorAll("[data-ht]").forEach(function(td){ var html = o.cols[td.getAttribute("data-ht")].html(d); if (td._h !== html) td.innerHTML = td._h = html; });
+          o.cols.forEach(function(c){ if (c.dyn) tr.querySelector('[data-f="' + c.f + '"]').placeholder = c.dyn(d); });
           if (o.color) tr.style.setProperty("--k", o.color(d));
+          if (o.paint) o.paint(tr, d);
         });
       }
     });
@@ -4699,6 +4731,8 @@
           '<thead><tr>' + o.cols.map(function(c){ return '<th' + (c.r || (/^[#$]/.test(c.k) && c.k !== "#txt") ? ' class="r"' : "") + '>' + c.t + '</th>'; }).join("") + '<th></th></tr></thead><tbody><tr class="pl-new"></tr></tbody></table></div>';
         g.start(box);
         newRow = box.querySelector(".pl-new"); newRow._d = {};
+        multis(newRow);
+        if (o.onNew) o.onNew(newRow);
       }
       if (g.el.parentNode !== list){ list.innerHTML = ""; list.appendChild(g.el); }
       o.cols.forEach(function(c){
@@ -4710,7 +4744,8 @@
       var defs = o.defs ? o.defs() : {};
       o.cols.forEach(function(c){
         var el = c.f && newRow.querySelector('[data-f="' + c.f + '"]');
-        if (!el || defs[c.f] === undefined) return;
+        if (el && defs[c.f] === undefined && c.ph && c.k !== "multi") el.placeholder = c.ph;
+        if (!el || defs[c.f] === undefined || c.k === "multi") return;
         if (c.k !== "sel") el.placeholder = String(defs[c.f]);
         else if (newRow._d[c.f] !== defs[c.f] || !el.value){ newRow._d[c.f] = defs[c.f]; el.value = defs[c.f]; }
       });
@@ -4848,6 +4883,142 @@
       { t:"天數", k:"ro", r:1, w:"76px", get: function(d){ return d.startDate ? dayDiff(d.startDate, cycleEnd(d)) + 1 + " 天" : ""; } },
       { t:"距上次", k:"ro", r:1, w:"84px", get: function(d){ var p = Object.keys(cyclesById).map(function(id){ return cyclesById[id].startDate || ""; }).filter(function(s){ return s && s < d.startDate; }).sort().pop(); return p ? dayDiff(p, d.startDate) + " 天" : ""; } },
       { f:"note", t:"備註", k:"area" }]
+  });
+
+  // ---- 可複選的格子：點一下跳出勾選清單，收起來時存檔 ----
+  var multiPop = null;
+  function setupMulti(el, c){
+    var td = el.parentNode, val = "";
+    Object.defineProperty(el, "value", { configurable: true, get: function(){ return val; }, set: function(v){
+      val = String(v || "");
+      el.textContent = val ? val.split("\n").join("、") : c.ph || "點這裡選";
+      el.classList.toggle("none", !val);
+    } });
+    el.value = "";
+    el.addEventListener("click", function(){ if (multiPop && multiPop.el === el) multiPop.close(true); else openMulti(el, td, c); });
+  }
+  function openMulti(el, td, c){
+    if (multiPop) multiPop.close(false);
+    el.focus();
+    var pop = document.createElement("div"), chips = document.createElement("div"), foot = document.createElement("div");
+    pop.className = "multi-pop"; chips.className = "sym-chips"; foot.className = "multi-foot";
+    foot.innerHTML = '<input type="text" placeholder="清單沒有的，打在這裡" aria-label="新增選項"><button type="button" class="btn ghost">＋ 加入</button><button type="button" class="btn primary">完成</button>';
+    pop.appendChild(chips); pop.appendChild(foot);
+    function picked(){ return el.value ? el.value.split("\n") : []; }
+    function set(list){ el.value = list.join("\n"); el.dispatchEvent(new Event("input", { bubbles: true })); place(); }
+    function chip(name){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "sym-chip"; b.textContent = name;
+      function paint(){ var on = picked().indexOf(name) >= 0; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
+      b.addEventListener("click", function(){ var l = picked(), i = l.indexOf(name); if (i >= 0) l.splice(i, 1); else l.push(name); set(l); paint(); });
+      paint(); chips.appendChild(b);
+    }
+    var names = c.items(); picked().forEach(function(s){ if (names.indexOf(s) < 0) names.push(s); });
+    names.forEach(chip);
+    var input = foot.querySelector("input"), btns = foot.querySelectorAll("button");
+    async function addOne(){
+      var name = input.value.trim(); if (!name) return;
+      if (names.indexOf(name) < 0){ if (!(await c.addItem(name))) return; names.push(name); if (multiPop && multiPop.pop === pop){ if (picked().indexOf(name) < 0) set(picked().concat(name)); chip(name); } }
+      else { if (picked().indexOf(name) < 0) set(picked().concat(name)); chips.innerHTML = ""; names.forEach(chip); }
+      input.value = ""; input.focus();
+    }
+    btns[0].addEventListener("click", addOne);
+    btns[1].addEventListener("click", function(){ close(true); });
+    input.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); addOne(); } });
+    pop.addEventListener("keydown", function(e){ if (e.key === "Escape" && !e.isComposing) close(true); });
+    pop.addEventListener("focusout", function(e){ if (e.relatedTarget && !td.contains(e.relatedTarget)) close(false); });
+    // 跟著格子走；下方放不下就往上開
+    function place(){
+      var r = td.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
+      pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
+      pop.style.top = (r.bottom + h + 8 > window.innerHeight && r.top - h - 4 > 0 ? r.top - h - 4 : Math.min(r.bottom + 4, Math.max(8, window.innerHeight - h - 8))) + "px";
+    }
+    function outside(e){ if (!td.contains(e.target)) close(true); }
+    function moved(e){ if (!pop.contains(e.target)) place(); }
+    function close(refocus){
+      if (!multiPop || multiPop.pop !== pop) return;
+      multiPop = null;
+      document.removeEventListener("pointerdown", outside, true);
+      window.removeEventListener("scroll", moved, true); window.removeEventListener("resize", place);
+      if (el.isConnected){
+        el.dispatchEvent(new FocusEvent("blur"));   // 觸發存檔（有改才會存）
+        if (refocus) el.focus();
+      }
+      pop.remove();
+    }
+    td.appendChild(pop);
+    multiPop = { el: el, pop: pop, close: close };
+    place();
+    document.addEventListener("pointerdown", outside, true);
+    window.addEventListener("scroll", moved, true); window.addEventListener("resize", place);
+  }
+
+  // 日期、時間留白時：今天、現在；有自己填日期就不自動帶時間
+  function nowDefs(tr){
+    var d = tr && tr.querySelector('[data-f="date"]').value;
+    return { date: todayStrNow(), time: d && d !== todayStrNow() ? "" : nowTimeStr() };
+  }
+  function timeSort(key){
+    return function(a, b){ var d = ((a.date || "") + " " + (a.time || "00:00")).localeCompare((b.date || "") + " " + (b.time || "00:00")); return (SORT_DIR[key] === "asc" ? d : -d) || (a._id < b._id ? -1 : 1); };
+  }
+
+  var plogGrid = makeRecGrid({
+    byId: function(){ return plogsById; }, col: function(){ return plogCol; }, render: function(){ renderPeriod(); },
+    musts: { date:"日期" }, min: 900, sort: timeSort("period"),
+    defs: function(tr){ var f = document.getElementById("plogPersonFilter").value; return Object.assign(nowDefs(tr), { person: f === "all" ? "HUA" : f }); },
+    check: function(d){ return (d.symptoms || []).length || d.medication || d.note ? "" : "請至少選一個症狀、填服藥或備註"; },
+    label: recName(function(){ return plogsById; }, function(d){ return (d.date || "") + " " + ((d.symptoms || []).join("、") || d.medication || ""); }), done: function(d){ return (d.symptoms || []).join("、") || d.medication || d.date; },
+    open: function(id){ openEditPLog(id); },
+    cols: [{ f:"date", t:"日期", k:"date", w:"152px", nsub:"留白＝今天", sub: function(d){ return [d.date ? wWeekday(d.date) : "", periodRel(d.date || "")].filter(Boolean).join("　"); } }, { f:"time", t:"時間", k:"time", w:"148px", nsub:"留白＝現在" },
+      { f:"person", t:"誰", k:"sel", ty:"#who", w:"96px", opts: function(){ return ["HUA", "宸", "杉", "YUPAS"].map(function(x){ return [x, x]; }); } },
+      { f:"symptoms", t:"症狀（可複選）", k:"multi", w:"25%", ph:"點這裡選症狀", items: getSymptoms, addItem: function(name){ return saveSymptoms(getSymptoms().concat(name)); } },
+      { f:"pain", t:"疼痛 0–10", k:"#pain", w:"84px" }, { f:"medication", t:"服藥", k:"#txt", w:"15%", list:"medList" }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  function epLogs(d){ return Object.keys(feverById).map(function(id){ return feverById[id]; }).filter(function(f){ return f.episodeId === d._id; }); }
+  var episodeGrid = makeRecGrid({
+    byId: function(){ return episodesById; }, col: function(){ return episodeCol; }, render: function(){ renderEpisodes(); },
+    musts: { person:"誰", startDate:"開始日" }, min: 860, sort: recSort("fever", "startDate"),
+    defs: function(){ var o = { startDate: todayStrNow() }; if (feverPersonFilterValue !== "all") o.person = feverPersonFilterValue; return o; },
+    check: function(d){ return d.endDate && d.startDate && d.endDate < d.startDate ? "結束日不能早於開始日" : ""; },
+    add: async function(data){ var ref = await episodeCol.add(data); currentFeverEpisode = ref && ref.id ? ref.id : currentFeverEpisode; renderFever(); },
+    label: recName(function(){ return episodesById; }, function(d){ return (d.person || "") + " " + (d.startDate || ""); }), done: function(d){ return d.person + " " + d.startDate; },
+    open: function(id, d){ openEditEpisode(d); },
+    paint: function(tr, d){ tr.classList.toggle("ep-on", d._id === currentFeverEpisode); },
+    cols: [{ t:"量測紀錄", k:"btn", w:"104px", get: function(d){ return d._id === currentFeverEpisode ? "● 顯示中" : "○ 查看"; }, on: function(d){ return d._id === currentFeverEpisode; }, run: function(id){ currentFeverEpisode = currentFeverEpisode === id ? null : id; renderEpisodes(); renderFever(); } },
+      { f:"person", t:"誰", k:"#txt", w:"96px", b:1, list:"feverPersonList", ph:"例如 宸" }, { f:"startDate", t:"開始日", k:"date", w:"150px", nsub:"留白＝今天", sub: recWeek("startDate") }, { f:"endDate", t:"結束日", k:"date", w:"150px", nsub:"還沒好就留白", sub: function(d){ return d.endDate ? wWeekday(d.endDate) : "病程進行中"; } },
+      { t:"天數", k:"ro", r:1, w:"72px", get: function(d){ return d.startDate ? daysBetween(d.startDate, d.endDate || todayStr()) + " 天" : ""; } },
+      { t:"最高溫", k:"ro", r:1, w:"76px", get: function(d){ var t = epLogs(d).map(function(f){ return wNum(f.temp); }).filter(function(x){ return x !== null; }); return t.length ? Math.max.apply(null, t).toFixed(1) + "°" : ""; } },
+      { t:"量測", k:"ro", r:1, w:"72px", get: function(d){ return epLogs(d).length + " 筆"; } }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  // 同一種藥距上次用藥的時間不到間隔時，在用藥下方提醒
+  function doseWarn(d, id){
+    var med = String(d.medication || "").trim();
+    if (!med || !d.episodeId || !d.date || !d.time) return "";
+    var at = new Date(d.date + "T" + d.time + ":00"), last = isNaN(at) ? null : lastSameMedDose(d.episodeId, med, at, id);
+    if (!last) return "";
+    var hours = medHours(last.rec, med), diff = (at - last.dt) / 3600000;
+    if (hours == null || isNaN(hours) || diff >= hours) return "";
+    return "⚠ 距上次才 " + (diff < 1 ? Math.round(diff * 60) + " 分鐘" : diff.toFixed(1) + " 小時") + "（間隔 " + hours + "），" + fmtDoseTime(new Date(last.dt.getTime() + hours * 3600000)) + " 後才可用";
+  }
+  var feverGrid = makeRecGrid({
+    byId: function(){ return feverById; }, col: function(){ return feverCol; }, render: function(){ renderFever(); },
+    musts: { date:"日期" }, min: 1040, sort: timeSort("fever"), defs: nowDefs,
+    base: function(){ var ep = episodesById[currentFeverEpisode]; return { episodeId: ep ? currentFeverEpisode : "", person: ep ? ep.person : "", photos: [] }; },
+    check: function(d){ return episodesById[d.episodeId] || d._id ? "" : "請先在上方的病程記錄按「查看」，選好是哪一次發燒"; },
+    label: recName(function(){ return feverById; }, function(d){ return (d.date || "") + " " + (d.time || ""); }), done: function(d){ return d.date + " " + (d.time || ""); },
+    open: function(id, d){ openEditFever(d); }, color: function(d){ var t = wNum(d.temp); return t === null ? "inherit" : t >= 38 ? "var(--fever)" : "var(--income)"; },
+    onNew: function(tr){
+      tr.addEventListener("input", feverGrid.warn = function(){
+        var d = { episodeId: currentFeverEpisode }, defs = nowDefs(tr);
+        ["date", "time", "medication"].forEach(function(f){ d[f] = tr.querySelector('[data-f="' + f + '"]').value || defs[f]; });
+        tr.querySelector(".dose-new").textContent = doseWarn(d, null);
+      });
+    },
+    cols: [{ f:"date", t:"日期", k:"date", w:"150px", nsub:"留白＝今天", sub: recWeek("date") }, { f:"time", t:"時間", k:"time", w:"148px", nsub:"留白＝現在" },
+      { f:"temp", t:"體溫 °C", k:"#temp", w:"80px", b:1, c:"it-amt" }, { f:"medication", t:"用藥", k:"#txt", w:"20%", list:"fvMedList", c:"dose", sub: function(d){ return doseWarn(d, d._id); } }, { f:"interval", t:"間隔（時）", k:"#num", w:"84px", dyn: function(d){ var r = medRuleFor(d.medication); return r ? "預設 " + r.hours : ""; } },
+      { f:"note", t:"備註 / 症狀", k:"area" }, { t:"照片（按 ✎ 放）", k:"html", w:"124px", html: function(d){ return d.photos && d.photos.length ? '<div class="photo-strip" style="margin:0;">' + d.photos.map(function(p){ return '<img src="' + escapeHtml(p) + '" alt="照片">'; }).join("") + '</div>' : ""; } }, { t:"誰", k:"ro", w:"64px", get: function(d){ return d.person || ""; } }]
   });
 
   // ---- 薪水紀錄（網頁版表格）：欄位多，用上方按鈕切換要看哪一組 ----
@@ -6064,6 +6235,7 @@
   }
 
   function openAddEpisode(){
+    if (webAdd(episodeGrid)) return;
     editingEpisodeId = null;
     document.getElementById("episodeSheetTitle").textContent = "新增人員發燒記錄";
     document.getElementById("episodeDeleteBtn").hidden = true;
@@ -6152,12 +6324,12 @@
 
   function renderEpisodes(){
     var list = document.getElementById("episodeList");
-    list.innerHTML = "";
+    if (!isWebView()) list.innerHTML = "";
     updateFeverPersonOptions();
     var all = Object.keys(episodesById).map(function(id){
       return Object.assign({}, episodesById[id], { _id: id });
     }).filter(function(d){
-      return feverPersonFilterValue === "all" || d.person === feverPersonFilterValue;
+      return feverPersonFilterValue === "all" || episodeGrid.stay(d._id) || d.person === feverPersonFilterValue;
     }).sort(function(a,b){
       var d = (a.startDate||"").localeCompare(b.startDate||"");
       return SORT_DIR.fever === "asc" ? d : -d;
@@ -6166,6 +6338,7 @@
     if (!all.some(function(d){ return d._id === currentFeverEpisode; })){
       currentFeverEpisode = null;
     }
+    if (isWebView()){ episodeGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -6416,6 +6589,7 @@
   });
   function openAddFever(){
     if (!currentFeverEpisode){ showToast("請先在上方選一個病程記錄（或新增人員發燒記錄）"); return; }
+    if (webAdd(feverGrid)) return;
     editingFeverId = null;
     document.getElementById("feverSheetTitle").textContent = "新增量測體溫/症狀";
     document.getElementById("feverDeleteBtn").hidden = true;
@@ -6694,7 +6868,7 @@
 
   function renderFever(){
     var list = document.getElementById("feverList");
-    list.innerHTML = "";
+    if (!isWebView()) list.innerHTML = "";
     var allUnfiltered = Object.keys(feverById).map(function(id){
       return Object.assign({}, feverById[id], { _id: id });
     });
@@ -6737,6 +6911,7 @@
       document.getElementById("feverMax").textContent = "-";
     }
 
+    if (isWebView()){ refreshFeverMedList(); feverGrid.show(list, all); feverGrid.warn(); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -7761,7 +7936,7 @@
     var cutoff = rangeVal === "all" ? "" : addDaysStr(todayStrNow(), -Number(rangeVal));
     var all = Object.keys(plogsById).map(function(id){ return Object.assign({ _id:id }, plogsById[id]); });
     var plPerson = document.getElementById("plogPersonFilter").value;
-    var shown = all.filter(function(d){ return (!cutoff || (d.date || "") >= cutoff) && (plPerson === "all" || (d.person || "HUA") === plPerson); }).sort(function(a, b){
+    var shown = all.filter(function(d){ return plogGrid.stay(d._id) || (!cutoff || (d.date || "") >= cutoff) && (plPerson === "all" || (d.person || "HUA") === plPerson); }).sort(function(a, b){
       var k = ((b.date || "") + (b.time || "")).localeCompare((a.date || "") + (a.time || ""));
       return SORT_DIR.period === "asc" ? -k : k;
     });
@@ -7781,6 +7956,7 @@
     all.forEach(function(d){ if (d.medication) meds[d.medication] = 1; });
     document.getElementById("medList").innerHTML = Object.keys(meds).map(function(m){ return '<option value="' + escapeHtml(m) + '">'; }).join("");
     var pl = document.getElementById("plogList");
+    if (isWebView()){ plogGrid.show(pl, shown); return; }
     pl.innerHTML = "";
     if (!shown.length){ pl.innerHTML = '<div class="empty">' + (all.length ? "這個範圍沒有紀錄" : "點「＋ 新增」記錄症狀或服藥") + '</div>'; return; }
     var rowsHtml = shown.map(function(d, i){
@@ -7950,6 +8126,7 @@
     renderPLogChips();
   }
   function openAddPLog(){
+    if (webAdd(plogGrid)) return;
     editingPLogId = null;
     document.getElementById("plogSheetTitle").textContent = "新增健康紀錄";
     document.getElementById("plogDeleteBtn").hidden = true;
@@ -8967,7 +9144,7 @@
     document.documentElement.setAttribute("data-view", next);
     try{ localStorage.setItem("huaView", next); }catch(e){}
     closeDrawer(); syncViewBtn(); render(); renderSalaries(); renderAnnualFixed(); renderAnnualBonus(); renderPlanned();
-    renderUtilities(); renderLeaves(); renderClaims(); renderTimeline(); renderRedOut(); renderRedIn(); renderPeriod(); renderVisits(); renderWeight();
+    renderUtilities(); renderLeaves(); renderClaims(); renderTimeline(); renderRedOut(); renderRedIn(); renderPeriod(); renderVisits(); renderWeight(); renderEpisodes(); renderFever();
   });
 
   var themeBtn = document.getElementById("themeBtn");
