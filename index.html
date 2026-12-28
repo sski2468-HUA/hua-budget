@@ -390,6 +390,77 @@
   .bp-table .neg{ color:var(--fixed); }
   .section-label{ font-size:12px; font-weight:700; color:var(--brand); margin:16px 0 8px; padding-top:10px; border-top:1px solid var(--line); }
   .section-label:first-of-type{ margin-top:2px; padding-top:0; border-top:none; }
+  /* 年終安排：網頁版用表格直接填，手機版維持清單 */
+  html[data-view="phone"] .ab-webonly{ display:none !important; }
+  html[data-view="web"] .ab-phoneonly{ display:none !important; }
+  html[data-view="web"][data-curtab="annual"] .wrap, html[data-view="web"][data-curtab="planned"] .wrap, html[data-view="web"][data-curtab="budget"] .wrap{ max-width:1500px; }
+  html[data-view="web"] [data-page="annual"].active{ display:flex; flex-direction:column; }
+  html[data-view="web"] #annualFixedSection{ order:2; }
+  html[data-view="web"][data-curtab="planned"] #addBtn, html[data-view="web"][data-curtab="budget"] #addBtn{ display:none; }
+  html[data-view="web"] .ab-layout{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; align-items:start; }
+  html[data-view="web"] .ab-main{ order:1; min-width:0; }
+  html[data-view="web"] .ab-side{ order:2; display:flex; flex-direction:column; min-width:0; }
+  html[data-view="web"] .ab-side #bonusPlanBox{ order:-1; }
+  html[data-view="web"] .ab-side .bp-inputs{ grid-template-columns:1fr 1fr; }
+  @media (max-width:1280px){ html[data-view="web"] .ab-layout{ grid-template-columns:minmax(0,1fr); } }
+  .pl-bar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .pl-bar button{ border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:inherit; font-size:14px; font-weight:700; padding:7px 16px; border-radius:99px; cursor:pointer; }
+  .pl-bar button.active{ background:var(--brand); color:var(--brand-ink); border-color:var(--brand); }
+  .pl-status{ margin-left:auto; font-size:12.5px; color:var(--muted); }
+  .pl-status.bad{ color:var(--fixed); font-weight:700; }
+  .pl-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); }
+  .pl-table{ width:100%; min-width:720px; border-collapse:collapse; font-size:15px; table-layout:fixed; }
+  .pl-table th{ background:var(--surface-2); color:var(--muted); font-size:12.5px; font-weight:700; text-align:left; padding:9px 12px; }
+  .pl-table td{ border-top:1px solid var(--line); border-left:1px solid var(--line); padding:0; vertical-align:middle; }
+  .pl-table td:first-child{ border-left:none; }
+  .pl-table .r{ text-align:right; font-variant-numeric:tabular-nums; }
+  .pl-table td.ro{ padding:9px 12px; }
+  .pl-table td.prev{ color:var(--muted); font-size:14px; }
+  .pl-table td.sum{ font-weight:800; }
+  .pl-table td input, .pl-table td textarea, .pl-table td select{ display:block; width:100%; box-sizing:border-box; margin:0; min-height:44px; padding:10px 12px; border:none; border-radius:0; outline:none; background:transparent; color:var(--ink); font-family:inherit; font-size:15px; line-height:1.55; box-shadow:none; }
+  .pl-table td textarea{ resize:none; field-sizing:content; font-size:13.5px; }
+  .pl-table td select option{ background:var(--surface); color:var(--ink); }
+  .pl-table td.pl-act{ text-align:center; padding:8px 4px; font-size:12.5px; color:var(--muted); }
+  .pl-table .chk{ position:static; margin:0 auto; }
+  .pl-table .chk.on{ background:var(--income); border-color:var(--income); }
+  .pl-table .pay-toggle{ margin:4px 0 0; white-space:nowrap; }
+  .pl-table tr.pl-done input, .pl-table tr.pl-done textarea{ color:var(--muted); }
+  .pl-wd{ padding:0 12px 8px; margin-top:-8px; font-size:12px; color:var(--muted); }
+  .pl-wd:empty{ display:none; }
+  html[data-theme="dark"] .pl-table input[type="date"]{ color-scheme:dark; }
+  .pl-table tr.it-head td, .pl-table tr.it-head:hover td{ background:var(--surface-2); border-top:2px solid var(--line); border-left:4px solid var(--k, var(--muted)); padding:10px 12px; font-size:14px; }
+  .it-head .n{ color:var(--muted); font-size:12.5px; }
+  .it-head .s{ float:right; text-align:right; }
+  .pl-table td.it-amt input{ color:var(--k, var(--ink)); font-weight:700; }
+  .it-table input[list]::-webkit-calendar-picker-indicator{ display:none !important; }
+  .rec-grid .pl-wrap{ max-height:76vh; overflow:auto; }
+  .rec-grid .pl-table thead th{ position:sticky; top:0; z-index:3; }
+  .rec-grid .pl-new td{ background:var(--surface-2); }
+  .rec-grid input[list]::-webkit-calendar-picker-indicator{ display:none !important; }
+  .rec-grid input[type="date"]{ font-size:14px; }
+  .rec-grid td.it-kind{ box-shadow:inset 4px 0 0 var(--k, transparent); }
+  .pl-acts{ display:flex; }
+  .sal-grid .sv{ display:none; }
+  .sal-grid[data-salview="o"] .sv-o, .sal-grid[data-salview="g"] .sv-g, .sal-grid[data-salview="d"] .sv-d, .sal-grid[data-salview="l"] .sv-l, .sal-grid.both .sv-p{ display:table-cell; }
+  .sal-grid[data-salview="o"] col.sv-o, .sal-grid[data-salview="g"] col.sv-g, .sal-grid[data-salview="d"] col.sv-d, .sal-grid[data-salview="l"] col.sv-l, .sal-grid.both col.sv-p{ display:table-column; }
+  .sal-grid .sal-hist{ margin-top:0; white-space:pre-line; }
+  .sal-grid .pay-toggle{ margin:0; }
+  .pl-table .pl-open{ flex:1; height:44px; border:none; background:none; color:var(--muted); font-size:15px; cursor:pointer; }
+  .pl-table .pl-open:hover, .pl-table .pl-open:focus-visible{ color:var(--brand); }
+  html[data-view="web"][data-curtab="leave"] .wrap, html[data-view="web"][data-curtab="gift"] .wrap, html[data-view="web"][data-curtab="timeline"] .wrap{ max-width:1200px; }
+  html[data-view="web"][data-curtab="claim"] .wrap, html[data-view="web"][data-curtab="period"][data-hsub="visit"] .wrap{ max-width:1600px; }
+  html[data-view="web"][data-curtab="period"][data-hsub="weight"] .wrap{ max-width:1300px; }
+  html[data-view="web"] #weightChartBox svg{ max-height:360px; }
+  html[data-view="web"][data-curtab="utility"] #addBtn, html[data-view="web"][data-curtab="salary"] #addBtn, html[data-view="web"][data-curtab="leave"] #addBtn, html[data-view="web"][data-curtab="period"][data-hsub="weight"] #addBtn, html[data-view="web"][data-curtab="period"][data-hsub="visit"] #addBtn, html[data-view="web"][data-curtab="period"][data-hsub="cycle"] #addBtn{ display:none; }
+  .pl-due{ padding:0 12px 8px; margin-top:-6px; font-size:12px; font-weight:700; color:var(--fixed); }
+  .pl-table td.nm input{ font-weight:700; }
+  .pl-table td.r input{ text-align:right; font-variant-numeric:tabular-nums; }
+  .pl-table tbody tr:hover td{ background:var(--surface-2); }
+  .pl-table td input:focus, .pl-table td textarea:focus, .pl-table td select:focus{ background:var(--bg); box-shadow:inset 0 0 0 2px var(--brand); }
+  .pl-table td .err{ box-shadow:inset 0 0 0 2px var(--fixed); }
+  .pl-table .pl-del{ display:block; width:100%; height:44px; border:none; background:none; color:var(--muted); font-size:16px; cursor:pointer; }
+  .pl-table .pl-del:hover, .pl-table .pl-del:focus-visible{ color:var(--fixed); }
+  .pl-table tfoot td{ background:var(--surface-2); font-weight:800; padding:11px 12px; border-top:2px solid var(--line); }
   .section-hint{ font-size:11px; color:var(--muted); margin:-4px 0 8px; }
 
   .sheet-actions{ display:flex; gap:10px; margin-top:16px; }
@@ -638,7 +709,7 @@
   .plan-card .dt{ font-size:12px; color:var(--muted); margin-top:2px; }
   .plan-card .note{ margin-top:8px; font-size:13px; background:var(--surface-2); border-radius:10px; padding:8px 10px; white-space:pre-wrap; }
   .plan-card .extra{ margin-top:6px; font-size:12.5px; color:var(--muted); background:transparent; border:1px dashed var(--line); border-radius:10px; padding:8px 10px; white-space:pre-wrap; }
-  .rec-table .chk{ width:26px; height:26px; border-radius:50%; border:2px solid var(--muted); background:transparent; color:var(--brand-ink); font-size:15px; line-height:1; cursor:pointer; padding:0; }
+  .rec-table .chk, .pl-table .chk{ width:26px; height:26px; border-radius:50%; border:2px solid var(--muted); background:transparent; color:var(--brand-ink); font-size:15px; line-height:1; cursor:pointer; padding:0; }
   .rec-table .chk.on{ background:var(--income); border-color:var(--income); }
   .rec-table .pay-toggle{ margin-left:0; white-space:nowrap; }
   .rec-table .defer-toggle{ margin-top:4px; }
@@ -934,7 +1005,8 @@
       <button class="sort-btn" id="budgetSortBtn" type="button"></button>
     </div>
 
-    <div id="categoryGroups">
+    <div id="budgetGrid" class="ab-webonly"></div>
+    <div id="categoryGroups" class="ab-phoneonly">
       <section class="group">
         <h2><span class="dot income"></span>收入 <span class="count" id="incomeCount"></span></h2>
         <div id="incomeList"></div>
@@ -953,7 +1025,7 @@
       </section>
     </div>
 
-    <div id="dynamicGroups" hidden></div>
+    <div id="dynamicGroups" class="ab-phoneonly" hidden></div>
   </div>
 
   <div data-page="salary">
@@ -1167,11 +1239,11 @@
       <div class="chip"><div class="lbl" id="annualBonusTotalLbl">年終分配(所選年)</div><div class="val num" id="annualBonusTotal">$0</div></div>
     </div>
 
-    <section class="group" style="margin-top:16px;">
+    <section class="group" id="annualFixedSection" style="margin-top:16px;">
       <div class="ghead">
         <h2><span class="dot annual"></span>每年固定支出 <span class="count" id="annualFixedCount"></span></h2>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button class="sort-btn" id="annualFixedSortBtn" type="button"></button>
+          <button class="sort-btn ab-phoneonly" id="annualFixedSortBtn" type="button"></button>
           <button class="addlink" id="addAnnualFixedBtn" type="button">＋ 新增</button>
         </div>
       </div>
@@ -1182,11 +1254,12 @@
       <div class="ghead">
         <h2><span class="dot bonus"></span>年終獎金分配 <span class="count" id="annualBonusCount"></span></h2>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button class="sort-btn" id="annualBonusSortBtn" type="button"></button>
+          <button class="sort-btn ab-phoneonly" id="annualBonusSortBtn" type="button"></button>
           <button class="addlink" id="addAnnualBonusBtn" type="button">＋ 新增</button>
         </div>
       </div>
-      <div class="field" style="margin-bottom:10px;">
+      <div class="ab-layout"><div class="ab-side">
+      <div class="field ab-phoneonly" style="margin-bottom:10px;">
         <label>依年份篩選</label>
         <select id="annualBonusYearFilter"><option value="all">全部年份</option></select>
       </div>
@@ -1208,7 +1281,7 @@
         <div style="font-weight:800; font-size:14.5px; margin:2px 0 8px;">🐾 年終試算：照安排扣掉後剩多少</div>
         <div class="bp-inputs">
           <div class="field"><label>哪一年的年終</label><input id="bpYear" type="number" inputmode="numeric"></div>
-          <div class="field"><label>套用哪年安排</label><select id="bpPlanYear"></select></div>
+          <div class="field ab-phoneonly"><label>套用哪年安排</label><select id="bpPlanYear"></select></div>
           <div class="field"><label>發幾個月</label><input id="bpMonths" type="number" inputmode="decimal" step="0.5" placeholder="7"></div>
           <div class="field"><label>考績</label><select id="bpRating">
             <option value="130">優</option><option value="115">良</option><option value="105">甲上</option><option value="100">甲</option><option value="95">甲下</option><option value="80">乙</option><option value="40">丙</option>
@@ -1219,7 +1292,7 @@
         <div class="section-hint" style="margin:8px 0 0;" id="bpHint"></div>
         <button type="button" class="btn ghost" id="bpCopyBtn" style="width:100%; margin-top:10px; background:var(--surface); border:1px solid var(--line);" hidden></button>
       </div>
-      <div id="annualBonusList"></div>
+      </div><div class="ab-main" id="annualBonusList"></div></div>
     </section>
   </div>
 
@@ -2330,6 +2403,7 @@
             var docRef = doc(firestore, name, id);
             return {
               set: function(data){ return setDoc(docRef, data); },
+              merge: function(data){ return setDoc(docRef, data, { merge: true }); },
               delete: function(){ return deleteDoc(docRef); }
             };
           },
@@ -2437,6 +2511,7 @@
   var editingWeightId = null;
   var weightCol = null;
   var currentHealthSub = "cycle";
+  document.documentElement.setAttribute("data-hsub", currentHealthSub);
   var visitDeptFilterValue = "all";
   var visitPersonFilterValue = "all";
   try{
@@ -2820,35 +2895,9 @@
     return el;
   }
 
-  function render(){
-    var all = Object.keys(itemsById).map(function(id){
-      return Object.assign({}, itemsById[id], { _id: id });
-    });
-    if (currentPerson !== "combined"){
-      all = all.filter(function(d){ return (d.person || "hua") === currentPerson; });
-    }
-
+  function paintBudgetTotals(all){
     var totals = { income:0, fixed:0, savings:0, variable:0 };
-    CATS.forEach(function(cat){
-      var list = document.getElementById(cat + "List");
-      list.innerHTML = "";
-      var rows = all.filter(function(d){ return d.category === cat; })
-        .sort(function(a,b){
-          var d = (a.transferDay||99) - (b.transferDay||99);
-          return SORT_DIR.budget === "asc" ? d : -d;
-        });
-      document.getElementById(cat + "Count").textContent = rows.length ? "(" + rows.length + ")" : "";
-      totals[cat] = rows.reduce(function(s,d){ return s + (Number(d.amount)||0); }, 0);
-      if (!rows.length){
-        var e = document.createElement("div");
-        e.className = "empty";
-        e.textContent = "還沒有" + CAT_LABEL[cat] + "項目，點右下角 ＋ 新增";
-        list.appendChild(e);
-      } else {
-        list.appendChild(itemsTable(rows));
-      }
-    });
-
+    all.forEach(function(d){ if (d.category in totals) totals[d.category] += Number(d.amount) || 0; });
     var totalExpense = totals.fixed + totals.savings + totals.variable;
     latestDeductTotal = totals.fixed + totals.savings;
 
@@ -2869,7 +2918,37 @@
     bar.innerHTML = segs.map(function(x){
       return '<span style="width:' + (x.v/sum*100) + '%;background:' + x.color + '"></span>';
     }).join("");
+  }
 
+  function render(){
+    var all = Object.keys(itemsById).map(function(id){
+      return Object.assign({}, itemsById[id], { _id: id });
+    });
+    if (currentPerson !== "combined"){
+      all = all.filter(function(d){ return (d.person || "hua") === currentPerson; });
+    }
+
+    if (isWebView()){ renderItTable(); updateSalaryCalcBox(); return; }
+    CATS.forEach(function(cat){
+      var list = document.getElementById(cat + "List");
+      list.innerHTML = "";
+      var rows = all.filter(function(d){ return d.category === cat; })
+        .sort(function(a,b){
+          var d = (a.transferDay||99) - (b.transferDay||99);
+          return SORT_DIR.budget === "asc" ? d : -d;
+        });
+      document.getElementById(cat + "Count").textContent = rows.length ? "(" + rows.length + ")" : "";
+      if (!rows.length){
+        var e = document.createElement("div");
+        e.className = "empty";
+        e.textContent = "還沒有" + CAT_LABEL[cat] + "項目，點右下角 ＋ 新增";
+        list.appendChild(e);
+      } else {
+        list.appendChild(itemsTable(rows));
+      }
+    });
+
+    paintBudgetTotals(all);
     if (budgetGroupMode !== "category"){
       renderDynamicGroups(all, budgetGroupMode);
     }
@@ -3406,16 +3485,17 @@
     document.getElementById("cashRange").addEventListener("change", renderSalaryCash);
   })();
 
-  function renderSalaries(){
-    renderSalaryCash();
-    renderSalaryCompare();
-    if (!document.getElementById("baseHistBody").hidden) renderBaseHistory();
+  function renderSalaries(headOnly){
+    headOnly = headOnly === true;
+    var web = isWebView();
+    if (!headOnly){ renderSalaryCash(); renderSalaryCompare(); }
+    if (!headOnly && !document.getElementById("baseHistBody").hidden) renderBaseHistory();
     var list = document.getElementById("salaryList");
-    list.innerHTML = "";
+    if (!web) list.innerHTML = "";
     var allUnfiltered = Object.keys(salariesById).map(function(id){
-      return Object.assign({}, salariesById[id], { _id: id });
+      return web ? salaryGrid.row(id) : Object.assign({}, salariesById[id], { _id: id });
     }).filter(function(d){
-      return currentPerson === "combined" || (d.person || "hua") === currentPerson;
+      return salaryGrid.stay(d._id) || currentPerson === "combined" || (d.person || "hua") === currentPerson;
     }).sort(function(a,b){
       var d = (b.payDate || "").localeCompare(a.payDate || "");
       return SORT_DIR.salary === "asc" ? -d : d;
@@ -3425,7 +3505,7 @@
     document.getElementById("salaryTotalCount").textContent = allUnfiltered.length;
 
     var all = salaryYearFilterValue === "all" ? allUnfiltered : allUnfiltered.filter(function(d){
-      return (d.payDate || "").slice(0,4) === salaryYearFilterValue;
+      return (d.payDate || "").slice(0,4) === salaryYearFilterValue || salaryGrid.stay(d._id);
     });
     if (salaryTypeFilterValue !== "all"){
       all = all.filter(function(d){
@@ -3435,6 +3515,7 @@
     }
     if (salaryTypeFilterValue === "bonus" && bonusSubFilterValue !== "all"){
       all = all.filter(function(d){
+        if (salaryGrid.stay(d._id)) return true;
         if (bonusSubFilterValue === "其他"){
           return !["年終獎金","中秋獎金","端午獎金"].includes(d.bonusName);
         }
@@ -3446,13 +3527,14 @@
     document.getElementById("salaryPaidTotal").textContent = fmt(paidSum);
     document.getElementById("salaryUnpaidTotal").textContent = fmt(unpaidSum);
     if (salaryPaidFilterValue !== "all"){
-      all = all.filter(function(d){ return salaryPaidFilterValue === "paid" ? salaryPaid(d) : !salaryPaid(d); });
+      all = all.filter(function(d){ return salaryGrid.stay(d._id) || (salaryPaidFilterValue === "paid" ? salaryPaid(d) : !salaryPaid(d)); });
     }
     document.getElementById("salaryCount").textContent = all.length ? "(" + all.length + ")" : "";
     var filteredTotal = all.reduce(function(s,d){ return s + (Number(d.amount)||0); }, 0);
     var totalLabel = (salaryYearFilterValue === "all" && salaryTypeFilterValue === "all" && salaryPaidFilterValue === "all") ? "總額" : "篩選總額";
     document.getElementById("salaryFilteredTotal").textContent = totalLabel + " " + fmt(filteredTotal);
 
+    if (web){ if (!headOnly) showSalaryGrid(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -3661,6 +3743,7 @@
     if (ins.length) ins[ins.length - 1].focus();
   });
   function openAddSalary(){
+    if (webAdd(salaryGrid)) return;
     editingSalaryId = null;
     document.getElementById("salarySheetTitle").textContent = "新增薪水紀錄";
     document.getElementById("salaryDeleteBtn").hidden = true;
@@ -3921,6 +4004,7 @@
   });
 
   function openAddUtility(){
+    if (webAdd(utilityGrid)) return;
     editingUtilityId = null;
     document.getElementById("utilitySheetTitle").textContent = "新增水電瓦斯紀錄";
     document.getElementById("utilityDeleteBtn").hidden = true;
@@ -4022,11 +4106,12 @@
     });
   });
 
-  function renderUtilities(){
+  function renderUtilities(headOnly){
     var list = document.getElementById("utilityList");
-    list.innerHTML = "";
+    var web = isWebView();
+    if (!web) list.innerHTML = "";
     var allUnfiltered = Object.keys(utilitiesById).map(function(id){
-      return Object.assign({}, utilitiesById[id], { _id: id });
+      return utilityGrid.row(id);
     }).sort(function(a,b){
       var ka = (a.year||0)*100 + (a.month||0);
       var kb = (b.year||0)*100 + (b.month||0);
@@ -4037,10 +4122,10 @@
     document.getElementById("utilityTotalCount").textContent = allUnfiltered.length;
 
     var all = utilityYearFilterValue === "all" ? allUnfiltered : allUnfiltered.filter(function(d){
-      return String(d.year) === utilityYearFilterValue;
+      return String(d.year) === utilityYearFilterValue || utilityGrid.stay(d._id);
     });
     if (utilityCategoryFilterValue !== "all"){
-      all = all.filter(function(d){ return (Number(d[utilityCategoryFilterValue])||0) > 0; });
+      all = all.filter(function(d){ return (Number(d[utilityCategoryFilterValue])||0) > 0 || utilityGrid.stay(d._id); });
     }
     document.getElementById("utilityCount").textContent = all.length ? "(" + all.length + ")" : "";
     var isFiltered = utilityYearFilterValue !== "all" || utilityCategoryFilterValue !== "all";
@@ -4051,6 +4136,7 @@
     document.getElementById("utilityFilteredTotal").textContent =
       (isFiltered ? "篩選總額 " : "總額 ") + fmt(filteredTotal);
 
+    if (web){ if (headOnly !== true) utilityGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -4114,7 +4200,10 @@
     document.getElementById("annualFixedSheetBackdrop").hidden = false;
   }
   function closeAnnualFixedSheet(){ document.getElementById("annualFixedSheetBackdrop").hidden = true; }
-  document.getElementById("addAnnualFixedBtn").addEventListener("click", openAddAnnualFixed);
+  document.getElementById("addAnnualFixedBtn").addEventListener("click", function(){
+    var cell = isWebView() && document.querySelector('#annualFixedList .pl-new [data-f="name"]');
+    if (cell) cell.focus(); else openAddAnnualFixed();
+  });
   document.getElementById("annualFixedCancelBtn").addEventListener("click", closeAnnualFixedSheet);
   document.getElementById("annualFixedSheetBackdrop").addEventListener("click", function(e){ if (e.target === this) closeAnnualFixedSheet(); });
 
@@ -4155,8 +4244,8 @@
   });
 
   function renderAnnualFixed(){
-    var list = document.getElementById("annualFixedList");
-    list.innerHTML = "";
+    var list = document.getElementById("annualFixedList"), web = isWebView();
+    if (!web) list.innerHTML = "";
     var all = Object.keys(annualFixedById).map(function(id){
       return Object.assign({}, annualFixedById[id], { _id: id });
     }).filter(function(d){
@@ -4168,6 +4257,7 @@
     document.getElementById("annualFixedCount").textContent = all.length ? "(" + all.length + ")" : "";
     var total = all.reduce(function(s,d){ return s + (Number(d.annualAmount)||0); }, 0);
     document.getElementById("annualFixedTotal").textContent = fmt(total);
+    if (web){ renderAfTable(list); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty"; e.textContent = "點「＋ 新增」記一筆每年固定支出，例如保險費、車險";
@@ -4238,8 +4328,9 @@
   }
   function renderBonusPlan(){
     var cfg = bonusPlanCfg();
-    var plans = Object.keys(annualBonusById).map(function(id){ return annualBonusById[id]; });
+    var plans = abGrid.rows();
     var years = Array.from(new Set(plans.map(function(d){ return String(d.year || ""); }).filter(Boolean))).sort().reverse();
+    if (isWebView() && years.indexOf(annualBonusYearFilterValue) >= 0) cfg.planYear = annualBonusYearFilterValue;   // 網頁版跟著表格選的年份
     var planYear = years.indexOf(cfg.planYear) >= 0 ? cfg.planYear : (years[0] || "");
     var sel = document.getElementById("bpPlanYear");
     var html = years.length ? years.map(function(y){ return '<option value="' + escapeHtml(y) + '">' + escapeHtml(y) + ' 年</option>'; }).join("") : '<option value="">還沒有安排</option>';
@@ -4272,7 +4363,7 @@
       line("兩人的都扣掉後剩下", function(t){ return t - hua - yupas; }, "remain") + '</tbody></table>';
     hint.textContent = "只算 HUA 的年終，稅前。月本薪 " + fmt(est.base) + "、出勤 " + est.attend + "%（依 " + cfg.year + " 年請假紀錄）" +
       (est.version === "old" ? "、舊制公式" : "") + (est.otherExtra ? "、已含「年終預估」裡的其他加項 " + fmt(est.otherExtra) + "，請勿重複填加發" : "") + "。加發直接加上，不乘考績和出勤。" +
-      (planYear ? "安排用下方 " + planYear + " 年的 " + rows.length + " 筆。" : "");
+      (planYear ? "安排用 " + planYear + " 年的 " + rows.length + " 筆。" : "");
   }
   (function(){
     ["bpYear","bpPlanYear","bpMonths","bpRating","bpExtra"].forEach(function(id){
@@ -4335,6 +4426,892 @@
     }catch(e){ showToast("安排已複製，但試算條件沒有存到，請重選「套用哪年安排」"); }
   });
 
+  // ---- 可直接填的表格（只有網頁版；手機版維持原本清單）----
+  function isWebView(){ return document.documentElement.getAttribute("data-view") === "web"; }
+  var PLAN_MONEY = { huaAmount:1, yupasAmount:1, annualAmount:1, monthlyAmount:1, amount:1, "$":1 };
+  var PLAN_BADMSG = { transferDay:"轉帳日只能填 1 到 31", "#ym":"月份請填成 2027/1 這樣", "#yr":"年份請填西元四位數，例如 2027", "#mo":"月份只能填 1 到 12", "#hr":"時數只能填數字", "#num":"這格只能填數字" };
+  function planParse(field, text){
+    if (field === "#ym"){
+      var ym = text.replace(/[０-９／]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).trim(), mm = /^((?:19|20|21)\d\d)\s*[\/\-.年]?\s*(\d{1,2})\s*月?$/.exec(ym);
+      return ym === "" ? "" : mm && +mm[2] >= 1 && +mm[2] <= 12 ? mm[1] + "-" + mm[2].padStart(2, "0") + "-01" : NaN;
+    }
+    if (field.charAt(0) === "#" && field !== "#txt"){
+      var x = text.replace(/[０-９．]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[\s,年月]/g, "");
+      if (x === "") return field === "#num" ? null : 0;
+      if (!/^\d+(\.\d+)?$/.test(x)) return NaN;
+      if (field === "#yr") return /^(19|20|21)\d\d$/.test(x) ? +x : NaN;
+      if (field === "#mo") return /^\d+$/.test(x) && +x >= 1 && +x <= 12 ? +x : NaN;
+      return +x;
+    }
+    if (field === "transferDay"){
+      var n = text.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/每月|[日號\s]/g, "");
+      return n === "" ? null : (/^\d{1,2}$/.test(n) && +n >= 1 && +n <= 31 ? +n : NaN);
+    }
+    if (!PLAN_MONEY[field]) return field === "note" || field === "extra" ? text.replace(/\s+$/, "") : text.trim();
+    var s = text.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[,，$＄元\s]/g, "");
+    return s === "" ? 0 : (/^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN);
+  }
+  function planBad(field, v){ return (!!PLAN_MONEY[field] || !!PLAN_BADMSG[field]) && v !== v; }
+  function planShow(field, v){
+    if (field === "person") return v || "hua";
+    if (field === "#ym") return v ? String(v).slice(0, 7).replace("-", "/") : "";
+    if (field === "#num") return wNum(v) === null ? "" : String(wNum(v));
+    return PLAN_MONEY[field] ? (Number(v) ? Number(v).toLocaleString("en-US") : "") : String(v || "");
+  }
+  function planInput(f, label, ph){
+    return '<input type="text" data-f="' + f + '" aria-label="' + label + '" autocomplete="off"' + (PLAN_MONEY[f] ? ' inputmode="decimal"' : "") + (ph ? ' placeholder="' + ph + '"' : "") + '>';
+  }
+  var PLAN_NOTE = '<textarea data-f="note" rows="1" aria-label="備註"></textarea>';
+  var PLAN_DEL = '<button type="button" class="pl-del" title="刪除這一筆" aria-label="刪除這一筆">✕</button>';
+  // o: byId()、col()、cells(isNew)、newData()、label(id)、totals()
+  // 選填：must／mustMsg（必填欄位）、sort、resort()、onRow(tr, id)
+  function makePlanGrid(o){
+    var musts = o.musts || {};
+    if (!o.musts) musts[o.must || "name"] = o.mustMsg || "項目名稱";
+    var types = o.types || {};   // 欄位名稱和規則不同名時的對照
+    function kind(f){ return types[f] || f; }
+    function parse(f, t){ return planParse(kind(f), t); }
+    function show(f, v){ return planShow(kind(f), v); }
+    function isBad(f, v){ return planBad(kind(f), v); }
+    function isMoney(f){ return !!PLAN_MONEY[kind(f)]; }
+    var g = { el: null, rowEls: {}, draft: {}, derive: o.derive }, pending = 0;
+    g.rows = function(){
+      var by = o.byId();
+      return Object.keys(by).map(function(id){ return Object.assign({}, by[id], g.draft[id] || {}, { _id: id }); });
+    };
+    g.status = function(text, bad){
+      var el = g.el && g.el.querySelector(".pl-status");
+      if (el){ el.textContent = text; el.classList.toggle("bad", !!bad); }
+    };
+    g.start = function(el){ g.el = el; g.rowEls = {}; el.querySelectorAll(".pl-new").forEach(function(tr){ tr.innerHTML = o.cells(true, tr); wire(tr, null); });
+      if (o.resort) el.querySelector("table").addEventListener("focusout", function(){
+        setTimeout(function(){ if (!el.querySelector("table").contains(document.activeElement)) o.resort(); }, 150);
+      });
+    };
+    function savedVal(id, f){ return (o.byId()[id] || {})[f]; }
+    function dropDraft(id, f){ if (g.draft[id]) delete g.draft[id][f]; }
+    async function commit(id, el){
+      var f = el.getAttribute("data-f");
+      if (!o.byId()[id]) return;
+      var draft = g.draft[id] || (g.draft[id] = {}), v = parse(f, el.value);
+      if (isBad(f, v)){ delete draft[f]; el.classList.add("err"); g.status((PLAN_BADMSG[kind(f)] || "金額只能填數字") + "，這格還沒存", true); o.totals(); return; }
+      if ((musts[f] && !v) || (el.validity && el.validity.badInput)){ delete draft[f]; el.classList.remove("err"); el.value = show(f, savedVal(id, f)); g.status(musts[f] ? musts[f] + "不能空白，已還原" : "日期沒有填完整，已還原", true); return; }
+      el.classList.remove("err");
+      if (show(f, v) === show(f, savedVal(id, f))){
+        delete draft[f]; el.value = show(f, v);
+        if (!g.el.querySelector(".err")) g.status("");
+        o.totals(); return;
+      }
+      var wrong = o.check ? o.check(Object.assign({}, o.byId()[id], draft, { _id: id }, Object.fromEntries([[f, v]]))) : "";
+      if (wrong){ delete draft[f]; el.classList.add("err"); g.status(wrong + "，這格還沒存", true); o.totals(); return; }
+      draft[f] = v; el.value = show(f, v); o.totals();
+      var patch = { updatedAt: Date.now() }; patch[f] = v;
+      if (o.derive) Object.assign(patch, o.derive(Object.assign({}, o.byId()[id], draft), f, o.byId()[id]));
+      pending++; g.status("儲存中…");
+      try{
+        if (!dbReady || !o.col()) throw new Error("offline");
+        await o.col().doc(id).merge(patch);
+        if (draft[f] === v) delete draft[f];
+        pending--;
+        if (!pending && !g.el.querySelector(".err")) g.status("✓ 已儲存");
+      }catch(e){
+        pending--; el.classList.add("err");
+        g.status("紅框的格子沒有存到，點一下再離開會重試", true);
+      }
+      o.totals();
+    }
+    async function addNew(tr){
+      var data = o.newData(tr), bad = false, filled = false;
+      var els = Array.from(tr.querySelectorAll("[data-f]")), typed = els.filter(function(el){ return el.tagName !== "SELECT"; });
+      els.forEach(function(el){
+        var f = el.getAttribute("data-f"); data[f] = parse(f, el.value);
+        var wrong = isBad(f, data[f]) || (el.validity && el.validity.badInput);
+        el.classList.toggle("err", wrong); if (wrong) bad = true;
+      });
+      typed.forEach(function(el){ if (el.value.trim()) filled = true; });
+      if (bad){ g.status("紅框的格子沒有填對，新項目還沒加入", true); return; }
+      if (!filled) return;
+      if (o.defs){ var defs = o.defs(tr); els.forEach(function(el){ var f = el.getAttribute("data-f"); if (!el.value.trim() && defs[f] !== undefined) data[f] = defs[f]; }); }
+      if (o.prep) o.prep(data);
+      var miss = Object.keys(musts).filter(function(f){ return !data[f]; })[0];
+      if (miss){ g.status("新項目還沒加入，請填" + musts[miss], true); return; }
+      var no = o.check ? o.check(data) : "";
+      if (no){ g.status("新項目還沒加入，" + no, true); return; }
+      if (o.derive) els.forEach(function(el){ Object.assign(data, o.derive(data, el.getAttribute("data-f"))); });
+      var name = o.done ? o.done(data) : data[Object.keys(musts)[0]];
+      if (!dbReady || !o.col()){ g.status("尚未連線，新項目還沒加入", true); return; }
+      var texts = typed.map(function(el){ var t = el.value; el.value = ""; return t; });
+      data.createdAt = data.updatedAt = Date.now();
+      pending++; g.status("儲存中…");
+      try{ await (o.add ? o.add(data) : o.col().add(data)); pending--; g.status("✓ 已加入「" + name + "」"); }
+      catch(e){
+        pending--;
+        if (typed.every(function(el){ return !el.value; })) typed.forEach(function(el, i){ el.value = texts[i]; });
+        g.status("「" + name + "」沒有加入成功，請再試一次", true);
+      }
+    }
+    function wire(tr, id){
+      tr.querySelectorAll("[data-f]").forEach(function(el){
+        var f = el.getAttribute("data-f"), isSel = el.tagName === "SELECT";
+        el.addEventListener("focus", function(){
+          if (isMoney(f) && !el.classList.contains("err")) el.value = el.value.replace(/,/g, "");
+          el._orig = el.value;
+          if (isMoney(f)) el.select();
+        });
+        if (!isSel) el.addEventListener("keydown", function(e){
+          if (e.isComposing || e.keyCode === 229) return;   // 注音選字中的 Enter 不算
+          if (e.key === "Escape" && id){ el.classList.remove("err"); dropDraft(id, f); el.value = show(f, savedVal(id, f)); el._orig = el.value; o.totals(); el.blur(); return; }
+          if (el.tagName === "TEXTAREA") return;
+          var step = e.key === "Enter" || e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+          if (!step || ((el.type === "date" || el.hasAttribute("list")) && e.key !== "Enter")) return;   // 日期和有建議選單的格子，上下鍵留給它自己用
+          e.preventDefault();
+          if (!id && e.key === "Enter"){ addNew(tr); tr.querySelector("[data-f]").focus(); return; }
+          var col = Array.from(g.el.querySelectorAll('tbody [data-f="' + f + '"]')), next = col[col.indexOf(el) + step];
+          if (next) next.focus();
+        });
+        if (!id) return;
+        if (isSel) el.addEventListener("change", function(){ el._orig = el.value; commit(id, el); });
+        else el.addEventListener("input", function(){
+          var v = parse(f, el.value), d = g.draft[id] || (g.draft[id] = {});
+          if (isBad(f, v)) delete d[f]; else d[f] = v;
+          o.totals();
+        });
+        el.addEventListener("blur", function(){
+          if (el.value === el._orig && !el.classList.contains("err")){   // 沒改就不存，避免蓋掉另一支裝置剛改的值
+            if (isSel) return;
+            dropDraft(id, f); el.value = show(f, savedVal(id, f));
+            o.totals(); return;
+          }
+          commit(id, el);
+        });
+      });
+      if (!id){
+        tr.addEventListener("focusout", function(e){
+          if (tr.contains(e.relatedTarget) || tr.contains(document.activeElement)) return;   // 還在同一列，或只是切換視窗
+          addNew(tr);
+        });
+        return;
+      }
+      if (o.onRow) o.onRow(tr, id);
+      tr.querySelector(".pl-del").addEventListener("click", async function(){
+        if (!o.col()) return;
+        if (!window.confirm("確定要刪除" + o.label(id) + "嗎？刪除後無法復原。")) return;
+        try{ await o.col().doc(id).delete(); delete g.draft[id]; g.status("已刪除"); }
+        catch(e){ g.status("刪除失敗，請再試一次", true); }
+      });
+    }
+    // 沒有指定排序時，先建立的在上面，新項目接在最後；列不重建，打字中的格子不會被打斷
+    g.sync = function(rows, groups){
+      var seen = {};
+      rows.forEach(function(d){ seen[d._id] = 1; });
+      Object.keys(g.rowEls).forEach(function(id){ if (!seen[id]){ g.rowEls[id].remove(); delete g.rowEls[id]; delete g.draft[id]; } });
+      function place(body, i, d){
+        var tr = g.rowEls[d._id];
+        if (!tr){ tr = g.rowEls[d._id] = document.createElement("tr"); tr.innerHTML = o.cells(false, null, d._id); wire(tr, d._id); }
+        if (body.children[i] !== tr) body.insertBefore(tr, body.children[i] || null);
+        tr.querySelectorAll("[data-f]").forEach(function(el){
+          if (el === document.activeElement || el.classList.contains("err")) return;
+          var f = el.getAttribute("data-f"), t = show(f, d[f]);
+          if (el.value !== t) el.value = t;
+          if (el.tagName === "TEXTAREA") el.rows = t.split("\n").length;
+        });
+      }
+      if (groups){   // 分組：每組一個 tbody，第一列是組名，tail 是該組的新增列
+        var table = g.el.querySelector("table"), old = {}, keep = {};
+        Array.from(table.tBodies).forEach(function(b){ old["k" + b._key] = b; });
+        groups.forEach(function(x){ keep["k" + x.key] = 1; });
+        var bodies = groups.map(function(x){
+          var b = old["k" + x.key];
+          if (!b){
+            b = document.createElement("tbody"); b._key = x.key;
+            b.innerHTML = '<tr class="it-head"><td colspan="' + table.tHead.rows[0].cells.length + '"></td></tr>';
+          }
+          x.rows.forEach(function(d, i){ place(b, i + 1, d); });
+          if (x.tail && b.lastChild !== x.tail) b.appendChild(x.tail);
+          return b;
+        });
+        Object.keys(old).forEach(function(k){ if (!keep[k]) old[k].remove(); });
+        bodies.forEach(function(b, i){ if (table.tBodies[i] !== b) table.insertBefore(b, table.tBodies[i] || null); });
+        o.totals(); return;
+      }
+      rows.sort(o.sort || function(a, b){ return (a.createdAt || 0) - (b.createdAt || 0) || (a._id < b._id ? -1 : 1); });
+      var body = g.el.querySelector("tbody"), top = o.newTop ? body.querySelectorAll(".pl-new").length : 0;
+      if (o.sort && body.contains(document.activeElement)){   // 還在填的時候先不換位置，離開表格再重排
+        var now = Array.from(body.children), at = function(d){ var i = now.indexOf(g.rowEls[d._id]); return i < 0 && !o.newTop ? 1e6 : i; };
+        rows = rows.map(function(d, i){ return [at(d), i, d]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; });
+      }
+      rows.forEach(function(d, i){ place(body, i + top, d); });
+      o.totals();
+    };
+    return g;
+
+  }
+
+  // ---- 網頁版：其他紀錄頁共用的表格 ----
+  // cols：f 欄位、t 標題、w 寬度、k 種類（#yr #mo #hr #num $ #txt date sel area ro）、sub(d) 日期下方小字、get(d) 唯讀內容
+  function makeRecGrid(o){
+    var types = {}, newRow = null;
+    o.cols.forEach(function(c){ if (/^[#$]/.test(c.k)) types[c.f] = c.k; else if (c.k === "area") types[c.f] = "note"; else if (c.k !== "ro") types[c.f] = "#txt"; });
+    function optHtml(c){ return c.opts().map(function(x){ return '<option value="' + escapeHtml(x[0]) + '">' + escapeHtml(x[1]) + '</option>'; }).join(""); }
+    var g = makePlanGrid({
+      byId: o.byId, col: o.col, musts: o.musts, types: types, newTop: true, sort: o.sort, defs: o.defs, derive: o.derive, check: o.check, add: o.add, label: o.label, done: o.done,
+      newData: function(){ return o.base ? o.base() : {}; },
+      resort: function(){ if (isWebView()) o.render(); },
+      cells: function(isNew){
+        return o.cols.map(function(c, i){
+          var num = /^[#$](?!txt)/.test(c.k) || c.k === "$", a = ' data-f="' + c.f + '" aria-label="' + c.t + '"';
+          if (c.k === "ro") return '<td class="ro prev' + (c.r ? " r" : "") + '" data-ro="' + i + '"></td>';
+          if (c.k === "sel") return '<td' + (c.c ? ' class="' + c.c + '"' : "") + '><select' + a + '>' + optHtml(c) + '</select></td>';
+          if (c.k === "area") return '<td><textarea' + a + ' rows="1"' + (isNew && c.f === "note" ? ' placeholder="＋ 在這一列新增"' : "") + '></textarea></td>';
+          if (c.k === "date") return '<td><input type="date"' + a + '>' + (isNew || !c.sub ? "" : '<div class="pl-wd" data-sub="' + i + '"></div>') + '</td>';
+          return '<td class="' + (num ? "r" : "") + (c.b ? " nm" : "") + '"><input type="text" autocomplete="off"' + a + (num ? ' inputmode="decimal"' : "") + (c.list ? ' list="' + c.list + '"' : "") + '></td>';
+        }).join("") + '<td>' + (isNew ? "" : '<div class="pl-acts"><button type="button" class="pl-open" title="開啟編輯視窗" aria-label="開啟編輯視窗">✎</button>' + PLAN_DEL + '</div>') + '</td>';
+      },
+      onRow: function(tr, id){ tr.querySelector(".pl-open").addEventListener("click", function(){ setTimeout(function(){ if (o.byId()[id]) o.open(id, Object.assign({}, o.byId()[id], { _id: id })); }, 150); }); },
+      totals: function(){
+        if (!g.el) return;
+        if (o.head) o.head();
+        Object.keys(g.rowEls).forEach(function(id){
+          if (!o.byId()[id]) return;
+          var tr = g.rowEls[id], d = g.row(id);
+          tr.querySelectorAll("[data-ro], [data-sub]").forEach(function(td){
+            var sub = td.getAttribute("data-sub"), t = sub ? o.cols[sub].sub(d) : o.cols[td.getAttribute("data-ro")].get(d);
+            if (td.textContent !== t) td.textContent = t;
+          });
+          if (o.color) tr.style.setProperty("--k", o.color(d));
+        });
+      }
+    });
+    // 含還沒存完的內容，合計才會跟著打字更新
+    g.row = function(id){
+      var dr = g.draft[id] || {}, d = Object.assign({}, o.byId()[id], isWebView() ? dr : {}, { _id: id });
+      if (isWebView() && o.derive) Object.keys(dr).forEach(function(f){ Object.assign(d, o.derive(d, f)); });
+      return d;
+    };
+    // 正在表格裡填的時候，就算改到不符合篩選條件，那一列也先留著
+    g.stay = function(id){ return !!(isWebView() && g.el && g.rowEls[id] && g.el.contains(document.activeElement)); };
+    g.show = function(list, rows){
+      if (!g.el){
+        var box = document.createElement("div");
+        box.className = "rec-grid";
+        box.innerHTML = '<div class="pl-bar"><span class="pl-status">直接在格子裡改，離開格子就會自動儲存；第一列可以新增</span></div>' +
+          '<div class="pl-wrap"><table class="pl-table" style="min-width:' + (o.min || 720) + 'px;"><colgroup>' + o.cols.map(function(c){ return '<col' + (c.w ? ' style="width:' + c.w + '"' : "") + '>'; }).join("") + '<col style="width:76px"></colgroup>' +
+          '<thead><tr>' + o.cols.map(function(c){ return '<th' + (c.r || (/^[#$]/.test(c.k) && c.k !== "#txt") ? ' class="r"' : "") + '>' + c.t + '</th>'; }).join("") + '<th></th></tr></thead><tbody><tr class="pl-new"></tr></tbody></table></div>';
+        g.start(box);
+        newRow = box.querySelector(".pl-new"); newRow._d = {};
+      }
+      if (g.el.parentNode !== list){ list.innerHTML = ""; list.appendChild(g.el); }
+      o.cols.forEach(function(c){
+        if (c.k !== "sel") return;
+        var html = optHtml(c);
+        if (c._h !== undefined && c._h !== html) g.el.querySelectorAll('select[data-f="' + c.f + '"]').forEach(function(el){ var v = el.value; el.innerHTML = html; el.value = v; });
+        c._h = html;
+      });
+      var defs = o.defs ? o.defs() : {};
+      o.cols.forEach(function(c){
+        var el = c.f && newRow.querySelector('[data-f="' + c.f + '"]');
+        if (!el || defs[c.f] === undefined) return;
+        if (c.k !== "sel") el.placeholder = String(defs[c.f]);
+        else if (newRow._d[c.f] !== defs[c.f] || !el.value){ newRow._d[c.f] = defs[c.f]; el.value = defs[c.f]; }
+      });
+      g.sync(rows.map(function(d){ return g.row(d._id); }));
+    };
+    return g;
+  }
+  // 網頁版按「＋ 新增」：直接跳到表格第一列；表格不在畫面上（例如從行事曆新增）時照舊開視窗
+  function webAdd(g){
+    if (!isWebView() || !g.el || !g.el.offsetParent) return false;
+    g.el.querySelector(".pl-wrap").scrollTop = 0;
+    g.el.scrollIntoView({ block: "nearest" });
+    g.el.querySelector(".pl-new:not([hidden]) [data-f]").focus();
+    return true;
+  }
+  function recSort(key, f){
+    return function(a, b){
+      var x = a[f] || "", y = b[f] || "", d = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
+      return (SORT_DIR[key] === "asc" ? d : -d) || (b.createdAt || 0) - (a.createdAt || 0) || (a._id < b._id ? -1 : 1);
+    };
+  }
+  function recWeek(f){ return function(d){ return d[f] ? wWeekday(d[f]) : ""; }; }
+  function recList(id, byId, f){
+    var dl = document.getElementById(id), v = {};
+    if (!dl){ dl = document.createElement("datalist"); dl.id = id; document.body.appendChild(dl); }
+    Object.keys(byId).forEach(function(k){ if (byId[k][f]) v[byId[k][f]] = 1; });
+    var html = Object.keys(v).sort().map(function(x){ return '<option value="' + escapeHtml(x) + '"></option>'; }).join("");
+    if (dl._h !== html) dl.innerHTML = dl._h = html;
+  }
+  function recOpts(base, byId, f){
+    return function(){
+      var out = base.slice(); Object.keys(byId()).forEach(function(k){ var v = byId()[k][f]; if (v && out.indexOf(v) < 0) out.push(v); });
+      return out.map(function(x){ return [x, x]; });
+    };
+  }
+  function recName(byId, f){ return function(id){ return "「" + f(byId()[id] || {}) + "」"; }; }
+  var thisYear = function(){ return new Date().getFullYear(); };
+
+  var utilityGrid = makeRecGrid({
+    byId: function(){ return utilitiesById; }, col: function(){ return utilityCol; }, render: function(){ renderUtilities(); }, head: function(){ renderUtilities(true); },
+    musts: { year:"年份", month:"月份" }, min: 900,
+    defs: function(){ return { year: utilityYearFilterValue === "all" ? thisYear() : Number(utilityYearFilterValue), month: new Date().getMonth() + 1 }; },
+    sort: function(a, b){ var d = ((a.year||0)*100 + (a.month||0)) - ((b.year||0)*100 + (b.month||0)); return (SORT_DIR.utility === "asc" ? d : -d) || (a._id < b._id ? -1 : 1); },
+    label: recName(function(){ return utilitiesById; }, function(d){ return d.year + "/" + d.month; }), done: function(d){ return d.year + "/" + d.month; },
+    open: function(id, d){ openEditUtility(d); },
+    cols: [{ f:"year", t:"年", k:"#yr", w:"84px", b:1 }, { f:"month", t:"月", k:"#mo", w:"64px", b:1 }, { f:"rent", t:"房租", k:"$", w:"12%" }, { f:"water", t:"水費", k:"$", w:"11%" }, { f:"electric", t:"電費", k:"$", w:"11%" }, { f:"gas", t:"天然氣", k:"$", w:"11%" },
+      { t:"合計", k:"ro", r:1, w:"12%", get: function(d){ return fmt((Number(d.rent)||0) + (Number(d.water)||0) + (Number(d.electric)||0) + (Number(d.gas)||0)); } }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  var leaveGrid = makeRecGrid({
+    byId: function(){ return leavesById; }, col: function(){ return leaveCol; }, render: function(){ renderLeaves(); }, head: function(){ renderLeaves(true); },
+    musts: { date:"日期", hours:"時數" }, min: 860, sort: recSort("leave", "date"),
+    base: function(){ return { person: "hua" }; },
+    defs: function(){ return { leaveType: "特休", period: currentLeavePeriod }; },
+    derive: function(d, f){ if (f !== "leaveType" && f !== "hours") return {}; var h = Number(d.hours) || 0, an = isAnnualLeave(d.leaveType); return { annualHours: an ? h : 0, otherHours: an ? 0 : h }; },
+    label: recName(function(){ return leavesById; }, function(d){ return (d.date || "") + " " + (d.leaveType || ""); }), done: function(d){ return d.date + " " + d.leaveType; },
+    open: function(id, d){ openEditLeave(d); }, color: function(d){ return leaveColor(d.leaveType); },
+    cols: [{ f:"date", t:"日期", k:"date", w:"158px", sub: recWeek("date") }, { f:"leaveType", t:"假別", k:"sel", w:"150px", c:"it-kind", opts: function(){ return recOpts(getLeaveTypes().map(function(x){ return x.name; }), function(){ return leavesById; }, "leaveType")(); } },
+      { f:"hours", t:"時數", k:"#hr", w:"80px", b:1 }, { f:"note", t:"備註", k:"area" },
+      { f:"period", t:"週期", k:"sel", w:"250px", opts: function(){ return getAllPeriods().map(function(p){ return [p._id, periodLabel(p.startDate, p.endDate)]; }); } }]
+  });
+
+  var claimGrid = makeRecGrid({
+    byId: function(){ return claimsById; }, col: function(){ return claimCol; }, render: function(){ renderClaims(); }, head: function(){ renderClaims(true); },
+    musts: { company:"保險公司" }, min: 1100, sort: recSort("claim", "incidentDate"),
+    label: recName(function(){ return claimsById; }, function(d){ return (d.company || "") + " " + (d.diagnosis || ""); }), done: function(d){ return d.company; },
+    open: function(id, d){ openEditClaim(d); },
+    cols: [{ f:"incidentDate", t:"事故日", k:"date", w:"140px" }, { f:"company", t:"保險公司", k:"#txt", w:"9%", b:1, list:"rgCompany" }, { f:"diagnosis", t:"診斷 / 事由", k:"area", w:"14%" }, { f:"applyDate", t:"申請日", k:"date", w:"140px" }, { f:"payDate", t:"理賠日", k:"date", w:"140px" },
+      { f:"amount", t:"理賠金額", k:"$", w:"104px" }, { f:"note", t:"備註", k:"area" }, { f:"processNote", t:"申請進度備註", k:"area", w:"11%" }]
+  });
+
+  function yearTaken(d){ return Object.keys(timelineById).some(function(id){ return id !== d._id && Number(timelineById[id].year) === d.year; }) ? "已經有 " + d.year + " 年了" : ""; }
+  var timelineGrid = makeRecGrid({
+    byId: function(){ return timelineById; }, col: function(){ return timelineCol; }, render: function(){ renderTimeline(); }, head: function(){ renderTimeline(true); },
+    musts: { year:"年度" }, sort: recSort("timeline", "year"), check: yearTaken,
+    add: function(data){ return timelineById[String(data.year)] ? timelineCol.add(data) : timelineCol.doc(String(data.year)).set(data); },
+    label: recName(function(){ return timelineById; }, function(d){ return d.year + " 年"; }), done: function(d){ return d.year + " 年"; },
+    open: function(id, d){ openEditTimeline(d); },
+    cols: [{ f:"year", t:"年度", k:"#yr", w:"84px", b:1 }, { t:"年資", k:"ro", r:1, w:"80px", get: function(d){ return d.year ? (d.year - TENURE_BASE_YEAR) + " 年" : ""; } }, { t:"年齡", k:"ro", r:1, w:"80px", get: function(d){ return d.year ? (d.year - AGE_BASE_YEAR) + " 歲" : ""; } },
+      { f:"songGrade", t:"宸", k:"#txt", w:"14%" }, { f:"shanGrade", t:"杉", k:"#txt", w:"14%" }, { f:"note", t:"備註 / 人生規劃", k:"area" }]
+  });
+
+  var redOutGrid = makeRecGrid({
+    byId: function(){ return redOutById; }, col: function(){ return redOutCol; }, render: function(){ renderRedOut(); }, head: function(){ renderRedOut(true); },
+    musts: { recipient:"包給誰", year:"年份" }, sort: recSort("redOut", "year"),
+    defs: function(){ return { year: redOutYearFilterValue === "all" ? thisYear() : Number(redOutYearFilterValue), occasion: redOutOccasionFilterValue === "all" ? "過年" : redOutOccasionFilterValue }; },
+    label: recName(function(){ return redOutById; }, function(d){ return d.year + " " + (d.recipient || ""); }), done: function(d){ return d.recipient; },
+    open: function(id, d){ openEditRedOut(d); },
+    cols: [{ f:"year", t:"年份", k:"#yr", w:"84px", b:1 }, { f:"occasion", t:"場合", k:"sel", w:"110px", opts: recOpts(["過年", "生日", "其他"], function(){ return redOutById; }, "occasion") }, { f:"recipient", t:"包給誰", k:"#txt", w:"24%", list:"rgRecipient" }, { f:"amount", t:"金額", k:"$", w:"110px" }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  var redInGrid = makeRecGrid({
+    byId: function(){ return redInById; }, col: function(){ return redInCol; }, render: function(){ renderRedIn(); }, head: function(){ renderRedIn(true); },
+    musts: { giver:"給的人", year:"年份" }, sort: recSort("redIn", "year"),
+    defs: function(){ return { year: redInYearFilterValue === "all" ? thisYear() : Number(redInYearFilterValue), occasion: "過年", child: redInChildFilterValue === "all" ? "宸" : redInChildFilterValue }; },
+    label: recName(function(){ return redInById; }, function(d){ return d.year + " " + (d.giver || ""); }), done: function(d){ return d.giver; },
+    open: function(id, d){ openEditRedIn(d); },
+    cols: [{ f:"year", t:"年份", k:"#yr", w:"84px", b:1 }, { f:"occasion", t:"場合", k:"sel", w:"110px", opts: recOpts(["過年", "生日", "其他"], function(){ return redInById; }, "occasion") }, { f:"giver", t:"給的人", k:"#txt", w:"22%", list:"rgGiver" }, { f:"child", t:"收的孩子", k:"sel", w:"116px", opts: recOpts(["宸", "杉", "宸+杉"], function(){ return redInById; }, "child") }, { f:"amount", t:"金額", k:"$", w:"110px" }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  var visitGrid = makeRecGrid({
+    byId: function(){ return visitsById; }, col: function(){ return visitCol; }, render: function(){ renderVisits(); }, head: function(){ renderVisits(true); },
+    musts: { date:"日期" }, min: 1100, sort: recSort("visit", "date"),
+    check: function(d){ return d.dept || d.reason ? "" : "請填科別或原因"; },
+    label: recName(function(){ return visitsById; }, function(d){ return (d.date || "") + " " + (d.dept || ""); }), done: function(d){ return d.date + " " + (d.dept || ""); },
+    open: function(id){ openEditVisit(id); },
+    cols: [{ f:"date", t:"日期", k:"date", w:"140px", sub: recWeek("date") }, { f:"dept", t:"科別", k:"#txt", w:"9%", b:1, list:"visitDeptList" }, { f:"person", t:"看診的人", k:"#txt", w:"84px", list:"visitPersonList" }, { f:"reason", t:"原因 / 診斷", k:"area", w:"13%" }, { f:"place", t:"醫院", k:"#txt", w:"9%", list:"rgPlace" }, { f:"meds", t:"處方 / 用藥", k:"area", w:"12%" },
+      { f:"cost", t:"費用", k:"$", w:"80px" }, { f:"followUp", t:"回診", k:"date", w:"140px", sub: function(d){ return d.followUp ? wWeekday(d.followUp) + (d.followUp < todayStrNow() ? "（已過）" : "") : ""; } }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  var weightGrid = makeRecGrid({
+    byId: function(){ return weightsById; }, col: function(){ return weightCol; }, render: function(){ renderWeight(); },
+    musts: { date:"日期" }, min: 1000, sort: recSort("weight", "date"),
+    base: function(){ var d = { person: document.getElementById("weightPersonFilter").value || "HUA", device: "" }; Object.keys(WG_FIELDS).forEach(function(k){ d[k] = null; }); return d; },
+    check: function(d){ return weightHasData(d) || d.note ? "" : "請至少填一項數值或備註"; },
+    label: recName(function(){ return weightsById; }, function(d){ return d.date || ""; }), done: function(d){ return d.date; },
+    open: function(id){ openEditWeight(id); },
+    cols: [{ f:"date", t:"日期", k:"date", w:"158px", sub: function(d){ var dob = growthDobs()[d.person || "HUA"]; return d.date ? wWeekday(d.date) + (dob ? "　" + ageText(ageParts(dob, d.date)) : "") : ""; } },
+      { f:"weight", t:"體重 kg", k:"#num", w:"86px", b:1 }, { f:"height", t:"身高 cm", k:"#num", w:"86px" }, { f:"head", t:"頭圍 cm", k:"#num", w:"86px" }, { f:"bmi", t:"BMI", k:"#num", w:"74px" }, { f:"bodyFat", t:"體脂 %", k:"#num", w:"78px" },
+      { t:"其他數值（按 ✎ 填）", k:"ro", w:"22%", get: function(d){
+        var out = [["肌肉","muscle",1,"kg"],["內臟脂肪","visceral",1,""],["基代","bmr",0,""],["水分","water",1,"%"],["體年齡","bodyAge",0,""]].map(function(c){ var v = wNum(d[c[1]]); return v === null ? "" : c[0] + " " + v.toFixed(c[2]) + c[3]; }).filter(Boolean);
+        if (d.device) out.push(d.device);
+        if (!weightHasData(d) && d.date > todayStrNow()) out.push("（預定）");
+        return out.join("　");
+      } }, { f:"note", t:"備註", k:"area" }]
+  });
+
+  var cycleGrid = makeRecGrid({
+    byId: function(){ return cyclesById; }, col: function(){ return cycleCol; }, render: function(){ renderPeriod(); },
+    musts: { startDate:"開始日" }, sort: recSort("cycle", "startDate"),
+    check: function(d){ return d.endDate && d.endDate < d.startDate ? "結束日不能早於開始日" : ""; },
+    label: recName(function(){ return cyclesById; }, function(d){ return d.startDate || ""; }), done: function(d){ return d.startDate; },
+    open: function(id){ openEditCycle(id); },
+    cols: [{ f:"startDate", t:"開始日", k:"date", w:"158px", sub: recWeek("startDate") }, { f:"endDate", t:"結束日", k:"date", w:"158px", sub: function(d){ return d.endDate ? wWeekday(d.endDate) : "進行中"; } },
+      { t:"天數", k:"ro", r:1, w:"76px", get: function(d){ return d.startDate ? dayDiff(d.startDate, cycleEnd(d)) + 1 + " 天" : ""; } },
+      { t:"距上次", k:"ro", r:1, w:"84px", get: function(d){ var p = Object.keys(cyclesById).map(function(id){ return cyclesById[id].startDate || ""; }).filter(function(s){ return s && s < d.startDate; }).sort().pop(); return p ? dayDiff(p, d.startDate) + " 天" : ""; } },
+      { f:"note", t:"備註", k:"area" }]
+  });
+
+  // ---- 薪水紀錄（網頁版表格）：欄位多，用上方按鈕切換要看哪一組 ----
+  var SAL_GROSS = ["baseSalary", "transportAllowance", "regionAllowance", "supplyAllowance", "mealAllowance", "housingAllowance", "bonus"];
+  var SAL_DEDUCT = ["laborIns", "healthIns", "welfare", "advance", "other", "parking"];
+  function salN(d, f){ return Number(d[f]) || 0; }
+  function salSum(d, fs){ return fs.reduce(function(s, f){ return s + salN(d, f); }, 0); }
+  function salGross(d){ return salSum(d, SAL_GROSS) + (d.extraItems || []).reduce(function(s, x){ return s + (Number(x.amount) || 0); }, 0); }
+  function salTotal(d){ return salN(d, "grossAmount") - salN(d, "absenceDeduction") - salSum(d, SAL_DEDUCT) + salN(d, "advance"); }
+  function salSame(a, b){ return Math.round(a) === Math.round(b); }
+  // v：o 總覽、g 應發、d 扣款、l 請假考績；沒寫＝每一組都有；s＝只有薪水才有（獎金留白）
+  var SAL_COLS = [
+    { t:"月份 / 獎金", w:"136px", f:"payDate", k:"#ym" }, { t:"負責人", w:"88px", f:"person", v:"p" },
+    { t:"發薪日", w:"138px", f:"paidOn", k:"date", v:"o" }, { t:"狀態", w:"88px", v:"o", pay:1 },
+    { t:"本薪", f:"baseSalary", k:"$", s:1, v:"g" }, { t:"交通津貼", f:"transportAllowance", k:"$", s:1, v:"g" }, { t:"地區津貼", f:"regionAllowance", k:"$", s:1, v:"g" }, { t:"作業用品", f:"supplyAllowance", k:"$", s:1, v:"g" },
+    { t:"伙食津貼", f:"mealAllowance", k:"$", s:1, v:"g" }, { t:"住房補貼", f:"housingAllowance", k:"$", s:1, v:"g" }, { t:"效率獎金", f:"bonus", k:"$", s:1, v:"g" },
+    { t:"其他核發（按 ✎ 填）", w:"15%", v:"g", get: function(d){ return (d.extraItems || []).map(function(x){ return (x.name || "其他") + " " + fmt(x.amount); }).join("　"); } },
+    { t:"應發", w:"92px", f:"grossAmount", k:"$", s:1, v:"og" },
+    { t:"缺勤減發", f:"absenceDeduction", k:"$", s:1, v:"d" }, { t:"勞保", f:"laborIns", k:"$", s:1, v:"d" }, { t:"健保", f:"healthIns", k:"$", s:1, v:"d" }, { t:"福利金", f:"welfare", k:"$", s:1, v:"d" },
+    { t:"暫支薪資", f:"advance", k:"$", s:1, v:"d" }, { t:"其他", f:"other", k:"$", s:1, v:"d" }, { t:"停車費", f:"parking", k:"$", s:1, v:"d" },
+    { t:"扣款合計", w:"92px", r:1, s:1, v:"od", get: function(d){ return salSum(d, SAL_DEDUCT) ? fmt(salSum(d, SAL_DEDUCT)) : ""; } },
+    { t:"缺勤時數", f:"absenceHours", k:"#hr", s:1, v:"l" }, { t:"生理假 hr", f:"leavePhysio", k:"#hr", s:1, v:"l" }, { t:"病假 hr", f:"leaveSick", k:"#hr", s:1, v:"l" }, { t:"事假 hr", f:"leavePersonal", k:"#hr", s:1, v:"l" },
+    { t:"考績", f:"rating", k:"#txt", s:1, v:"l" }, { t:"職等（等）", f:"gradeRank", k:"#txt", s:1, v:"l" }, { t:"職等（級）", f:"gradeLevel", k:"#txt", s:1, v:"l" },
+    { t:"暫支", w:"84px", r:1, s:1, v:"o", get: function(d){ return salN(d, "advance") ? fmt(d.advance) : ""; } },
+    { t:"入帳", w:"92px", r:1, s:1, v:"o", get: function(d){ return salN(d, "advance") ? fmt(salN(d, "amount") - salN(d, "advance")) : ""; } },
+    { t:"薪資總額", w:"104px", f:"amount", k:"$", b:1 }, { t:"備註", f:"generalNote", k:"area", v:"o" }
+  ];
+  var SAL_VIEWS = [["o", "總覽"], ["g", "應發項目"], ["d", "扣款"], ["l", "請假 / 考績"]], salView = "o", salCache = {};
+  try{ salView = localStorage.getItem("huaSalView") || "o"; }catch(e){}
+  if (!SAL_VIEWS.some(function(x){ return x[0] === salView; })) salView = "o";
+  // 舊紀錄沒有存發薪日，先補上推算的日期再顯示
+  function salById(){
+    if (salCache.src !== salariesById){
+      salCache = { src: salariesById, out: {} };
+      Object.keys(salariesById).forEach(function(id){ var d = salariesById[id]; salCache.out[id] = Object.assign({}, d, { paidOn: paidOnDate(d) }); });
+    }
+    return salCache.out;
+  }
+  function salBonus(id){ return (salariesById[id] || {}).recordType === "bonus"; }
+  function salTypes(){ var t = { bonusName:"#txt" }; SAL_COLS.forEach(function(c){ if (c.f && c.k) t[c.f] = c.k === "area" ? "note" : c.k === "date" ? "#txt" : c.k; }); return t; }
+  // 新增列留白時要帶入的內容：下一個月份、上個月的固定項目、請假紀錄的時數
+  function salDefs(tr){
+    var who = tr.querySelector('[data-f="person"]').value || "hua";
+    if (tr.getAttribute("data-new") === "bonus") return {};
+    var last = Object.keys(salariesById).map(function(id){ return salariesById[id]; }).filter(function(d){ return d.recordType !== "bonus" && (d.person || "hua") === who && d.payDate; })
+      .sort(function(a, b){ return b.payDate.localeCompare(a.payDate); })[0];
+    var now = new Date(), next = last ? new Date(Number(last.payDate.slice(0, 4)), Number(last.payDate.slice(5, 7)), 1) : new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    var typed = planParse("#ym", tr.querySelector('[data-f="payDate"]').value), out = {};
+    out.payDate = ymdStr(next.getFullYear(), next.getMonth() + 1, 1);
+    if (last){
+      SAL_DEDUCT.concat("gradeRank", "gradeLevel").forEach(function(f){ if (last[f]) out[f] = last[f]; });
+      if (last.transportAllowance !== undefined) SAL_GROSS.forEach(function(f){ if (f !== "bonus" && last[f]) out[f] = last[f]; });
+    }
+    if (who === "hua"){
+      var sums = { physio:0, sick:0, personal:0 };
+      leavesInPeriod(attendancePeriod((typed || out.payDate).slice(0, 7))).forEach(function(d){ var k = leaveDeductKind(d.leaveType); if (k) sums[k] += Number(d.hours) || 0; });
+      if (sums.physio) out.leavePhysio = sums.physio;
+      if (sums.sick) out.leaveSick = sums.sick;
+      if (sums.personal) out.leavePersonal = sums.personal;
+      if (sums.physio + sums.sick + sums.personal) out.absenceHours = sums.physio + sums.sick + sums.personal;
+    }
+    return out;
+  }
+  function salPrep(d){
+    if (d.recordType === "bonus") d.payDate = d.paidOn;
+    else {
+      if (!d.paidOn && d.payDate) d.paidOn = fiveOfNextMonth(d.payDate.slice(0, 7));
+      if (!d.grossAmount) d.grossAmount = salGross(d);
+      if (!d.amount) d.amount = salTotal(d);
+    }
+    d.paid = !!d.paidOn && d.paidOn <= todayStr();
+  }
+  var salaryGrid = makePlanGrid({
+    byId: salById, col: function(){ return salaryCol; }, types: salTypes(), newTop: true,
+    musts: { paidOn:"發薪日", payDate:"月份", amount:"金額" },
+    sort: function(a, b){ var d = (b.payDate || "").localeCompare(a.payDate || ""); return (SORT_DIR.salary === "asc" ? -d : d) || (a._id < b._id ? -1 : 1); },
+    resort: function(){ if (isWebView()) renderSalaries(); },
+    newData: function(tr){
+      var d = { recordType: tr.getAttribute("data-new"), bonusName: "", extraItems: [], historical: false };
+      SAL_COLS.forEach(function(c){ if (c.f) d[c.f] = /^[$]|^#hr/.test(c.k || "") ? 0 : ""; });
+      return d;
+    },
+    defs: salDefs, prep: salPrep,
+    check: function(d){ return Number(d.amount) > 0 ? "" : "金額要大於 0"; },
+    done: function(d){ return d.recordType === "bonus" ? d.bonusName || "獎金" : salaryMonthLabel(d); },
+    label: function(id){ var d = salariesById[id] || {}; return "「" + (salBonus(id) ? (d.payDate || "") + " " + (d.bonusName || "獎金") : salaryMonthLabel(d)) + "」"; },
+    // 原本就等於自動計算的才跟著重算；手動改過、或舊資料加總對不起來的，保留原本的數字
+    derive: function(d, f, was){
+      var out = {};
+      if (!was) return out;
+      if (was.recordType === "bonus"){ if (f === "paidOn") out.payDate = d.paidOn; return out; }
+      var part = SAL_GROSS.indexOf(f) >= 0;
+      if (part && salSame(salGross(was), salN(was, "grossAmount"))) out.grossAmount = salGross(d);
+      if ((part || f === "grossAmount" || f === "absenceDeduction" || SAL_DEDUCT.indexOf(f) >= 0) && salSame(salTotal(was), salN(was, "amount"))) out.amount = salTotal(Object.assign({}, d, out));
+      return out;
+    },
+    cells: function(isNew, tr, id){
+      var bonus = isNew ? tr.getAttribute("data-new") === "bonus" : salBonus(id);
+      return SAL_COLS.map(function(c, i){
+        var cls = (c.v ? "sv " + c.v.split("").map(function(x){ return "sv-" + x; }).join(" ") : "");
+        var f = c.f, num = c.k === "$" || c.k === "#hr", a = ' data-f="' + f + '" aria-label="' + c.t + '"';
+        if (c.s && bonus || c.pay && isNew) return '<td class="ro ' + cls + '"></td>';
+        if (c.pay) return '<td class="pl-act ' + cls + '"><button type="button" class="pay-toggle" data-act="paid"></button></td>';
+        if (c.get) return '<td class="ro prev ' + (c.r ? "r " : "") + cls + '" data-ro="' + i + '"></td>';
+        if (f === "person") return '<td class="' + cls + '"><select' + a + '><option value="hua">HUA</option><option value="yupas">YUPAS</option></select></td>';
+        if (c.k === "area") return '<td class="' + cls + '"><textarea' + a + ' rows="1"></textarea><div class="pl-wd sal-hist"></div></td>';
+        if (c.k === "date") return '<td class="' + cls + '"><input type="date"' + a + '></td>';
+        if (f === "payDate") return '<td class="nm"><input type="text" autocomplete="off"' + (bonus ? ' data-f="bonusName" aria-label="獎金名稱" list="salBonusNames"' + (isNew ? ' placeholder="獎金名稱"' : "") : a) + '><div class="pl-wd sal-tag">' + (isNew ? "＋ 新增" + (bonus ? "獎金" : "薪水") : "") + '</div></td>';
+        return '<td class="' + (num ? "r " : "") + (c.b ? "nm " : "") + cls + '"><input type="text" autocomplete="off"' + a + (num ? ' inputmode="decimal"' : "") + '></td>';
+      }).join("") + '<td>' + (isNew ? "" : '<div class="pl-acts"><button type="button" class="pl-open" title="開啟編輯視窗" aria-label="開啟編輯視窗">✎</button>' + PLAN_DEL + '</div>') + '</td>';
+    },
+    onRow: function(tr, id){
+      tr.querySelector(".pl-open").addEventListener("click", function(){ setTimeout(function(){ if (salariesById[id]) openEditSalary(Object.assign({}, salariesById[id], { _id: id })); }, 150); });
+      tr.querySelector('[data-act="paid"]').addEventListener("click", async function(){
+        if (!dbReady || !salaryCol){ salaryGrid.status("尚未連線，狀態沒有改到", true); return; }
+        try{ await salaryCol.doc(id).merge({ paid: !salaryPaid(salariesById[id] || {}), updatedAt: Date.now() }); salaryGrid.status("✓ 已儲存"); }
+        catch(e){ salaryGrid.status("狀態沒有改到，請再試一次", true); }
+      });
+    },
+    totals: function(){
+      if (!salaryGrid.el) return;
+      renderSalaries(true);
+      Object.keys(salaryGrid.rowEls).forEach(function(id){
+        if (!salariesById[id]) return;
+        var tr = salaryGrid.rowEls[id], d = salaryGrid.row(id), paid = salaryPaid(d), btn = tr.querySelector('[data-act="paid"]');
+        tr.querySelectorAll("[data-ro]").forEach(function(td){ var t = SAL_COLS[td.getAttribute("data-ro")].get(d); if (td.textContent !== t) td.textContent = t; });
+        ["grossAmount", "amount"].forEach(function(f){
+          var el = tr.querySelector('[data-f="' + f + '"]');
+          if (el && el !== document.activeElement && !el.classList.contains("err")){ var t = planShow("$", d[f]); if (el.value !== t) el.value = t; }
+        });
+        btn.className = "pay-toggle " + (paid ? "paid" : "unpaid"); btn.textContent = paid ? "✓ 已發" : "○ 未發";
+        tr.querySelector(".sal-tag").textContent = (d.recordType === "bonus" ? "🎁 獎金" : "薪水") + (d.historical ? "　歷史" : "");
+        tr.querySelector(".sal-hist").textContent = d.historical && d.historyNote ? d.historyNote : "";
+      });
+    }
+  });
+  salaryGrid.row = function(id){
+    var was = salById()[id], dr = isWebView() ? salaryGrid.draft[id] || {} : {}, d = Object.assign({}, was, dr, { _id: id });
+    Object.keys(dr).forEach(function(f){ var x = salaryGrid.derive(d, f, was); Object.keys(x).forEach(function(k){ if (!(k in dr)) d[k] = x[k]; }); });
+    return d;
+  };
+  salaryGrid.stay = function(id){ return !!(isWebView() && salaryGrid.el && salaryGrid.rowEls[id] && salaryGrid.el.contains(document.activeElement)); };
+  // 新增列：灰字就是留白時會存進去的內容，應發和總額跟著打字試算
+  function refreshSalNew(tr){
+    var types = salTypes(), defs = salDefs(tr), d = { recordType: tr.getAttribute("data-new"), extraItems: [] };
+    tr.querySelectorAll("[data-f]").forEach(function(el){ var f = el.getAttribute("data-f"), v = planParse(types[f] || f, el.value); d[f] = el.value.trim() ? v : defs[f] || ""; });
+    if (d.recordType === "bonus") return;
+    salPrep(d);
+    tr.querySelectorAll("input[type=text]").forEach(function(el){ var f = el.getAttribute("data-f"), t = planShow(types[f] || f, d[f]); el.placeholder = t === "NaN" ? "" : t; });
+  }
+  function showSalaryGrid(list, rows){
+    var g = salaryGrid;
+    if (!g.el){
+      var box = document.createElement("div");
+      box.className = "rec-grid sal-grid";
+      box.innerHTML = '<div class="pl-bar">' + SAL_VIEWS.map(function(x){ return '<button type="button" data-sv="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '<span class="pl-status">直接在格子裡改，離開格子就會自動儲存；上面兩列可以新增</span></div>' +
+        '<div class="pl-wrap"><table class="pl-table" style="min-width:980px;"><colgroup>' + SAL_COLS.map(function(c){ return '<col class="' + (c.v ? "sv " + c.v.split("").map(function(x){ return "sv-" + x; }).join(" ") : "") + '"' + (c.w ? ' style="width:' + c.w + '"' : "") + '>'; }).join("") + '<col style="width:76px"></colgroup><thead><tr>' +
+        SAL_COLS.map(function(c){ return '<th class="' + (c.r || c.k === "$" || c.k === "#hr" ? "r " : "") + (c.v ? "sv " + c.v.split("").map(function(x){ return "sv-" + x; }).join(" ") : "") + '">' + c.t + '</th>'; }).join("") + '<th></th></tr></thead>' +
+        '<tbody><tr class="pl-new" data-new="salary"></tr><tr class="pl-new" data-new="bonus"></tr></tbody></table></div>' +
+        '<datalist id="salBonusNames"><option value="端午獎金"></option><option value="中秋獎金"></option><option value="年終獎金"></option><option value="慰勉金"></option></datalist>' +
+        '<div class="section-hint" style="margin:8px 2px 0;">改應發項目或扣款時，「應發」和「薪資總額」會自動重算；手動改過總額、或舊紀錄的明細加總對不起來時，會保留原本的數字。新增薪水那一列的灰字是照上個月帶入的，留白就用灰字。</div>';
+      g.start(box);
+      box.querySelectorAll("[data-sv]").forEach(function(b){ b.addEventListener("click", function(){
+        salView = b.getAttribute("data-sv");
+        try{ localStorage.setItem("huaSalView", salView); }catch(e){}
+        renderSalaries();
+      }); });
+      var first = box.querySelector('[data-new="salary"]');
+      first.addEventListener("input", function(){ refreshSalNew(first); });
+      first.addEventListener("change", function(){ refreshSalNew(first); });
+    }
+    if (g.el.parentNode !== list){ list.innerHTML = ""; list.appendChild(g.el); }
+    g.el.setAttribute("data-salview", salView);
+    g.el.classList.toggle("both", currentPerson === "combined");
+    g.el.querySelectorAll("[data-sv]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-sv") === salView); });
+    var who = currentPerson === "yupas" ? "yupas" : "hua";
+    g.el.querySelectorAll(".pl-new").forEach(function(tr){
+      var isB = tr.getAttribute("data-new") === "bonus";
+      tr.hidden = salaryTypeFilterValue !== "all" && (salaryTypeFilterValue === "bonus") !== isB;
+      if (tr._who !== who){ tr._who = who; tr.querySelector("select").value = who; }
+      refreshSalNew(tr);
+    });
+    // 從編輯視窗把薪水改成獎金（或反過來）時，整列重畫
+    Object.keys(g.rowEls).forEach(function(id){
+      if (!salariesById[id]) return;
+      if (!!g.rowEls[id].querySelector('[data-f="bonusName"]') !== salBonus(id)){ g.rowEls[id].remove(); delete g.rowEls[id]; }
+    });
+    g.sync(rows.map(function(d){ return g.row(d._id); }));
+  }
+
+  // 每年固定支出
+  function afVisible(d){ return currentPerson === "combined" || (d.person || "hua") === currentPerson; }
+  var afGrid = makePlanGrid({
+    byId: function(){ return annualFixedById; },
+    col: function(){ return annualFixedCol; },
+    newData: function(){ return {}; },
+    label: function(id){ return "「" + ((annualFixedById[id] || {}).name || "") + "」"; },
+    cells: function(isNew){
+      return '<td class="nm">' + planInput("name", "項目", isNew ? "＋ 輸入新項目" : "") + '</td>' +
+        '<td><select data-f="person" aria-label="負責人"><option value="hua">HUA</option><option value="yupas">YUPAS</option></select></td>' +
+        '<td class="r">' + planInput("annualAmount", "年費用") + '</td><td class="r">' + planInput("monthlyAmount", "約當月繳") + '</td>' +
+        '<td>' + planInput("payMonth", "扣款月份", isNew ? "例如 3、9" : "") + '<div class="pl-due" hidden>本月扣款</div></td>' +
+        '<td>' + PLAN_NOTE + '</td><td>' + (isNew ? "" : PLAN_DEL) + '</td>';
+    },
+    totals: refreshAfTotals
+  });
+  function refreshAfTotals(){
+    if (!afGrid.el) return;
+    var year = 0, month = 0, now = new Date().getMonth() + 1;
+    afGrid.rows().forEach(function(d){
+      var tr = afGrid.rowEls[d._id]; if (!tr) return;
+      year += Number(d.annualAmount) || 0; month += Number(d.monthlyAmount) || 0;
+      tr.querySelector(".pl-due").hidden = (String(d.payMonth || "").match(/\d+/g) || []).map(Number).indexOf(now) < 0;
+    });
+    var f = afGrid.el.querySelectorAll("tfoot td");
+    f[2].textContent = fmt(year); f[3].textContent = fmt(month);
+    document.getElementById("annualFixedTotal").textContent = fmt(year);
+  }
+  function renderAfTable(list){
+    if (!afGrid.el){
+      var box = document.createElement("div");
+      box.innerHTML = '<div class="pl-bar"><span class="pl-status">直接在格子裡改，離開格子就會自動儲存</span></div>' +
+        '<div class="pl-wrap"><table class="pl-table"><colgroup><col style="width:21%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:12%"><col><col style="width:44px"></colgroup>' +
+        '<thead><tr><th>項目</th><th>負責人</th><th class="r">年費用</th><th class="r">約當月繳</th><th>扣款月份</th><th>備註</th><th></th></tr></thead>' +
+        '<tbody><tr class="pl-new"></tr></tbody>' +
+        '<tfoot><tr><td>合計</td><td></td><td class="r"></td><td class="r"></td><td></td><td></td><td></td></tr></tfoot></table></div>';
+      afGrid.start(box);
+    }
+    if (afGrid.el.parentNode !== list){ list.innerHTML = ""; list.appendChild(afGrid.el); }
+    var newRow = afGrid.el.querySelector(".pl-new");
+    if (!newRow.contains(document.activeElement) && !newRow.querySelector('[data-f="name"]').value) newRow.querySelector("select").value = currentPerson === "yupas" ? "yupas" : "hua";
+    afGrid.sync(afGrid.rows().filter(afVisible));
+  }
+
+  // 預計大筆支出（網頁版表格）
+  var plGrid = makePlanGrid({
+    byId: function(){ return plannedById; },
+    col: function(){ return plannedCol; },
+    must: "item", mustMsg: "項目",
+    sort: function(a, b){
+      var d = (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0);
+      return SORT_DIR.planned === "asc" ? -d : d;
+    },
+    resort: function(){ if (isWebView()) renderPlanned(); },
+    newData: function(){ return { paid: plannedFilter === "paid", deferred: plannedFilter === "deferred" }; },
+    label: function(id){ return "「" + ((plannedById[id] || {}).item || "") + "」"; },
+    cells: function(isNew){
+      return '<td class="pl-act">' + (isNew ? "" : '<button type="button" class="chk" data-act="paid" aria-label="切換已支付"></button>') + '</td>' +
+        '<td><input type="date" data-f="date" aria-label="日期">' + (isNew ? "" : '<div class="pl-wd"></div>') + '</td>' +
+        '<td class="nm">' + planInput("item", "項目", isNew ? "＋ 輸入新項目" : "") + '</td>' +
+        '<td class="r">' + planInput("amount", "金額") + '</td>' +
+        '<td class="pl-act">' + (isNew ? "" : '<div class="pl-state"></div><button type="button" class="pay-toggle defer-toggle" data-act="defer"></button>') + '</td>' +
+        '<td>' + PLAN_NOTE + '</td><td><textarea data-f="extra" rows="1" aria-label="補充說明"></textarea></td>' +
+        '<td>' + (isNew ? "" : PLAN_DEL) + '</td>';
+    },
+    onRow: function(tr, id){
+      async function save(patch){
+        if (!dbReady || !plannedCol){ plGrid.status("尚未連線，狀態沒有改到", true); return; }
+        try{ await plannedCol.doc(id).merge(Object.assign({ updatedAt: Date.now() }, patch)); plGrid.status("✓ 已儲存"); }
+        catch(e){ plGrid.status("狀態沒有改到，請再試一次", true); }
+      }
+      tr.querySelector('[data-act="paid"]').addEventListener("click", function(){ save({ paid: !(plannedById[id] || {}).paid, deferred: false }); });
+      tr.querySelector('[data-act="defer"]').addEventListener("click", function(){ save({ deferred: !(plannedById[id] || {}).deferred }); });
+    },
+    totals: refreshPlTotals
+  });
+  function refreshPlTotals(){
+    if (!plGrid.el) return;
+    var t = { unpaid:0, paid:0, deferred:0 }, shown = 0;
+    plGrid.rows().forEach(function(d){
+      var amt = Number(d.amount) || 0, st = d.paid ? "paid" : d.deferred ? "deferred" : "unpaid", tr = plGrid.rowEls[d._id];
+      t[st] += amt;
+      if (!tr) return;
+      shown += amt;
+      tr.classList.toggle("pl-done", st === "paid");
+      var chk = tr.querySelector(".chk"), def = tr.querySelector(".defer-toggle");
+      chk.classList.toggle("on", st === "paid"); chk.textContent = st === "paid" ? "✓" : "";
+      tr.querySelector(".pl-state").textContent = { paid:"已支付", deferred:"暫緩中", unpaid:"未支付" }[st];
+      def.hidden = st === "paid"; def.classList.toggle("on", st === "deferred"); def.textContent = st === "deferred" ? "▶ 恢復" : "⏸ 暫緩";
+      var day = d.date ? new Date(d.date + "T00:00:00").getDay() : NaN;
+      tr.querySelector(".pl-wd").textContent = isNaN(day) ? "" : "週" + "日一二三四五六"[day];
+    });
+    document.getElementById("plUnpaidTotal").textContent = fmt(t.unpaid);
+    document.getElementById("plPaidTotal").textContent = fmt(t.paid);
+    document.getElementById("plDeferredTotal").textContent = fmt(t.deferred);
+    plGrid.el.querySelectorAll("tfoot td")[3].textContent = fmt(shown);
+  }
+  function renderPlTable(list, shown){
+    if (!plGrid.el){
+      var box = document.createElement("div");
+      box.innerHTML = '<div class="pl-bar"><span class="pl-status">直接在格子裡改，離開格子就會自動儲存</span></div>' +
+        '<div class="pl-wrap"><table class="pl-table" style="min-width:940px;"><colgroup><col style="width:52px"><col style="width:158px"><col style="width:20%"><col style="width:100px"><col style="width:92px"><col><col style="width:22%"><col style="width:44px"></colgroup>' +
+        '<thead><tr><th>已付</th><th>日期</th><th>項目</th><th class="r">金額</th><th>狀態</th><th>備註</th><th>補充說明</th><th></th></tr></thead>' +
+        '<tbody><tr class="pl-new"></tr></tbody>' +
+        '<tfoot><tr><td></td><td>合計</td><td></td><td class="r"></td><td></td><td></td><td></td><td></td></tr></tfoot></table></div>';
+      plGrid.start(box);
+    }
+    if (plGrid.el.parentNode !== list){ list.innerHTML = ""; list.appendChild(plGrid.el); }
+    plGrid.sync(shown);
+  }
+
+  // 收支安排（網頁版表格）：一張表分組顯示，分組依上方的類型／轉帳日／銀行
+  var itMode = "", itNew = null;
+  var itGrid = makePlanGrid({
+    byId: function(){ return itemsById; },
+    col: function(){ return col; },
+    newData: function(tr){ return { category: tr.getAttribute("data-new") }; },
+    label: function(id){ return "「" + ((itemsById[id] || {}).name || "") + "」"; },
+    resort: function(){ if (isWebView()) render(); },
+    cells: function(isNew, tr){
+      var cat = isNew ? tr.getAttribute("data-new") : "";
+      return '<td class="nm">' + planInput("name", "項目", isNew ? "＋ 輸入新項目" : "") + '</td>' +
+        '<td><select data-f="person" aria-label="負責人"><option value="hua">HUA</option><option value="yupas">YUPAS</option></select></td>' +
+        '<td class="r it-amt">' + planInput("amount", "金額") + '</td>' +
+        '<td class="r">' + planInput("transferDay", "每月轉帳日", isNew ? "例如 5" : "") + '</td>' +
+        '<td>' + planInput("account", "銀行 / 帳戶").replace("<input", '<input list="itAccts"') + '</td>' +
+        '<td>' + planInput("method", "轉帳方式").replace("<input", '<input list="itMethods"') + '</td>' +
+        '<td>' + PLAN_NOTE + '</td>' +
+        (CAT_LABEL[cat] ? '<td class="ro prev">' + CAT_LABEL[cat] + '</td>' :
+          '<td><select data-f="category" aria-label="類型">' + CATS.map(function(c){ return '<option value="' + c + '"' + (isNew && c === "fixed" ? " selected" : "") + '>' + CAT_LABEL[c] + '</option>'; }).join("") + '</select></td>') +
+        '<td>' + (isNew ? "" : PLAN_DEL) + '</td>';
+    },
+    totals: refreshItTotals
+  });
+  function itKey(d){
+    return budgetGroupMode === "category" ? (d.category || "income") : String((budgetGroupMode === "day" ? d.transferDay : d.account) || "__none");
+  }
+  function itLabel(k){
+    if (budgetGroupMode === "category") return CAT_LABEL[k] || k;
+    if (budgetGroupMode === "day") return k === "__none" ? "未設定轉帳日" : "每月 " + k + " 日";
+    return k === "__none" ? "未設定銀行" : k;
+  }
+  function itVisible(d){ return currentPerson === "combined" || (d.person || "hua") === currentPerson; }
+  function refreshItTotals(){
+    if (!itGrid.el) return;
+    var all = itGrid.rows().filter(itVisible), by = {};
+    paintBudgetTotals(all);
+    all.forEach(function(d){
+      var tr = itGrid.rowEls[d._id], k = itKey(d);
+      (by[k] || (by[k] = [])).push(d);
+      if (tr) tr.style.setProperty("--k", ITEM_KIND_COLOR[d.category] || "inherit");
+    });
+    itGrid.el.querySelectorAll("tr.it-head").forEach(function(tr){
+      var k = tr.parentNode._key, rows = by[k] || [], html;
+      function sum(inc){ return rows.reduce(function(s, d){ return (d.category === "income") === inc ? s + (Number(d.amount) || 0) : s; }, 0); }
+      if (k === "__new"){ html = "<b>新增項目</b>"; }
+      else {
+        html = "<b>" + escapeHtml(itLabel(k)) + '</b> <span class="n">' + (rows.length ? "(" + rows.length + ")" : "") + '</span><span class="s num">' +
+          (budgetGroupMode === "category" ? "<b>" + fmt(sum(k === "income")) + "</b>" :
+            "收入 " + fmt(sum(true)) + " · 支出 " + fmt(sum(false)) + " · 淨額 " + fmtSigned(sum(true) - sum(false)) + expenseBreakdown(rows)) + "</span>";
+        if (budgetGroupMode === "category") tr.style.setProperty("--k", ITEM_KIND_COLOR[k] || "inherit");
+      }
+      if (tr._html !== html) tr.firstChild.innerHTML = tr._html = html;
+    });
+  }
+  function renderItTable(){
+    var list = document.getElementById("budgetGrid");
+    if (!itGrid.el){
+      var box = document.createElement("div");
+      box.innerHTML = '<div class="pl-bar"><span class="pl-status">直接在格子裡改，離開格子就會自動儲存</span></div>' +
+        '<div class="pl-wrap"><table class="pl-table it-table" style="min-width:1000px;"><colgroup><col style="width:19%"><col style="width:92px"><col style="width:112px"><col style="width:84px"><col style="width:15%"><col style="width:13%"><col><col style="width:108px"><col style="width:44px"></colgroup>' +
+        '<thead><tr><th>項目</th><th>負責人</th><th class="r">金額</th><th class="r">轉帳日</th><th>銀行 / 帳戶</th><th>轉帳方式</th><th>備註</th><th>類型</th><th></th></tr></thead>' +
+        '<tbody>' + CATS.concat("__new").map(function(c){ return '<tr class="pl-new" data-new="' + c + '"></tr>'; }).join("") + '</tbody></table></div>' +
+        '<datalist id="itAccts"></datalist><datalist id="itMethods"></datalist>';
+      itGrid.start(box);
+      itNew = {};
+      box.querySelectorAll(".pl-new").forEach(function(tr){ itNew[tr.getAttribute("data-new")] = tr; });
+      box.querySelector("tbody").remove();
+      list.appendChild(box);
+    }
+    var rows = itGrid.rows().filter(itVisible), byCat = budgetGroupMode === "category", groups = {};
+    [["itAccts", "account"], ["itMethods", "method"]].forEach(function(x){
+      var vals = {}; Object.keys(itemsById).forEach(function(id){ var v = itemsById[id][x[1]]; if (v) vals[v] = 1; });
+      var html = Object.keys(vals).sort().map(function(v){ return '<option value="' + escapeHtml(v) + '"></option>'; }).join("");
+      var dl = document.getElementById(x[0]); if (dl._html !== html) dl.innerHTML = dl._html = html;
+    });
+    Object.keys(itNew).forEach(function(k){
+      var tr = itNew[k];
+      if (!tr.contains(document.activeElement) && !tr.querySelector('[data-f="name"]').value) tr.querySelector('[data-f="person"]').value = currentPerson === "yupas" ? "yupas" : "hua";
+    });
+    rows.sort(function(a, b){
+      var d = byCat ? ((a.transferDay || 99) - (b.transferDay || 99)) * (SORT_DIR.budget === "asc" ? 1 : -1) : CAT_ORDER[a.category] - CAT_ORDER[b.category];
+      return d || (a.createdAt || 0) - (b.createdAt || 0) || (a._id < b._id ? -1 : 1);
+    });
+    // 還在填的時候先不換組、不換位置，離開表格再重排
+    var table = itGrid.el.querySelector("table"), busy = itMode === budgetGroupMode && table.contains(document.activeElement);
+    itMode = budgetGroupMode;
+    if (byCat) CATS.forEach(function(c){ groups[c] = []; });
+    rows.forEach(function(d){
+      var tr = busy && itGrid.rowEls[d._id], k = tr ? tr.parentNode._key : itKey(d);
+      (groups[k] || (groups[k] = [])).push(d);
+    });
+    var keys = byCat ? Object.keys(groups) : Object.keys(groups).sort(function(a, b){
+      if (a === "__none" || b === "__none") return a === b ? 0 : a === "__none" ? 1 : -1;
+      return budgetGroupMode === "day" ? a - b : a.localeCompare(b, "zh-Hant");
+    });
+    var out = keys.map(function(k){
+      var rs = groups[k];
+      if (busy){
+        var at = function(d){ var tr = itGrid.rowEls[d._id]; return tr ? tr.rowIndex : 1e6; };
+        rs = rs.map(function(d, i){ return [at(d), i, d]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; });
+      }
+      return { key: k, rows: rs, tail: byCat ? itNew[k] : null };
+    });
+    if (!byCat) out.push({ key: "__new", rows: [], tail: itNew.__new });
+    itGrid.sync(rows, out);
+  }
+
+  // 年終安排
+  var abTableKey = "";
+  var abGrid = makePlanGrid({
+    byId: function(){ return annualBonusById; },
+    col: function(){ return annualBonusCol; },
+    newData: function(){ return { year: Number(abYear()) }; },
+    label: function(id){ return " " + abYear() + " 年的「" + ((annualBonusById[id] || {}).name || "") + "」"; },
+    cells: function(isNew){
+      return '<td class="nm">' + planInput("name", "項目", isNew ? "＋ 輸入新項目" : "") + '</td><td class="r">' + planInput("huaAmount", "HUA 金額") + '</td><td class="r">' + planInput("yupasAmount", "YUPAS 金額") + '</td>' +
+        '<td class="r ro sum"></td><td class="r ro prev"></td><td>' + PLAN_NOTE + '</td><td>' + (isNew ? "" : PLAN_DEL) + '</td>';
+    },
+    totals: refreshAbTotals
+  });
+  function abYear(){ return annualBonusYearFilterValue !== "all" ? annualBonusYearFilterValue : String(new Date().getFullYear()); }
+  function refreshAbTotals(){
+    renderBonusPlan();
+    if (!abGrid.el) return;
+    var y = abYear(), rows = abGrid.rows(), t = { h:0, y:0, p:0 };
+    var prev = rows.filter(function(d){ return Number(d.year) === Number(y) - 1; });
+    rows.filter(function(d){ return String(d.year) === y; }).forEach(function(d){
+      var tr = abGrid.rowEls[d._id]; if (!tr) return;
+      var h = Number(d.huaAmount) || 0, yu = Number(d.yupasAmount) || 0;
+      t.h += h; t.y += yu;
+      tr.querySelector(".sum").textContent = fmt(h + yu);
+      var p = prev.find(function(x){ return x._id === d.copiedFrom; }) || prev.find(function(x){ return (x.name || "") === (d.name || ""); });
+      tr.querySelector(".prev").textContent = p ? fmt((Number(p.huaAmount) || 0) + (Number(p.yupasAmount) || 0)) : "—";
+    });
+    prev.forEach(function(d){ t.p += (Number(d.huaAmount) || 0) + (Number(d.yupasAmount) || 0); });
+    var f = abGrid.el.querySelectorAll("tfoot td");
+    f[1].textContent = fmt(t.h); f[2].textContent = fmt(t.y); f[3].textContent = fmt(t.h + t.y); f[4].textContent = prev.length ? fmt(t.p) : "—";
+  }
+  function renderAbTable(list, allUnfiltered){
+    var y = abYear();
+    if (!abGrid.el || abTableKey !== y){
+      abTableKey = y;
+      var box = document.createElement("div");
+      box.innerHTML = '<div class="pl-bar"><span class="pl-years" style="display:flex; gap:8px; flex-wrap:wrap;"></span><span class="pl-status">直接在格子裡改，離開格子就會自動儲存</span></div>' +
+        '<div class="pl-wrap"><table class="pl-table"><colgroup><col style="width:21%"><col style="width:10%"><col style="width:10%"><col style="width:10.5%"><col style="width:11%"><col><col style="width:44px"></colgroup>' +
+        '<thead><tr><th>項目</th><th class="r">HUA</th><th class="r">YUPAS</th><th class="r">小計</th><th class="r">' + (Number(y) - 1) + ' 年小計</th><th>備註</th><th></th></tr></thead>' +
+        '<tbody><tr class="pl-new"></tr></tbody>' +
+        '<tfoot><tr><td>' + escapeHtml(y) + ' 年合計</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td></td><td></td></tr></tfoot></table></div>';
+      abGrid.start(box);
+    }
+    if (abGrid.el.parentNode !== list){ list.innerHTML = ""; list.appendChild(abGrid.el); }
+    var years = Array.from(new Set(allUnfiltered.map(function(d){ return String(d.year || ""); }).filter(Boolean))).sort().reverse();
+    if (years.indexOf(y) < 0) years.unshift(y);
+    var yBox = abGrid.el.querySelector(".pl-years"); yBox.innerHTML = "";
+    years.forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = v + " 年"; b.className = v === y ? "active" : "";
+      b.addEventListener("click", function(){ document.getElementById("annualBonusYearFilter").value = v; annualBonusYearFilterValue = v; renderAnnualBonus(); });
+      yBox.appendChild(b);
+    });
+    abGrid.sync(abGrid.rows().filter(function(d){ return String(d.year) === y; }));
+  }
+
   // ---- 年終獎金分配 ----
   var annualBonusYearFilterValue = "all";
   function updateAnnualBonusCalcBox(){
@@ -4349,7 +5326,7 @@
     document.getElementById("annualBonusSheetTitle").textContent = "新增年終獎金分配";
     document.getElementById("annualBonusDeleteBtn").hidden = true;
     document.getElementById("annualBonusDuplicateBtn").hidden = true;
-    document.getElementById("abYear").value = new Date().getFullYear();
+    document.getElementById("abYear").value = isWebView() ? abYear() : new Date().getFullYear();
     document.getElementById("abName").value = "";
     document.getElementById("abHuaAmount").value = "";
     document.getElementById("abYupasAmount").value = "";
@@ -4371,7 +5348,10 @@
     document.getElementById("annualBonusSheetBackdrop").hidden = false;
   }
   function closeAnnualBonusSheet(){ document.getElementById("annualBonusSheetBackdrop").hidden = true; }
-  document.getElementById("addAnnualBonusBtn").addEventListener("click", openAddAnnualBonus);
+  document.getElementById("addAnnualBonusBtn").addEventListener("click", function(){
+    var cell = isWebView() && document.querySelector('#annualBonusList .pl-new [data-f="name"]');
+    if (cell) cell.focus(); else openAddAnnualBonus();
+  });
   document.getElementById("annualBonusCancelBtn").addEventListener("click", closeAnnualBonusSheet);
   document.getElementById("annualBonusSheetBackdrop").addEventListener("click", function(e){ if (e.target === this) closeAnnualBonusSheet(); });
 
@@ -4431,8 +5411,8 @@
   });
 
   function renderAnnualBonus(){
-    var list = document.getElementById("annualBonusList");
-    list.innerHTML = "";
+    var list = document.getElementById("annualBonusList"), web = isWebView();
+    if (!web) list.innerHTML = "";
     var allUnfiltered = Object.keys(annualBonusById).map(function(id){
       return Object.assign({}, annualBonusById[id], { _id: id });
     }).sort(function(a,b){
@@ -4440,6 +5420,10 @@
       return SORT_DIR.annualBonus === "asc" ? -d : d;
     });
     updateAnnualBonusYearOptions(allUnfiltered);
+    if (web && annualBonusYearFilterValue === "all" && allUnfiltered.length){   // 網頁版一次看一年，預設最新的
+      annualBonusYearFilterValue = allUnfiltered.map(function(d){ return String(d.year || ""); }).sort().pop() || "all";
+      document.getElementById("annualBonusYearFilter").value = annualBonusYearFilterValue;
+    }
     renderBonusPlan();
 
     var all = annualBonusYearFilterValue === "all" ? allUnfiltered : allUnfiltered.filter(function(d){
@@ -4482,6 +5466,10 @@
     var remainEl = document.getElementById("abRemainVal");
     remainEl.textContent = fmtSigned(remain);
     remainEl.className = "v num " + (remain >= 0 ? "pos" : "neg");
+    var noIncome = web && source === "actual" && !bonusIncome;
+    document.getElementById("annualBonusIncomeBox").hidden = noIncome;
+    if (noIncome) document.getElementById("abScopeHint").textContent = abYear() + " 年還沒有「" + personLbl + "」的年終入帳紀錄，入帳後這裡會顯示實際剩餘。";
+    if (web){ renderAbTable(list, allUnfiltered); return; }
 
     if (!all.length){
       var e = document.createElement("div");
@@ -4527,6 +5515,7 @@
   });
 
   function openAddClaim(){
+    if (webAdd(claimGrid)) return;
     editingClaimId = null;
     document.getElementById("claimSheetTitle").textContent = "新增保險理賠";
     document.getElementById("claimDeleteBtn").hidden = true;
@@ -4599,20 +5588,23 @@
     showToast("已複製，請修改後儲存");
   });
 
-  function renderClaims(){
+  function renderClaims(headOnly){
     var list = document.getElementById("claimList");
-    list.innerHTML = "";
+    var web = isWebView();
+    if (!web) list.innerHTML = "";
     var allUnfiltered = Object.keys(claimsById).map(function(id){
-      return Object.assign({}, claimsById[id], { _id: id });
+      return claimGrid.row(id);
     }).sort(function(a,b){
       var d = (b.incidentDate||"").localeCompare(a.incidentDate||"");
       return SORT_DIR.claim === "asc" ? -d : d;
     });
     updateClaimYearOptions(allUnfiltered);
     var all = claimYearFilterValue === "all" ? allUnfiltered : allUnfiltered.filter(function(d){
-      return (d.incidentDate||"").slice(0,4) === claimYearFilterValue;
+      return (d.incidentDate||"").slice(0,4) === claimYearFilterValue || claimGrid.stay(d._id);
     });
     document.getElementById("claimCount").textContent = all.length ? "(" + all.length + ")" : "";
+    recList("rgCompany", claimsById, "company");
+    if (web){ if (headOnly !== true) claimGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -4646,6 +5638,7 @@
   document.getElementById("tYear").addEventListener("input", function(){ updateTimelineCalcBox(this.value); });
 
   function openAddTimeline(){
+    if (webAdd(timelineGrid)) return;
     editingTimelineId = null;
     document.getElementById("timelineSheetTitle").textContent = "新增年度紀錄";
     document.getElementById("timelineDeleteBtn").hidden = true;
@@ -4709,11 +5702,12 @@
     showToast("已複製，請修改後儲存");
   });
 
-  function renderTimeline(){
+  function renderTimeline(headOnly){
     var list = document.getElementById("timelineList");
-    list.innerHTML = "";
+    var web = isWebView();
+    if (!web) list.innerHTML = "";
     var all = Object.keys(timelineById).map(function(id){
-      return Object.assign({}, timelineById[id], { _id: id });
+      return timelineGrid.row(id);
     }).sort(function(a,b){
       var d = (a.year||0) - (b.year||0);
       return SORT_DIR.timeline === "asc" ? d : -d;
@@ -4730,6 +5724,7 @@
       "年資 " + (nowYear - TENURE_BASE_YEAR) + " 年 · 年齡 " + (nowYear - AGE_BASE_YEAR) + " 歲" +
       (gradeParts.length ? " · " + gradeParts.join(" · ") : "");
 
+    if (web){ if (headOnly !== true) timelineGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -4777,6 +5772,7 @@
   });
 
   function openAddRedOut(){
+    if (webAdd(redOutGrid)) return;
     editingRedOutId = null;
     document.getElementById("redOutSheetTitle").textContent = "新增紅包紀錄";
     document.getElementById("redOutDeleteBtn").hidden = true;
@@ -4840,17 +5836,19 @@
     showToast("已複製，請修改後儲存");
   });
 
-  function renderRedOut(){
+  function renderRedOut(headOnly){
     var list = document.getElementById("redOutList");
-    list.innerHTML = "";
+    var web = isWebView();
+    if (!web) list.innerHTML = "";
     var allUnfiltered = Object.keys(redOutById).map(function(id){
-      return Object.assign({}, redOutById[id], { _id: id });
+      return redOutGrid.row(id);
     }).sort(function(a,b){
       var d = (b.year||0) - (a.year||0);
       return SORT_DIR.redOut === "asc" ? -d : d;
     });
     updateRedOutYearOptions(allUnfiltered);
     var all = allUnfiltered.filter(function(d){
+      if (redOutGrid.stay(d._id)) return true;
       if (redOutYearFilterValue !== "all" && String(d.year) !== redOutYearFilterValue) return false;
       if (redOutOccasionFilterValue !== "all" && d.occasion !== redOutOccasionFilterValue) return false;
       return true;
@@ -4858,6 +5856,8 @@
     document.getElementById("redOutCount").textContent = all.length ? "(" + all.length + ")" : "";
     var total = all.reduce(function(s,d){ return s + (Number(d.amount)||0); }, 0);
     document.getElementById("redOutTotal").textContent = fmt(total);
+    recList("rgRecipient", redOutById, "recipient");
+    if (web){ if (headOnly !== true) redOutGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -4915,6 +5915,7 @@
   });
 
   function openAddRedIn(){
+    if (webAdd(redInGrid)) return;
     editingRedInId = null;
     document.getElementById("redInSheetTitle").textContent = "新增收到紅包紀錄";
     document.getElementById("redInDeleteBtn").hidden = true;
@@ -4980,17 +5981,19 @@
     showToast("已複製，請修改後儲存");
   });
 
-  function renderRedIn(){
+  function renderRedIn(headOnly){
     var list = document.getElementById("redInList");
-    list.innerHTML = "";
+    var web = isWebView();
+    if (!web) list.innerHTML = "";
     var allUnfiltered = Object.keys(redInById).map(function(id){
-      return Object.assign({}, redInById[id], { _id: id });
+      return redInGrid.row(id);
     }).sort(function(a,b){
       var d = (b.year||0) - (a.year||0);
       return SORT_DIR.redIn === "asc" ? -d : d;
     });
     updateRedInYearOptions(allUnfiltered);
     var all = allUnfiltered.filter(function(d){
+      if (redInGrid.stay(d._id)) return true;
       if (redInYearFilterValue !== "all" && String(d.year) !== redInYearFilterValue) return false;
       if (redInChildFilterValue !== "all" && d.child !== redInChildFilterValue) return false;
       return true;
@@ -5002,6 +6005,8 @@
     document.getElementById("redInSongTotal").textContent = fmt(songTotal);
     document.getElementById("redInShanTotal").textContent = fmt(shanTotal);
     document.getElementById("redInBothTotal").textContent = fmt(bothTotal);
+    recList("rgGiver", redInById, "giver");
+    if (web){ if (headOnly !== true) redInGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -6007,6 +7012,7 @@
   });
 
   function openAddLeave(){
+    if (webAdd(leaveGrid)) return;
     editingLeaveId = null;
     document.getElementById("leaveSheetTitle").textContent = "新增請假紀錄";
     document.getElementById("leaveDeleteBtn").hidden = true;
@@ -6147,17 +7153,20 @@
     catch(err){ showToast("刪除失敗，請再試一次"); }
   });
 
-  function renderLeaves(){
+  function renderLeaves(headOnly){
     var list = document.getElementById("leaveList");
-    list.innerHTML = "";
-    if (!document.getElementById("leavePeriodBody").hidden) renderLeavePeriodBox();
+    var web = isWebView();
+    if (!web) list.innerHTML = "";
+    if (headOnly !== true && !document.getElementById("leavePeriodBody").hidden) renderLeavePeriodBox();
     var periods = getAllPeriods();
     updateLeavePeriodOptions(periods);
     var currentPeriodObj = periods.filter(function(p){ return p._id === currentLeavePeriod; })[0];
 
     var allInPeriod = Object.keys(leavesById).map(function(id){
-      return Object.assign({}, leavesById[id], { _id: id });
-    }).filter(function(d){ return d.period === currentLeavePeriod; });
+      return leaveGrid.row(id);
+    });
+    var everyLeave = allInPeriod;
+    allInPeriod = everyLeave.filter(function(d){ return d.period === currentLeavePeriod; });
 
     var all = allInPeriod;
     var allowedTypes = LEAVE_FILTER_GROUPS[currentLeaveTypeFilter];
@@ -6174,6 +7183,7 @@
       var label = b.textContent.replace(/^\s+/, "");
       b.innerHTML = '<i class="ldot" style="background:' + leaveColor(REP[k]) + '"></i>' + escapeHtml(label);
     });
+    if (web) all = all.concat(everyLeave.filter(function(d){ return leaveGrid.stay(d._id) && all.indexOf(d) < 0; }));
     all.sort(function(a,b){
       var d = (a.date || "").localeCompare(b.date || "");
       return SORT_DIR.leave === "asc" ? d : -d;
@@ -6202,6 +7212,7 @@
       hintEl.textContent = "尚未設定本週期特休總時數，點「✎ 設定總時數」輸入後即可計算剩餘特休";
     }
 
+    if (web){ if (headOnly !== true) leaveGrid.show(list, all); return; }
     if (!all.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -6725,11 +7736,12 @@
     document.getElementById("perNextHint").textContent = hint;
 
     var cl = document.getElementById("cycleList");
-    cl.innerHTML = "";
+    if (!isWebView()) cl.innerHTML = "";
     var desc = st.cycles.slice().reverse();
     document.getElementById("cycleCount").textContent = desc.length ? "(" + desc.length + ")" : "";
-    if (!desc.length){ cl.innerHTML = '<div class="empty">還沒有經期紀錄</div>'; }
-    if (desc.length) cl.appendChild(buildRecTable(["開始日", "結束日", { t:"天數", c:"nc" }, { t:"距上次", c:"nc" }, "備註"], desc.map(function(c, idx){
+    if (isWebView()) cycleGrid.show(cl, Object.keys(cyclesById).map(function(id){ return { _id: id }; }));
+    else if (!desc.length){ cl.innerHTML = '<div class="empty">還沒有經期紀錄</div>'; }
+    if (desc.length && !isWebView()) cl.appendChild(buildRecTable(["開始日", "結束日", { t:"天數", c:"nc" }, { t:"距上次", c:"nc" }, "備註"], desc.map(function(c, idx){
       var prev = st.cycles[st.cycles.length - 1 - idx - 1];
       var len = dayDiff(c.startDate, cycleEnd(c)) + 1;
       return { click: function(){ openEditCycle(c._id); }, m: {
@@ -6792,6 +7804,7 @@
     });
   }
   function openAddCycle(){
+    if (webAdd(cycleGrid)) return;
     editingCycleId = null;
     document.getElementById("cycleSheetTitle").textContent = "記錄經期";
     document.getElementById("cycleDeleteBtn").hidden = true;
@@ -7000,6 +8013,7 @@
 
   function switchHealthSub(name){
     currentHealthSub = name;
+    document.documentElement.setAttribute("data-hsub", name);
     try{ localStorage.setItem("huaLastHealthSub", name); }catch(e){}
     document.querySelectorAll("#healthSubTabs button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-hsub") === name); });
     document.querySelectorAll("[data-hsub-page]").forEach(function(p){ p.classList.toggle("active", p.getAttribute("data-hsub-page") === name); });
@@ -7008,8 +8022,8 @@
     b.addEventListener("click", function(){ switchHealthSub(b.getAttribute("data-hsub")); });
   });
 
-  function renderVisits(){
-    var all = Object.keys(visitsById).map(function(id){ return Object.assign({ _id:id }, visitsById[id]); });
+  function renderVisits(headOnly){
+    var all = Object.keys(visitsById).map(function(id){ return visitGrid.row(id); });
     var depts = {}, persons = {};
     all.forEach(function(d){ if (d.dept) depts[d.dept] = 1; if (d.person) persons[d.person] = 1; });
     var deptSel = document.getElementById("visitDeptFilter"), personSel = document.getElementById("visitPersonFilter");
@@ -7023,7 +8037,7 @@
     document.getElementById("visitDeptList").innerHTML = ["牙科","婦科","內科 / 感冒","小兒科","眼科","皮膚科","骨科","耳鼻喉科","中醫","健檢"].concat(Object.keys(depts)).map(function(x){ return '<option value="' + escapeHtml(x) + '">'; }).join("");
     document.getElementById("visitPersonList").innerHTML = ["HUA","YUPAS","宸","杉"].concat(Object.keys(persons)).map(function(x){ return '<option value="' + escapeHtml(x) + '">'; }).join("");
     var shown = all.filter(function(d){
-      return (visitDeptFilterValue === "all" || d.dept === visitDeptFilterValue) && (visitPersonFilterValue === "all" || d.person === visitPersonFilterValue);
+      return visitGrid.stay(d._id) || (visitDeptFilterValue === "all" || d.dept === visitDeptFilterValue) && (visitPersonFilterValue === "all" || d.person === visitPersonFilterValue);
     }).sort(function(a, b){
       var k = (b.date || "").localeCompare(a.date || "");
       return SORT_DIR.visit === "asc" ? -k : k;
@@ -7035,6 +8049,7 @@
     var follows = shown.map(function(d){ return d.followUp; }).filter(function(f){ return f && f >= today; }).sort();
     document.getElementById("visitNextFollow").textContent = follows.length ? follows[0].slice(5).replace("-", "/") : "-";
     var list = document.getElementById("visitList");
+    if (isWebView()){ if (headOnly !== true){ recList("rgPlace", visitsById, "place"); visitGrid.show(list, shown); } return; }
     list.innerHTML = "";
     if (!shown.length){ list.innerHTML = '<div class="empty">' + (all.length ? "這個條件沒有紀錄" : "點「＋ 新增」記一次就醫") + '</div>'; return; }
     list.appendChild(buildRecTable(["日期", "科別", "看診的人", "原因 / 診斷", "醫院", "處方 / 用藥", { t:"費用", c:"nc" }, "回診", "備註"], shown.map(function(d){
@@ -7069,6 +8084,7 @@
     document.getElementById("vsNote").value = d.note || "";
   }
   function openAddVisit(){
+    if (webAdd(visitGrid)) return;
     editingVisitId = null;
     document.getElementById("visitSheetTitle").textContent = "新增就醫紀錄";
     document.getElementById("visitDeleteBtn").hidden = true;
@@ -7290,6 +8306,7 @@
     document.getElementById("wgDeviceList").innerHTML = Object.keys(devs).map(function(x){ return '<option value="' + escapeHtml(x) + '">'; }).join("");
 
     var list = document.getElementById("weightList");
+    if (isWebView()){ weightGrid.show(list, all); return; }
     list.innerHTML = "";
     if (!all.length){ list.innerHTML = '<div class="empty">還沒有紀錄，點「＋ 新增」開始記錄</div>'; return; }
     var shown = all.slice().sort(function(a, b){
@@ -7341,6 +8358,7 @@
     document.getElementById("wgNote").value = d.note || "";
   }
   function openAddWeight(){
+    if (webAdd(weightGrid)) return;
     editingWeightId = null;
     document.getElementById("weightSheetTitle").textContent = "新增生長紀錄";
     document.getElementById("weightDeleteBtn").hidden = true;
@@ -7796,8 +8814,8 @@
   });
 
   function renderPlanned(){
-    var list = document.getElementById("plannedList");
-    list.innerHTML = "";
+    var list = document.getElementById("plannedList"), web = isWebView();
+    if (!web) list.innerHTML = "";
     var all = Object.keys(plannedById).map(function(id){ return Object.assign({}, plannedById[id], { _id: id }); });
     var unpaid = 0, paid = 0, deferredSum = 0;
     all.forEach(function(d){
@@ -7817,6 +8835,7 @@
       return SORT_DIR.planned === "asc" ? -d : d;
     });
     document.getElementById("plannedCount").textContent = shown.length ? "(" + shown.length + ")" : "";
+    if (web){ renderPlTable(list, shown.map(function(d){ return Object.assign(d, plGrid.draft[d._id] || {}); })); return; }
     if (!shown.length){
       var e = document.createElement("div");
       e.className = "empty";
@@ -7886,7 +8905,10 @@
     document.getElementById("plannedSheetBackdrop").hidden = false;
   }
   function closePlannedSheet(){ document.getElementById("plannedSheetBackdrop").hidden = true; }
-  document.getElementById("addPlannedBtn").addEventListener("click", openAddPlanned);
+  document.getElementById("addPlannedBtn").addEventListener("click", function(){
+    var cell = isWebView() && document.querySelector('#plannedList .pl-new [data-f]');
+    if (cell) cell.focus(); else openAddPlanned();
+  });
   document.getElementById("plannedCancelBtn").addEventListener("click", closePlannedSheet);
   document.getElementById("plannedSheetBackdrop").addEventListener("click", function(e){ if (e.target === this) closePlannedSheet(); });
   document.getElementById("plannedDuplicateBtn").addEventListener("click", function(){
@@ -7944,7 +8966,8 @@
     var next = document.documentElement.getAttribute("data-view") === "web" ? "phone" : "web";
     document.documentElement.setAttribute("data-view", next);
     try{ localStorage.setItem("huaView", next); }catch(e){}
-    closeDrawer(); syncViewBtn();
+    closeDrawer(); syncViewBtn(); render(); renderSalaries(); renderAnnualFixed(); renderAnnualBonus(); renderPlanned();
+    renderUtilities(); renderLeaves(); renderClaims(); renderTimeline(); renderRedOut(); renderRedIn(); renderPeriod(); renderVisits(); renderWeight();
   });
 
   var themeBtn = document.getElementById("themeBtn");
