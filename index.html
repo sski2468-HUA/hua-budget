@@ -439,6 +439,20 @@
   .rec-grid input[list]::-webkit-calendar-picker-indicator{ display:none !important; }
   .rec-grid input[type="date"]{ font-size:14px; }
   .rec-grid td.it-kind{ box-shadow:inset 4px 0 0 var(--k, transparent); }
+  .gc-opts{ display:flex; flex-wrap:wrap; gap:8px 22px; margin:2px 2px 12px; font-size:14px; }
+  .gc-opts label, .gc-item{ display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .gc-opts input, .gc-item input{ width:18px; height:18px; flex:none; margin:0; accent-color:var(--brand); }
+  .gc-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted); margin-bottom:6px; }
+  .gc-head .btn{ flex:none; padding:6px 12px; font-size:13px; }
+  .gc-list{ max-height:min(46vh, 420px); overflow:auto; border:1px solid var(--line); border-radius:12px; }
+  .gc-item{ padding:9px 12px; border-bottom:1px solid var(--line); font-size:14px; }
+  .gc-item:last-child{ border-bottom:none; }
+  .gc-name{ flex:1; min-width:0; font-weight:700; }
+  .gc-name small{ margin-left:6px; font-weight:400; color:var(--muted); }
+  .gc-occ{ color:var(--muted); font-size:12.5px; }
+  .gc-amt{ width:76px; text-align:right; font-variant-numeric:tabular-nums; }
+  .gc-item.dup{ opacity:.55; cursor:default; }
+  .gc-dup{ font-size:12px; color:var(--muted); }
   .pl-acts{ display:flex; }
   .pl-table .pl-multi{ display:block; width:100%; min-height:44px; padding:10px 12px; border:none; background:transparent; color:var(--ink); font-family:inherit; font-size:14px; line-height:1.55; text-align:left; cursor:pointer; }
   .pl-table .pl-multi.none{ color:var(--muted); }
@@ -1623,6 +1637,7 @@
           <h2><span class="dot hb"></span>紅包紀錄 <span class="count" id="redOutCount"></span></h2>
           <div style="display:flex; align-items:center; gap:6px;">
             <button class="sort-btn" id="redOutSortBtn" type="button"></button>
+            <button class="addlink" id="redOutCopyBtn" type="button">📋 複製到另一年</button>
             <button class="addlink" id="addRedOutBtn" type="button">＋ 新增</button>
           </div>
         </div>
@@ -1654,6 +1669,7 @@
           <h2><span class="dot hb"></span>收到紅包 <span class="count" id="redInCount"></span></h2>
           <div style="display:flex; align-items:center; gap:6px;">
             <button class="sort-btn" id="redInSortBtn" type="button"></button>
+            <button class="addlink" id="redInCopyBtn" type="button">📋 複製到另一年</button>
             <button class="addlink" id="addRedInBtn" type="button">＋ 新增</button>
           </div>
         </div>
@@ -1681,6 +1697,28 @@
       </section>
     </div>
 
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="giftCopyBackdrop" hidden>
+  <div class="sheet">
+    <h3 id="gcTitle">📋 複製到另一年</h3>
+    <div class="row3">
+      <div class="field"><label>從哪一年</label><select id="gcFrom"></select></div>
+      <div class="field"><label>複製到</label><input id="gcTo" type="text" inputmode="numeric" maxlength="4" placeholder="例如 2027"></div>
+      <div class="field"><label>場合</label><select id="gcOcc"><option value="all">全部</option><option value="過年">過年</option><option value="生日">生日</option><option value="其他">其他</option></select></div>
+    </div>
+    <div class="gc-opts">
+      <label><input type="checkbox" id="gcAmount" checked> 金額一起複製</label>
+      <label><input type="checkbox" id="gcNote"> 備註一起複製</label>
+    </div>
+    <div class="gc-head"><span>勾選要複製的（新的一年已經有同場合、同一人的，會自動略過）</span><button type="button" class="btn ghost" id="gcAllBtn">全部不選</button></div>
+    <div id="gcList" class="gc-list"></div>
+    <div class="section-hint" id="gcSum" style="margin:8px 2px 0;"></div>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="gcCancelBtn" type="button">取消</button>
+      <button class="btn primary" id="gcGoBtn" type="button">複製</button>
+    </div>
   </div>
 </div>
 
@@ -4845,6 +4883,123 @@
     open: function(id, d){ openEditRedIn(d); },
     cols: [{ f:"year", t:"年份", k:"#yr", w:"84px", b:1 }, { f:"occasion", t:"場合", k:"sel", w:"110px", opts: recOpts(["過年", "生日", "其他"], function(){ return redInById; }, "occasion") }, { f:"giver", t:"給的人", k:"#txt", w:"22%", list:"rgGiver" }, { f:"child", t:"收的孩子", k:"sel", w:"116px", opts: recOpts(["宸", "杉", "宸+杉"], function(){ return redInById; }, "child") }, { f:"amount", t:"金額", k:"$", w:"110px" }, { f:"note", t:"備註", k:"area" }]
   });
+
+  // ---- 紅包：整批複製到另一年 ----
+  var GIFT_COPY = {
+    out: { title: "包紅包", byId: function(){ return redOutById; }, col: function(){ return redOutCol; }, who: "recipient", sel: "redOutYearFilter",
+      fields: ["occasion", "recipient"], yearVal: function(){ return redOutYearFilterValue; }, occ: function(){ return redOutOccasionFilterValue; },
+      setYear: function(v){ redOutYearFilterValue = v; }, render: function(){ renderRedOut(); } },
+    "in": { title: "收紅包", byId: function(){ return redInById; }, col: function(){ return redInCol; }, who: "giver", sel: "redInYearFilter",
+      fields: ["occasion", "giver", "child"], yearVal: function(){ return redInYearFilterValue; }, occ: function(){ return "all"; },
+      setYear: function(v){ redInYearFilterValue = v; }, render: function(){ renderRedIn(); } }
+  };
+  var gcKind = null, gcBusy = false, gcDone = {};   // gcDone：這次已複製過的（資料還沒同步回來前也不會重複）
+  function gcEl(id){ return document.getElementById(id); }
+  function gcKey(k, d){ return GIFT_COPY[k].fields.map(function(f){ return String(d[f] || "").trim(); }).join("|"); }
+  function openGiftCopy(k){
+    var c = GIFT_COPY[k], all = c.byId();
+    var years = Array.from(new Set(Object.keys(all).map(function(id){ return String(all[id].year || ""); }).filter(Boolean))).sort().reverse();
+    if (!years.length){ showToast("還沒有紅包紀錄可以複製"); return; }
+    gcKind = k;
+    gcEl("gcTitle").textContent = "📋 把" + c.title + "複製到另一年";
+    var from = years.indexOf(c.yearVal()) >= 0 ? c.yearVal() : years[0];
+    gcEl("gcFrom").innerHTML = years.map(function(y){ return '<option value="' + y + '">' + y + ' 年</option>'; }).join("");
+    gcEl("gcFrom").value = from;
+    gcEl("gcTo").value = Number(from) + 1;
+    gcEl("gcOcc").value = c.occ() !== "all" && gcEl("gcOcc").querySelector('option[value="' + c.occ() + '"]') ? c.occ() : "all";
+    gcEl("gcAmount").checked = true; gcEl("gcNote").checked = false;
+    renderGiftCopyList();
+    gcEl("giftCopyBackdrop").hidden = false;
+  }
+  function gcSources(){
+    var c = GIFT_COPY[gcKind], all = c.byId(), from = gcEl("gcFrom").value, occ = gcEl("gcOcc").value;
+    return Object.keys(all).map(function(id){ return Object.assign({}, all[id], { _id: id }); }).filter(function(d){
+      return String(d.year) === from && (occ === "all" || (d.occasion || "") === occ);
+    }).sort(function(a, b){ return (a.createdAt || 0) - (b.createdAt || 0) || (a._id < b._id ? -1 : 1); });
+  }
+  function gcTarget(){ var v = String(gcEl("gcTo").value).trim(); return /^\d{4}$/.test(v) ? Number(v) : null; }
+  function renderGiftCopyList(){
+    var c = GIFT_COPY[gcKind], all = c.byId(), to = gcTarget(), from = gcEl("gcFrom").value;
+    var had = {};
+    Object.keys(all).forEach(function(id){ if (to !== null && Number(all[id].year) === to) had[gcKey(gcKind, all[id])] = 1; });
+    Object.keys(gcDone).forEach(function(k){ if (k.indexOf(gcKind + "|" + to + "|") === 0) had[k.slice((gcKind + "|" + to + "|").length)] = 1; });
+    var keep = {};
+    gcEl("gcList").querySelectorAll("input[data-id]:not(:disabled)").forEach(function(b){ keep[b.getAttribute("data-id")] = b.checked; });
+    var src = gcSources();
+    gcEl("gcList").innerHTML = src.length ? src.map(function(d){
+      var dup = had[gcKey(gcKind, d)], on = !dup && (keep[d._id] !== undefined ? keep[d._id] : true);
+      return '<label class="gc-item' + (dup ? " dup" : "") + '"><input type="checkbox" data-id="' + escapeHtml(d._id) + '"' + (on ? " checked" : "") + (dup ? " disabled" : "") + '>' +
+        '<span class="gc-name">' + escapeHtml(d[c.who] || "（沒填名字）") + (d.child ? '<small>給 ' + escapeHtml(d.child) + '</small>' : "") + '</span>' +
+        '<span class="gc-occ">' + escapeHtml(d.occasion || "") + '</span><span class="gc-amt">' + fmt(d.amount) + '</span>' +
+        (dup ? '<span class="gc-dup">' + to + ' 年已有</span>' : "") + '</label>';
+    }).join("") : '<div class="empty" style="padding:18px 0;">' + from + ' 年沒有這個場合的紅包</div>';
+    gcEl("gcList").querySelectorAll("input[data-id]").forEach(function(b){ b.addEventListener("change", refreshGiftCopyBtn); });
+    refreshGiftCopyBtn();
+  }
+  function gcPicked(){ return Array.prototype.filter.call(gcEl("gcList").querySelectorAll("input[data-id]"), function(b){ return b.checked; }).map(function(b){ return b.getAttribute("data-id"); }); }
+  function refreshGiftCopyBtn(){
+    var all = gcEl("gcList").querySelectorAll("input[data-id]:not(:disabled)"), n = gcPicked().length, to = gcTarget();
+    var sum = gcPicked().reduce(function(s, id){ return s + (Number(GIFT_COPY[gcKind].byId()[id].amount) || 0); }, 0);
+    gcEl("gcAllBtn").textContent = all.length && n === all.length ? "全部不選" : "全選";
+    gcEl("gcAllBtn").disabled = !all.length;
+    gcEl("gcSum").textContent = n ? "已選 " + n + " 筆" + (gcEl("gcAmount").checked ? "，合計 " + fmt(sum) : "") : "";
+    gcEl("gcGoBtn").textContent = n ? "複製 " + n + " 筆" + (to !== null ? "到 " + to + " 年" : "") : "複製";
+    gcEl("gcGoBtn").disabled = !n;
+  }
+  gcEl("gcFrom").addEventListener("change", function(){ gcEl("gcTo").value = Number(this.value) + 1; gcEl("gcList").innerHTML = ""; renderGiftCopyList(); });
+  gcEl("gcOcc").addEventListener("change", renderGiftCopyList);
+  gcEl("gcTo").addEventListener("input", renderGiftCopyList);
+  gcEl("gcAmount").addEventListener("change", refreshGiftCopyBtn);
+  gcEl("gcAllBtn").addEventListener("click", function(){
+    var boxes = gcEl("gcList").querySelectorAll("input[data-id]:not(:disabled)"), on = gcPicked().length !== boxes.length;
+    boxes.forEach(function(b){ b.checked = on; });
+    refreshGiftCopyBtn();
+  });
+  function closeGiftCopy(){ if (!gcBusy) gcEl("giftCopyBackdrop").hidden = true; }
+  gcEl("gcCancelBtn").addEventListener("click", closeGiftCopy);
+  gcEl("giftCopyBackdrop").addEventListener("click", function(e){ if (e.target === this) closeGiftCopy(); });
+  gcEl("gcGoBtn").addEventListener("click", async function(){
+    if (gcBusy) return;
+    var k = gcKind, c = GIFT_COPY[k], from = gcEl("gcFrom").value, to = gcTarget(), ids = gcPicked();
+    if (to === null){ showToast("複製到的年份請填西元四位數，例如 2027"); gcEl("gcTo").focus(); return; }
+    if (String(to) === from){ showToast("要複製到不同的年份"); gcEl("gcTo").focus(); return; }
+    if (!ids.length) return;
+    if (!dbReady || !c.col()){ showToast("尚未連線，稍後再試"); return; }
+    var withAmt = gcEl("gcAmount").checked, withNote = gcEl("gcNote").checked;
+    if (!window.confirm("要把 " + from + " 年的 " + ids.length + " 筆" + c.title + "複製成 " + to + " 年嗎？\n" + (withAmt ? "金額會一起複製" : "金額會是 0，之後再填") + "，備註" + (withNote ? "會" : "不會") + "一起複製。\n" + from + " 年的資料不會變。")) return;
+    gcBusy = true; gcEl("gcGoBtn").disabled = true;
+    var all = c.byId(), base = Date.now(), done = 0, had = {};
+    Object.keys(all).forEach(function(id){ if (Number(all[id].year) === to) had[gcKey(k, all[id])] = 1; });
+    ids = ids.filter(function(id){ var key = all[id] && gcKey(k, all[id]); return key && !had[key] && !gcDone[k + "|" + to + "|" + key]; });
+    if (!ids.length){ gcBusy = false; showToast(to + " 年已經有這些了，不用再複製"); renderGiftCopyList(); return; }
+    try{
+      for (var i = 0; i < ids.length; i++){
+        var d = all[ids[i]];
+        if (!d) continue;
+        var data = { year: to, amount: withAmt ? (Number(d.amount) || 0) : 0, note: withNote ? (d.note || "") : "", createdAt: base + i, updatedAt: base + i };
+        c.fields.forEach(function(f){ data[f] = d[f] || ""; });
+        await c.col().add(data);
+        gcDone[k + "|" + to + "|" + gcKey(k, d)] = 1;
+        done++;
+      }
+    }catch(e){
+      gcBusy = false;
+      showToast("只複製了 " + done + " / " + ids.length + " 筆，再按一次「複製」會補完剩下的（已複製的會標「已有」）");
+      renderGiftCopyList();
+      return;
+    }
+    gcBusy = false;
+    closeGiftCopy();
+    // 列表切到新的年份，方便接著改金額
+    setTimeout(function(){
+      var sel = gcEl(c.sel);
+      if (!sel.querySelector('option[value="' + to + '"]')){ var op = document.createElement("option"); op.value = String(to); op.textContent = to + " 年"; sel.appendChild(op); }
+      sel.value = String(to); c.setYear(String(to)); c.render();
+    }, 60);
+    showToast("已複製 " + done + " 筆到 " + to + " 年，可以直接在列表改金額");
+  });
+  gcEl("redOutCopyBtn").addEventListener("click", function(){ openGiftCopy("out"); });
+  gcEl("redInCopyBtn").addEventListener("click", function(){ openGiftCopy("in"); });
 
   var visitGrid = makeRecGrid({
     byId: function(){ return visitsById; }, col: function(){ return visitCol; }, render: function(){ renderVisits(); }, head: function(){ renderVisits(true); },
