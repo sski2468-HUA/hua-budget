@@ -1342,7 +1342,7 @@
         <button type="button" data-lfilter="annual" style="padding:8px 0; font-size:12px;">特休</button>
         <button type="button" data-lfilter="sick" style="padding:8px 0; font-size:12px;">病假</button>
         <button type="button" data-lfilter="physio" style="padding:8px 0; font-size:12px;">生理假</button>
-        <button type="button" data-lfilter="family" style="padding:8px 0; font-size:12px;">家庭照顧假</button>
+        <button type="button" data-lfilter="family" style="padding:8px 0; font-size:12px;">家庭照顧／育兒</button>
         <button type="button" data-lfilter="swap" style="padding:8px 0; font-size:12px;">換休</button>
         <button type="button" data-lfilter="other" style="padding:8px 0; font-size:12px;">其他假別</button>
       </div>
@@ -2176,11 +2176,13 @@
           <option value="住院病假">住院病假</option>
           <option value="生理假">生理假</option>
           <option value="家庭照顧假">家庭照顧假</option>
+          <option value="育兒假">育兒假</option>
           <option value="換休">換休</option>
           <option value="其他">其他</option>
         </select>
       </div>
     </div>
+    <div class="section-hint" id="lTypeHint" hidden style="margin:-4px 0 10px;">育兒假：2027/1/1 起，孩子未滿 9 歲，每個孩子 60 天（滿 3 歲前最多 30 天）；不給薪，會算進扣薪的事假時數。</div>
     <div style="margin:-4px 0 10px;"><button type="button" class="addlink" id="ltManageBtn" style="padding:0; font-size:12.5px;">✎ 新增 / 管理假別與顏色</button></div>
     <div id="ltManage" hidden style="margin-bottom:12px; background:var(--surface-2); border-radius:12px; padding:10px;"></div>
     <div class="field"><label>時數</label><input id="lHours" type="number" inputmode="decimal" placeholder="例如：8"></div>
@@ -2610,7 +2612,7 @@
     annual: ["特休","復職用特休"],
     sick: ["未住院病假","住院病假"],
     physio: ["生理假"],
-    family: ["家庭照顧假"],
+    family: ["家庭照顧假", "育兒假"],
     swap: ["換休"]
   };
 
@@ -3248,7 +3250,7 @@
     return 0;
   }
   function computeBonusAttend(year, person, version){
-    var sickDays = 0, personalDays = 0, absentDays = 0, lateCount = 0, familyDays = 0, physioDays = 0, prenatalDays = 0, comfortDays = 0, otherIgnored = 0;
+    var sickDays = 0, personalDays = 0, absentDays = 0, lateCount = 0, familyDays = 0, physioDays = 0, prenatalDays = 0, comfortDays = 0, otherIgnored = 0, parentalDays = 0;
     if (year){
       Object.keys(leavesById).forEach(function(id){
         var d = leavesById[id];
@@ -3262,6 +3264,7 @@
         else if (name.indexOf("安胎") >= 0) prenatalDays += days;
         else if (name.indexOf("舒心") >= 0 || name.indexOf("公傷") >= 0 || name.indexOf("撫育") >= 0) comfortDays += days;
         else if (name === "事假" || name.indexOf("事假") >= 0) personalDays += days;
+        else if (name === "育兒假") parentalDays += days;
         else if (name.indexOf("曠職") >= 0) absentDays += days;
         else if (name.indexOf("遲到") >= 0) lateCount += 1;
         else otherIgnored += days;
@@ -3302,7 +3305,8 @@
         ? "舊制（2025 年版換算）：病假每天 1/2；事假/病假/曠職/遲到為主要項目，其換算比率高於 100% 才併計生理假/家庭照顧假/安胎假/舒心公傷撫育假。"
         : "依 2026/11/25 版辦法換算：事假/病假逾十日/曠職/遲到為主要項目，其換算比率高於 100% 才併計生理假/家庭照顧假/安胎假/舒心公傷撫育假及病假未逾十日部份。") +
       (parts.length ? "（本年度：" + parts.join("、") + "）" : "（本年度沒有相關請假紀錄）") +
-      (otherIgnored ? "　其餘假別（特休/換休等）不列入計算。" : "");
+      (otherIgnored ? "　其餘假別（特休/換休等）不列入計算。" : "") +
+      (parentalDays ? "　育兒假 " + parentalDays.toFixed(1) + " 天：年終辦法還沒有列這個假別，暫不列入計算，請以人資公告為準。" : "");
     return { finalRatio:finalRatio, finalDays:finalDays, groupADays:groupADays, groupBDays:groupBDays, hint:hint };
   }
   var bnExtras = [];
@@ -4838,6 +4842,7 @@
     musts: { date:"日期", hours:"時數" }, min: 860, sort: recSort("leave", "date"),
     base: function(){ return { person: "hua" }; },
     defs: function(){ return { leaveType: "特休", period: currentLeavePeriod }; },
+    check: function(d){ return leaveTypeCheck(d.leaveType, d.date); },
     derive: function(d, f){ if (f !== "leaveType" && f !== "hours") return {}; var h = Number(d.hours) || 0, an = isAnnualLeave(d.leaveType); return { annualHours: an ? h : 0, otherHours: an ? 0 : h }; },
     label: recName(function(){ return leavesById; }, function(d){ return (d.date || "") + " " + (d.leaveType || ""); }), done: function(d){ return d.date + " " + d.leaveType; },
     open: function(id, d){ openEditLeave(d); }, color: function(d){ return leaveColor(d.leaveType); },
@@ -7103,6 +7108,7 @@
     { name:"住院病假", color:"#D63031", annual:false },
     { name:"生理假", color:"#E0368F", annual:false },
     { name:"家庭照顧假", color:"#3A9A1E", annual:false },
+    { name:"育兒假", color:"#E67E22", annual:false },
     { name:"換休", color:"#8E5BD9", annual:false },
     { name:"其他", color:"#7F8C8D", annual:false }
   ];
@@ -7113,14 +7119,17 @@
   function getLeaveTypes(){
     var cfg = leaveCfg();
     var out = LEAVE_BUILTINS.map(function(b){ return { name:b.name, color:cfg.colors[b.name] || b.color, annual:b.annual, builtin:true }; });
-    cfg.custom.forEach(function(c){ out.push({ name:c.name, color:c.color || "#7F8C8D", annual:!!c.annual, deduct:c.deduct || "", builtin:false }); });
+    cfg.custom.forEach(function(c){ if (LEAVE_BUILTINS.some(function(b){ return b.name === c.name; })) return; out.push({ name:c.name, color:c.color || "#7F8C8D", annual:!!c.annual, deduct:c.deduct || "", builtin:false }); });
     return out;
   }
   function leaveColor(name){
     var t = getLeaveTypes().filter(function(x){ return x.name === name; })[0];
     return t ? t.color : "#7F8C8D";
   }
-  var LEAVE_DEDUCT_BUILTIN = { "生理假":"physio", "未住院病假":"sick", "住院病假":"sick", "家庭照顧假":"personal" };
+  // 育兒假：2027/1/1 起適用，每個孩子 60 天（滿 3 歲前最多 30 天），不給薪
+  var PARENTAL_FROM = "2027-01-01";
+  function leaveTypeCheck(type, date){ return type === "育兒假" && date && date < PARENTAL_FROM ? "育兒假 2027/1/1 起才有，日期請選 2027 年以後" : ""; }
+  var LEAVE_DEDUCT_BUILTIN = { "生理假":"physio", "未住院病假":"sick", "住院病假":"sick", "家庭照顧假":"personal", "育兒假":"personal" };
   var DEDUCT_LABEL = { physio:"生理假", sick:"病假", personal:"事假" };
   function leaveDeductKind(name){
     if (LEAVE_DEDUCT_BUILTIN[name]) return LEAVE_DEDUCT_BUILTIN[name];
@@ -7341,6 +7350,8 @@
     });
   });
 
+  function lTypeHint(){ document.getElementById("lTypeHint").hidden = document.getElementById("lType").value !== "育兒假"; }
+  document.getElementById("lType").addEventListener("change", lTypeHint);
   function openAddLeave(){
     if (webAdd(leaveGrid)) return;
     editingLeaveId = null;
@@ -7353,6 +7364,7 @@
     refreshLeaveTypeOptions("特休");
     document.getElementById("lHours").value = "";
     document.getElementById("lNote").value = "";
+    lTypeHint();
     document.getElementById("leaveSheetBackdrop").hidden = false;
   }
   function openEditLeave(d){
@@ -7366,6 +7378,7 @@
     refreshLeaveTypeOptions(d.leaveType || "特休");
     document.getElementById("lHours").value = d.hours || "";
     document.getElementById("lNote").value = d.note || "";
+    lTypeHint();
     document.getElementById("leaveSheetBackdrop").hidden = false;
   }
   function closeLeaveSheet(){ document.getElementById("leaveSheetBackdrop").hidden = true; }
@@ -7378,6 +7391,7 @@
     var hours = numVal("lHours");
     if (!hours){ showToast("請輸入時數"); return; }
     var leaveType = document.getElementById("lType").value;
+    if (leaveTypeCheck(leaveType, date)){ showToast(leaveTypeCheck(leaveType, date)); return; }
     var isAnnual = isAnnualLeave(leaveType);
     var data = {
       period: document.getElementById("lPeriod").value,
