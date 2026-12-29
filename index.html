@@ -454,6 +454,7 @@
   .gc-item.dup{ opacity:.55; cursor:default; }
   .gc-dup{ font-size:12px; color:var(--muted); }
   .pl-acts{ display:flex; }
+  .pq-sub{ margin-left:8px; font-size:12px; color:var(--muted); font-weight:400; }
   .pl-table .pl-multi{ display:block; width:100%; min-height:44px; padding:10px 12px; border:none; background:transparent; color:var(--ink); font-family:inherit; font-size:14px; line-height:1.55; text-align:left; cursor:pointer; }
   .pl-table .pl-multi.none{ color:var(--muted); }
   .pl-table .pl-multi:focus{ outline:none; background:var(--bg); box-shadow:inset 0 0 0 2px var(--brand); }
@@ -1355,6 +1356,10 @@
       <div class="line total"><span>特休剩餘</span><span class="v num" id="leaveAnnualRemain">-</span></div>
     </div>
     <div class="section-hint" id="leaveRemainHint" style="margin:-8px 0 8px;"></div>
+    <div class="calc-box" id="parentalBox" style="margin-top:14px;">
+      <div style="font-weight:700; font-size:14px; margin-bottom:6px;">👶 育兒假剩餘（2027 起，每個孩子 60 天）</div>
+      <div id="parentalBoxBody"></div>
+    </div>
 
     <div class="calc-box" style="margin-top:14px;">
       <div class="ghead" style="margin:0;">
@@ -2182,6 +2187,7 @@
         </select>
       </div>
     </div>
+    <div class="field" id="lChildRow" hidden><label>哪個孩子</label><select id="lChild"></select><div class="section-hint" id="lChildRemain" style="margin:4px 0 0;"></div></div>
     <div class="section-hint" id="lTypeHint" hidden style="margin:-4px 0 10px;">育兒假：2027/1/1 起，孩子未滿 9 歲，每個孩子 60 天（滿 3 歲前最多 30 天）；不給薪，會算進扣薪的事假時數。</div>
     <div style="margin:-4px 0 10px;"><button type="button" class="addlink" id="ltManageBtn" style="padding:0; font-size:12.5px;">✎ 新增 / 管理假別與顏色</button></div>
     <div id="ltManage" hidden style="margin-bottom:12px; background:var(--surface-2); border-radius:12px; padding:10px;"></div>
@@ -4842,12 +4848,12 @@
     musts: { date:"日期", hours:"時數" }, min: 860, sort: recSort("leave", "date"),
     base: function(){ return { person: "hua" }; },
     defs: function(){ return { leaveType: "特休", period: currentLeavePeriod }; },
-    check: function(d){ return leaveTypeCheck(d.leaveType, d.date); },
+    check: function(d){ return leaveCheck(d, !d._id); },
     derive: function(d, f){ if (f !== "leaveType" && f !== "hours") return {}; var h = Number(d.hours) || 0, an = isAnnualLeave(d.leaveType); return { annualHours: an ? h : 0, otherHours: an ? 0 : h }; },
     label: recName(function(){ return leavesById; }, function(d){ return (d.date || "") + " " + (d.leaveType || ""); }), done: function(d){ return d.date + " " + d.leaveType; },
     open: function(id, d){ openEditLeave(d); }, color: function(d){ return leaveColor(d.leaveType); },
     cols: [{ f:"date", t:"日期", k:"date", w:"158px", sub: recWeek("date") }, { f:"leaveType", t:"假別", k:"sel", w:"150px", c:"it-kind", opts: function(){ return recOpts(getLeaveTypes().map(function(x){ return x.name; }), function(){ return leavesById; }, "leaveType")(); } },
-      { f:"hours", t:"時數", k:"#hr", w:"80px", b:1 }, { f:"note", t:"備註", k:"area" },
+      { f:"hours", t:"時數", k:"#hr", w:"80px", b:1 }, { f:"child", t:"孩子（育兒假）", k:"sel", w:"118px", opts: function(){ return [["", "—"]].concat(recOpts(parentalKids(), function(){ return leavesById; }, "child")()); } }, { f:"note", t:"備註", k:"area" },
       { f:"period", t:"週期", k:"sel", w:"250px", opts: function(){ return getAllPeriods().map(function(p){ return [p._id, periodLabel(p.startDate, p.endDate)]; }); } }]
   });
 
@@ -7129,6 +7135,47 @@
   // 育兒假：2027/1/1 起適用，每個孩子 60 天（滿 3 歲前最多 30 天），不給薪
   var PARENTAL_FROM = "2027-01-01";
   function leaveTypeCheck(type, date){ return type === "育兒假" && date && date < PARENTAL_FROM ? "育兒假 2027/1/1 起才有，日期請選 2027 年以後" : ""; }
+  var PARENTAL_TOTAL_H = 60 * 8, PARENTAL_UNDER3_H = 30 * 8;
+  function parentalKids(){ var dobs = growthDobs(), k = Object.keys(dobs).filter(function(n){ return n !== "HUA" && n !== "YUPAS"; }).sort(function(a, b){ return String(dobs[a]).localeCompare(String(dobs[b])); }); return k.length ? k : ["宸", "杉"]; }
+  function addYears(dob, n){ return dob ? (Number(dob.slice(0, 4)) + n) + dob.slice(4) : ""; }
+  function dayText(h){ var d = Math.round(h / 8 * 100) / 100; return d + " 天" + (h % 8 ? "（" + h + " hr）" : ""); }
+  // 每個孩子：總共 60 天；滿 3 歲前（以請假日期算）最多 30 天；滿 9 歲後不能請
+  function parentalUse(child, skipId){
+    var used = 0, under3 = 0, dob = growthDobs()[child] || "", age3 = addYears(dob, 3);
+    Object.keys(leavesById).forEach(function(id){
+      var d = leavesById[id];
+      if (id === skipId || d.leaveType !== "育兒假" || d.child !== child) return;
+      var hr = Number(d.hours) || 0;
+      used += hr;
+      if (age3 && d.date && d.date < age3) under3 += hr;
+    });
+    return { used: used, under3: under3, dob: dob, age3: age3, age9: addYears(dob, 9) };
+  }
+  function leaveCheck(d, isNew){
+    var msg = leaveTypeCheck(d.leaveType, d.date);
+    if (msg || d.leaveType !== "育兒假") return msg;
+    if (!d.child) return isNew ? "育兒假請選是哪個孩子" : "";
+    var u = parentalUse(d.child, d._id), hr = Number(d.hours) || 0;
+    if (u.age9 && d.date && d.date >= u.age9) return d.child + " " + u.age9.replace(/-/g, "/") + " 滿 9 歲，之後不能請育兒假";
+    if (u.used + hr > PARENTAL_TOTAL_H) return d.child + " 的育兒假只剩 " + dayText(Math.max(0, PARENTAL_TOTAL_H - u.used)) + "，這筆 " + hr + " hr 超過了";
+    if (u.age3 && d.date && d.date < u.age3 && u.under3 + hr > PARENTAL_UNDER3_H) return d.child + " 滿 3 歲前的育兒假只剩 " + dayText(Math.max(0, PARENTAL_UNDER3_H - u.under3)) + "，這筆 " + hr + " hr 超過了";
+    return "";
+  }
+  function parentalSummaryHtml(){
+    var today = todayStrNow();
+    var free = 0;
+    Object.keys(leavesById).forEach(function(id){ var d = leavesById[id]; if (d.leaveType === "育兒假" && !d.child) free += Number(d.hours) || 0; });
+    var rows = parentalKids().map(function(k){
+      var u = parentalUse(k, null), left = Math.max(0, PARENTAL_TOTAL_H - u.used), sub = [];
+      if (u.age9 && today >= u.age9) return '<div class="line"><span>' + escapeHtml(k) + '</span><span class="v">已滿 9 歲，不能再請</span></div>';
+      if (u.age3 && today < u.age3) sub.push("滿 3 歲前最多 30 天，還可請 " + dayText(Math.max(0, Math.min(left, PARENTAL_UNDER3_H - u.under3))) + "（" + u.age3.replace(/-/g, "/") + " 滿 3 歲）");
+      if (u.age9) sub.push(u.age9.replace(/-/g, "/") + " 滿 9 歲，之前都可以請");
+      else sub.push("到「生長記錄」設定生日，就能算 3 歲前額度和可請到哪天");
+      return '<div class="line"><span>' + escapeHtml(k) + '<small class="pq-sub">已請 ' + dayText(u.used) + '</small></span><span class="v num">剩 ' + dayText(left) + '</span></div>' +
+        '<div class="section-hint" style="margin:-2px 0 6px;">' + sub.map(escapeHtml).join("；") + '</div>';
+    }).join("");
+    return rows + (free ? '<div class="section-hint" style="color:var(--fixed); margin:4px 0 0;">有 ' + dayText(free) + ' 的育兒假還沒選是哪個孩子，按 ✎ 補選才會算進去</div>' : "");
+  }
   var LEAVE_DEDUCT_BUILTIN = { "生理假":"physio", "未住院病假":"sick", "住院病假":"sick", "家庭照顧假":"personal", "育兒假":"personal" };
   var DEDUCT_LABEL = { physio:"生理假", sick:"病假", personal:"事假" };
   function leaveDeductKind(name){
@@ -7350,8 +7397,22 @@
     });
   });
 
-  function lTypeHint(){ document.getElementById("lTypeHint").hidden = document.getElementById("lType").value !== "育兒假"; }
-  document.getElementById("lType").addEventListener("change", lTypeHint);
+  function lTypeHint(child){
+    var on = document.getElementById("lType").value === "育兒假", sel = document.getElementById("lChild");
+    document.getElementById("lTypeHint").hidden = !on;
+    document.getElementById("lChildRow").hidden = !on;
+    if (child !== undefined){
+      var kids = parentalKids().slice(); if (child && kids.indexOf(child) < 0) kids.push(child);
+      sel.innerHTML = '<option value="">請選擇</option>' + kids.map(function(k){ return '<option value="' + escapeHtml(k) + '">' + escapeHtml(k) + '</option>'; }).join("");
+      sel.value = child || "";
+    }
+    var k = sel.value, el = document.getElementById("lChildRemain");
+    if (!on || !k){ el.textContent = ""; return; }
+    var u = parentalUse(k, editingLeaveId);
+    el.textContent = k + " 已請 " + dayText(u.used) + "，剩 " + dayText(Math.max(0, PARENTAL_TOTAL_H - u.used)) + "（不含這一筆）";
+  }
+  document.getElementById("lType").addEventListener("change", function(){ lTypeHint(); });
+  document.getElementById("lChild").addEventListener("change", function(){ lTypeHint(); });
   function openAddLeave(){
     if (webAdd(leaveGrid)) return;
     editingLeaveId = null;
@@ -7364,7 +7425,7 @@
     refreshLeaveTypeOptions("特休");
     document.getElementById("lHours").value = "";
     document.getElementById("lNote").value = "";
-    lTypeHint();
+    lTypeHint("");
     document.getElementById("leaveSheetBackdrop").hidden = false;
   }
   function openEditLeave(d){
@@ -7378,7 +7439,7 @@
     refreshLeaveTypeOptions(d.leaveType || "特休");
     document.getElementById("lHours").value = d.hours || "";
     document.getElementById("lNote").value = d.note || "";
-    lTypeHint();
+    lTypeHint(d.child || "");
     document.getElementById("leaveSheetBackdrop").hidden = false;
   }
   function closeLeaveSheet(){ document.getElementById("leaveSheetBackdrop").hidden = true; }
@@ -7391,7 +7452,9 @@
     var hours = numVal("lHours");
     if (!hours){ showToast("請輸入時數"); return; }
     var leaveType = document.getElementById("lType").value;
-    if (leaveTypeCheck(leaveType, date)){ showToast(leaveTypeCheck(leaveType, date)); return; }
+    var child = leaveType === "育兒假" ? document.getElementById("lChild").value : "";
+    var bad = leaveCheck({ leaveType: leaveType, date: date, hours: hours, child: child, _id: editingLeaveId || undefined }, true);
+    if (bad){ showToast(bad); return; }
     var isAnnual = isAnnualLeave(leaveType);
     var data = {
       period: document.getElementById("lPeriod").value,
@@ -7401,6 +7464,7 @@
       annualHours: isAnnual ? hours : 0,
       otherHours: isAnnual ? 0 : hours,
       note: document.getElementById("lNote").value.trim(),
+      child: child,
       person: "hua",
       updatedAt: Date.now()
     };
@@ -7506,6 +7570,7 @@
     updateLeavePeriodOptions(periods);
     var currentPeriodObj = periods.filter(function(p){ return p._id === currentLeavePeriod; })[0];
 
+    document.getElementById("parentalBoxBody").innerHTML = parentalSummaryHtml();
     var allInPeriod = Object.keys(leavesById).map(function(id){
       return leaveGrid.row(id);
     });
